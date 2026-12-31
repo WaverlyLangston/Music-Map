@@ -15,6 +15,7 @@ Checks (numbers are for the map window unless noted):
   Q5 duplicates    same venue + night + near-identical title shown twice; events with no start time
   Q6 coverage      accepted venue collectors whose venue shows nothing in the window
   Q7 filters       comedy-guard and DJ-rule hits (spot-check lists)
+  Q9 title as act  shows whose performers were read from the title (rule ES12c): count, venues to re-read, ten at random
   Q8 sample        (with --sample) a blind sample of shown events for the independent accuracy review
 """
 from __future__ import annotations
@@ -209,6 +210,17 @@ def run(sample: int = 0) -> str:
             "- Ten of each, at random (scan for mistakes):", "", "Comedy guard:", ""]
     out += [f"  - {nm.get(e, e)}" for e in g.event_id.sample(min(10, len(g)), random_state=1)] + ["", "DJ rule:", ""]
     out += [f"  - {nm.get(e, e)}" for e in dj.event_id.sample(min(10, len(dj)), random_state=1)] + [""]
+
+    # Q9 performers read from the event name (ES12c)
+    tf, ta = ROOT / "data/eventdisplay/review/title_formats_watch.csv", ROOT / "data/eventdisplay/review/title_is_act.csv"
+    if tf.exists() and ta.exists():
+        W, A = pd.read_csv(tf), pd.read_csv(ta)
+        look = W[W.look.eq("check")]
+        out += ["## Q9 Performers read from the event name (rule ES12c)", "",
+                f"- {len(A)} shows at {A.venue_name.nunique()} venues; {len(look)} venues to re-read (their titles now disagree with listed lineups).", ""]
+        out += [f"  - {r.venue}: {r.right} of {r.tested} match. Differ: {r.titles_that_differ}" for r in look.itertuples()]
+        out += ["- Ten at random (is each one the act?):", ""]
+        out += [f"  - {r.venue_name}: {r.title} → {r.performers}" for r in A.rename(columns={"name": "title"}).sample(min(10, len(A)), random_state=int(datetime.now().strftime("%j"))).itertuples()] + [""]
 
     # Q8 sample
     if sample:

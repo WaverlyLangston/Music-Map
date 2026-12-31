@@ -16,3 +16,7 @@ Old flow for comparison: the same new listings without the ones the old rules dr
   slip that hid the "location unknown" note. next: when donyc, dice, ohmyrockness and eventbrite end, run both flows on one snapshot, compare, review every gain and loss.
 
 - 03:28 ET: `main` has moved (now 1a554adf). Merged this branch into it on `filters-candidate`: 465 tests pass; FT10 here renamed FT12 there (the lost-shows branch has its own FT9 and FT10). Next: compare current main's code with the candidate on one snapshot, once eventbrite_api ends.
+- 04:21 ET: this branch now holds current main's code and data too (merge of `filters-candidate`; trial merge with `refresh-lost-shows-2026-12-31` also clean in code, 478 tests pass). Compared current main's flow with ours on one snapshot
+  (eventbrite_api still partial): 5,003 -> 5,074 displayable from Dec 31; 91 gained, 19 "lost" of which none is a concert (HR with Liza Banks x8, NightGowns, Beyond Vaudeville, Come & Sing, Battle of the Badges, John Kiriakou x2, Fashion Week; the rest
+  are still shown under another listing). Fixed: party name glued to the first act. 46 gained shows have no link until the link check runs.
+  next: linking of both copies; when eventbrite_api ends (~05:35 ET), dedupe, targets, linkcheck x12 + descscore on this branch, final passes, Playwright.

@@ -1,18 +1,26 @@
 # Trans-Pecos: round 2 phase 2 batch 1 (group A)
 venue_id: v_eb5504575e94
 name: Trans-Pecos
-config_version: 3
-status: building
+config_version: 5
+status: accepted
 min_interval: 2
 sources:
 - adapter: venuepilot
   tier: 2
   url_role: venue_calendar
   page_url: https://thetranspecos.com/
+  lineup_description: true   # acts printed in the event text (2026-12-30)
+  doors_equal: true          # the widget prints doors even when they equal the show time
+  place: Trans-Pecos
 note: 'VenuePilot widget on the venue home page; account id read from the page. (round 2 phase 2 batch 1) Title pattern (contract v1.2, checker-verified): Trans-Pecos titles are the bill: ''A / B / C''
   (first headliner), ''NIGHT: A, B, C'' (curated night: the names after the colon); release shows and parties not split.'
 title_performers:
+  slash_wins: true
+  strip: \s*\(?record release\)?(?=\s*/)
   sep: \s*(?:/|,|\+)\s*
   patterns:
+  - ^.*birthday show with\s+(?P<headliner>[^/]+?)\s*/\s*(?P<support>.+)$
+  - ^(?P<headliner>[^/:]+?)\s+(?:EP|LP|album|record|single|tape)\s+release(?:\s+show)?\s+(?:with|w/)\s+(?P<support>.+?)\s*/?\s*$
+  - ^minty boi presents:\s*(?P<headliner>[^(/]+?)\s*(?:\([^)]*\))?$
   - ^(?!.*(?:release|present|party|:))(?P<headliner>[^/]+?)\s*/\s*(?P<support>.+)$
   - ^(?!.*(?:release|present|party))[^:]{2,25}:\s*(?P<headliner>[^/,]+?)\s*[/,+]\s*(?P<support>.+)$

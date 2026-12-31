@@ -26,7 +26,7 @@ from ..events import ld
 from ..fetch import Fetcher
 from .settings import PRIVATE, WINDOW_END, WINDOW_START
 
-ADAPTER_VERSIONS = {"tw_wp": 2, "jsonld": 2, "tribe": 1, "squarespace": 1, "ical": 1, "html": 1}
+ADAPTER_VERSIONS = {"tw_wp": 2, "jsonld": 2, "tribe": 1, "squarespace": 1, "ical": 2, "html": 1}
 
 
 VERIFY_RX = re.compile(r"being verified|one moment, please|checking your browser|verify(?:ing)? (?:that )?you are (?:a )?human|"
@@ -418,10 +418,55 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
                 pl = price_line([ln for ln in [it.get("title") or ""] if re.search(r"no cover|\$\d", ln, re.I)]
                                 + html_lines(it.get("description") or ""))
                 if pl:
-                    it["price_text"] = re.sub(r"^.*?(?=no cover|\$)", "", pl, flags=re.I) if re.search(
+                    it["price_text"] = re.sub(r"^.*?(?=no cover|\$)", "", pl, count=1, flags=re.I) if re.search(
                         r"no cover|\$", pl, re.I) else pl
                     if re.search(r"\bno cover\b", pl, re.I) and not re.search(r"\$\s?\d", pl):
                         it["free"] = True
+        if cfg.get("lineup_slots"):       # opt-in (2026-12-30, Hart Bar): acts with their set times in the description
+            from .plat.slots import bill, named_block, text_price, timed_lineup
+            from .plat.squarespace_events import TICKET_HOSTS, html_lines
+            for it in got:
+                html = re.sub(r"\n", "<br>", it.get("description") or "")
+                lines = html_lines(html)
+                acts, first, doors = timed_lineup(lines)
+                block = [] if acts else named_block(lines, it.get("title"))
+                if block and not any(a["name"].lower() == (it.get("title") or "").strip().lower() for a in block):
+                    # untimed names: the title's bill (config title_performers) gives order and roles, and any act missing here
+                    it["performers"], it["billing_rule"] = [{**a, "act_list": True} for a in block], False
+                acts = acts or (block if "performers" not in it else [])
+                if acts:
+                    it["performers"], it["billing_rule"] = bill(acts, it.get("title")), False
+                st = it.get("start") or ""
+                if "T" in st:
+                    cal = datetime.fromisoformat(st)
+
+                    def near(t, lo=-90, hi=240):      # 'HH:MM' -> the moment closest to the calendar's time
+                        gap = (int(t[:2]) * 60 + int(t[3:]) - cal.hour * 60 - cal.minute + 720) % 1440 - 720
+                        return (cal + timedelta(minutes=gap)).strftime("%Y-%m-%dT%H:%M:%S") if lo <= gap <= hi else None
+                    span = next((m for m in (re.match(r"(\d{1,2})\s*[-–]\s*\d{1,2}\s*am\b", x, re.I) for x in lines) if m), None)
+                    d, f = near(doors) if doors else None, near(first) if first else None
+                    if d and d[11:16] == "00:00":      # an ISO midnight reads as "no time" (extract.parse_start)
+                        it["doors_text"] = "12:00am"
+                    elif d:
+                        it["doors"] = d
+                    if f:                              # the first act's time is the start; doors only where the text says so
+                        it["start"] = f                # (the calendar's own time is kept in extras.calendar_start)
+                    elif d:                            # only the doors are known: no start is claimed
+                        night = (datetime.fromisoformat(d) - timedelta(hours=6)).date().isoformat()
+                        it["start"], it["date"] = None, night
+                    elif span and int(span.group(1)) >= 8 and near(f"{int(span.group(1)) + 12:02d}:00" if int(span.group(1)) < 12 else "00:00"):
+                        it["start"] = near(f"{int(span.group(1)) + 12:02d}:00" if int(span.group(1)) < 12 else "00:00")
+                    it["extras"] = {**(it.get("extras") or {}), "calendar_start": st[11:16]}
+                if not it.get("price_text"):
+                    it["price_text"] = text_price(lines)
+                elif re.search(r"suggested donation", " ".join(lines), re.I) and "donation" not in it["price_text"].lower():
+                    it["price_text"] = "Suggested donation " + it["price_text"]
+                for u in re.findall(r"https?://[^\s\"'<>]+", html):
+                    plat = next((v for k, v in TICKET_HOSTS.items() if k in u), None) or ("partiful" if "partiful.com" in u else None) or (
+                        "dice" if "link.dice.fm" in u else None)
+                    if plat:
+                        it["ticket_url"], it["ticket_platform"] = u.rstrip(").,"), plat
+                        break
         items += got
     return items
 

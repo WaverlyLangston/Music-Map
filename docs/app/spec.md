@@ -234,6 +234,7 @@ attendance detection.
 
 ## Open decisions
 Desktop proportions · account menu contents · app name · how attendance is confirmed beyond self-report.
+Planned features not yet designed (accomplishments, secondary map view): `open-decisions.md`, "Feature ideas".
 
 ## Build decisions (2026-12-07, from the data check)
 - Events with no start time (36%) count as today for their whole listing date, sort after timed events and read

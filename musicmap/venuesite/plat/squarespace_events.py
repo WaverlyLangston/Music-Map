@@ -32,7 +32,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 18
+VERSION = 19   # v19 (2026-12-30): opt-in lineup_comma, sets_words (Bar LunAtico)
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -47,7 +47,7 @@ INSTR = (r"piano|keys|keyboards?|bass|drums?|percussion|guitars?|vocals?|voice|s
          r"baritone|soprano|trumpet|trombone|clarinet|flute|vibes|vibraphone|marimba|organ|violin|viola|cello|oud|"
          r"zither|kanun|qanun|uke|ukulele|harp|accordion|tuba|congas?|synths?|electronics|banjo|mandolin|harmonica|"
          r"compositions?|composer|bandoneon|horn|cornet|steel pan|tabla|sitar|cuatro|tres|timbales|bongos|"
-         r"turntables|reeds|winds|strings|cajon|melodica|euphonium|bassoon|oboe|fiddle|lap steel|pedal steel|gt|"
+         r"n['’]?goni|kora|zabumba|talking drum|guembri|qu?ar[kq][ae]bs?|turntables|reeds|winds|strings|cajon|melodica|euphonium|bassoon|oboe|fiddle|lap steel|pedal steel|gt|"
          r"flugelhorn|rhodes|wurlitzer|moog|sampler|mc|dj|spoken word|poetry|tap|dance|conductor|director")
 INSTR_RX = re.compile(rf"\b(?:{INSTR})\b", re.I)
 GROUP_HEADER_RX = re.compile(rf"^(?:featuring|feat\.?|with|w/|vocalists?|singers?|composers?|special guests?|"
@@ -323,6 +323,52 @@ def label_lineup(lines: list[str]) -> list[dict]:
     return out
 
 
+LOOSE_WORDS = rf"(?:{INSTR}|slide|lead|electric|acoustic|upright|double|hammond|backing|musical|pianist|guitarist|bassist|drummer|vocalist|band ?leader|leader|\s|&|,|and|/|\||\.)+"
+
+
+def comma_lineup(lines: list[str]) -> list[dict]:
+    """Config lineup_comma (Bar LunAtico): lines of a name and nothing but instruments after any separator — 'Hermon
+    Mehari, trumpet', 'Xiomara Laugart-Vocals', 'Brian Richburg Jr. - drums', '“Moist” Paula Henderson ~ baritone sax'.
+    At least 3 such lines counting placeholders ('TBD, saxophone'), which are left out. Else []."""
+    got = []
+    for ln in lines:
+        ln = re.sub(r"\s+", " ", ln).strip(" *•")
+        for m in re.finditer(r"\s*(?:[~–—:,(]|-)\s*", ln):          # the first separator with only instruments after it
+            n, inst = ln[:m.start()].strip(), ln[m.end():].strip(" )")
+            if inst and INSTR_RX.search(inst) and re.fullmatch(LOOSE_WORDS, inst, re.I):
+                if PLACEHOLDER_RX.match(n) or (2 <= len(n) <= 45 and 1 < len(n.split()) <= 5 and not re.search(r"\d|[?!$]", n)
+                                               and all(w[0].isupper() or w[0] in "“”„‘’\"'" or w in ("de", "da", "del", "van", "von", "la", "le", "dos", "y") for w in n.split())):
+                    got.append((n, inst))
+                break
+        fm = re.match(r"^(?:&\s*)?feat(?:uring|\.)?\s+[^:|]{2,40}:\s*([^|]+(?:\|[^|]+)+)$", ln, re.I)     # '& feat. The Gentle Reminders: A | B'
+        if fm and got:
+            got += [(_clean_name(x), None) for x in fm.group(1).split("|") if _is_name(_clean_name(x))]
+    out = []
+    for n, i in got:
+        if not PLACEHOLDER_RX.match(n) and n.lower() not in [x["name"].lower() for x in out]:
+            out.append({"name": n, "instrument": i})
+    return out if len(got) >= 3 else []
+
+
+def find_shows(lines: list[str]) -> tuple[list[str], str | None]:
+    """Config sets_words (Bar LunAtico): 'TWO SHOWS' / 'TWO SEPARATE PERFORMANCES' and its times on the same or the
+    next line. A doors line ('7PM & 10PM DOORS') is never read as set times."""
+    L = [x.strip(" *") for x in lines if x.strip(" *")]
+    for i, ln in enumerate(L):
+        if re.search(r"\btwo\s+(?:separate\s+)?(?:shows?|performances?|sets?)\b", ln, re.I):
+            for t in (ln, L[i + 1] if i + 1 < len(L) else ""):
+                if re.search(r"\bdoors?\b", t, re.I):
+                    t = re.split(r"[(,;]\s*(?=[^(,;]*\bdoors?\b)", t, flags=re.I)[0]
+                    if re.search(r"\bdoors?\b", t, re.I):
+                        continue
+                got = find_sets([t], need_word=False)
+                if got[0]:
+                    return got
+    own = [m.group(1) for m in (re.search(r"\b(\d{1,2}(?::\d\d)?\s*pm)\s+show\b", x, re.I) for x in L) if m]      # '8PM SHOW (7PM DOORS)'
+    ts = sorted({t for x in own for t in times_in(x)})
+    return (ts, " & ".join(own)) if len(ts) == 2 else ([], None)
+
+
 def handle_lineup(lines: list[str]) -> list[dict]:
     """v12 (config lineup_handles): a lineup written as lines of 'Band Name @handle' (Starr Bar). Each name is
     Title Case and directly followed by its @handle; a line may hold several. At least 3 names, else []."""
@@ -544,6 +590,15 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
         sets, sets_raw = find_sets(src.get(f, []), need_word=(f != "title"))
         if sets:
             break
+    if not sets and cfg.get("sets_words"):
+        sets, sets_raw = find_shows(body_lines or ex_lines)
+    set_doors = []
+    if cfg.get("sets_words"):
+        L = body_lines or ex_lines
+        if any(re.search(r"\b(?:tickets|shows?)\b[^.]*\bsold\s+out\b", x, re.I) and re.search(r"SOLD\s+OUT", x) for x in L):
+            ev = {**ev, "status_text": ev.get("status_text") or "sold out"}
+        set_doors = [t for x in L for m in re.finditer(r"\b(\d{1,2}(?::\d\d)?\s*pm)\s+doors\b", x, re.I) for t in times_in(m.group(1))]
+        set_doors = set_doors if len(set_doors) == len(sets) > 1 and all(d < s for d, s in zip(set_doors, sets)) else []
     start = _to_time(ev["times"][0]) if ev.get("times") else None
     end = _to_time(ev["times"][-1]) if len(ev.get("times") or []) > 1 else None
     perfs = []
@@ -553,6 +608,9 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
             break
     if not perfs and cfg.get("lineup_handles"):
         perfs = handle_lineup(body_lines or ex_lines)
+    if cfg.get("lineup_comma"):
+        loose = comma_lineup(body_lines or ex_lines)
+        perfs = loose if len(loose) > len(perfs) else perfs
     labeled = False
     if not perfs and cfg.get("lineup_labels"):
         perfs = label_lineup(body_lines or ex_lines)
@@ -634,7 +692,8 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
             items.append({
                 "title": ev.get("title"), "date": night.isoformat(),
                 "start": f"{cal.isoformat()}T{t}:00" if t else None,
-                "doors": f"{cal.isoformat()}T{doors_t}:00" if doors_t and single else None,
+                "doors": f"{cal.isoformat()}T{doors_t}:00" if doors_t and single else
+                f"{cal.isoformat()}T{set_doors[i]}:00" if set_doors else None,
                 "end": (f"{d1.isoformat()}T{end}:00" if end and single and int(end[:2]) >= 6 else None),
                 "time_text": sets_raw or (" – ".join(ev.get("times") or []) or None),
                 "date_raw": " – ".join(ev.get("dates") or []) or ev.get("date_text"),

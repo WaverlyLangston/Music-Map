@@ -1,0 +1,65 @@
+{
+ "run_id": "52899920055",
+ "venue_id": "v_f2e9032588bb",
+ "name": "Bar LunAtico",
+ "window": [
+  "2026-12-27",
+  "2027-02-28"
+ ],
+ "last_date": "2027-01-31",
+ "offline": false,
+ "finished_at": "2026-12-31T04:18:42.097545+00:00",
+ "robots_disallowed_requests": 3,
+ "link_census": {
+  "pages": 40,
+  "pages_with_act_links": 4,
+  "act_link_kinds": {
+   "youtube.com": 4
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 70,
+ "robots_disallowed_urls": [
+  "https://www.barlunatico.com/api/open/GetItemsByMonth?month=12-2026&collectionId=56ef53ec8259b5336168ca8c",
+  "https://www.barlunatico.com/api/open/GetItemsByMonth?month=01-2027&collectionId=56ef53ec8259b5336168ca8c",
+  "https://www.barlunatico.com/api/open/GetItemsByMonth?month=02-2027&collectionId=56ef53ec8259b5336168ca8c"
+ ],
+ "observations": 72,
+ "in_window": 70,
+ "per_source": [
+  {
+   "adapter": "squarespace_events",
+   "items": 73,
+   "obs": 72,
+   "in_window": 70,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.029,
+  "price_min": 0.971,
+  "performers": 1.0,
+  "ticket_url": 0.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "squarespace",
+  "squarespace_events"
+ ],
+ "requests": 41,
+ "bytes": 3642155,
+ "seconds": 80.6,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 41
+ },
+ "errors": [],
+ "health_flags": []
+}

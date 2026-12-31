@@ -130,7 +130,7 @@ def decide(tags: list[list[dict]], sources: list[str]) -> tuple[list[bool], dict
 
 
 def lends_nothing(verdict: dict | None) -> bool:
-    """FT10: a listing set aside as not music gives a show no name, act, time or price either. A listing that only says
+    """FT12: a listing set aside as not music gives a show no name, act, time or price either. A listing that only says
     nothing about music (FT6b) is still a listing of the same show and keeps lending them."""
     return bool(verdict) and verdict["rule"] != "FT6b"
 
