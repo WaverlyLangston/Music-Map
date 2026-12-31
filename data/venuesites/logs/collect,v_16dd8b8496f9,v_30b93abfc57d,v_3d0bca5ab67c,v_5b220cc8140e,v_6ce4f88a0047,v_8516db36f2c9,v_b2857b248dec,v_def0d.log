@@ -1,0 +1,23 @@
+== venuesite collect v_16dd8b8496f9 v_30b93abfc57d v_3d0bca5ab67c v_5b220cc8140e v_6ce4f88a0047 v_8516db36f2c9 v_b2857b248dec v_def0d2f5a0e7 v_f075173dd134 v_fab3f1e54069
+v_16dd8b8496f9 The Pocket Jazz Club {'observations': 112, 'in_window': 112, 'requests': 54, 'bytes': 10431906, 'seconds': 177.1, 'health_flags': []}
+/home/runner/work/Music-Map/Music-Map/musicmap/venuesite/plat/squarespace_events.py:81: MarkupResemblesLocatorWarning: The input passed in on this line looks more like a URL than HTML or XML.
+
+If you meant to use Beautiful Soup to parse the web page found at a certain URL, then something has gone wrong. You should use an Python package like 'requests' to fetch the content behind the URL. Once you have the content as a string, you can feed that string into Beautiful Soup.
+
+However, if you want to parse some data that happens to look like a URL, then nothing has gone wrong: you are using Beautiful Soup correctly, and this warning is spurious and can be filtered. To make this warning go away, run this code before calling the BeautifulSoup constructor:
+
+    from bs4 import MarkupResemblesLocatorWarning
+    import warnings
+
+    warnings.filterwarnings("ignore", category=MarkupResemblesLocatorWarning)
+    
+  el = BeautifulSoup(el, "lxml")
+v_30b93abfc57d Sour Mouse {'observations': 53, 'in_window': 53, 'requests': 25, 'bytes': 3826134, 'seconds': 39.2, 'health_flags': ['http_non200 1']}
+v_3d0bca5ab67c Black Spectrum Theater Co. {'observations': 2, 'in_window': 1, 'requests': 2, 'bytes': 443259, 'seconds': 2.3, 'health_flags': []}
+v_5b220cc8140e St. Mazie {'observations': 59, 'in_window': 59, 'requests': 61, 'bytes': 12299055, 'seconds': 120.5, 'health_flags': []}
+v_6ce4f88a0047 Birdland (Jazz Club + Theater) {'observations': 265, 'in_window': 265, 'requests': 59, 'bytes': 16081913, 'seconds': 581.0, 'health_flags': []}
+v_8516db36f2c9 Lincoln Center Presents {'observations': 42, 'in_window': 27, 'requests': 47, 'bytes': 191884536, 'seconds': 124.6, 'health_flags': []}
+v_b2857b248dec Public Records {'observations': 28, 'in_window': 28, 'requests': 31, 'bytes': 8643583, 'seconds': 61.1, 'health_flags': []}
+v_def0d2f5a0e7 The Red Lion {'observations': 211, 'in_window': 211, 'requests': 2, 'bytes': 394801, 'seconds': 2.4, 'health_flags': []}
+v_f075173dd134 Williamsburg Music Center {'observations': 53, 'in_window': 15, 'requests': 18, 'bytes': 3355911, 'seconds': 34.8, 'health_flags': []}
+v_fab3f1e54069 Rough Trade NYC {'observations': 6, 'in_window': 6, 'requests': 9, 'bytes': 2537890, 'seconds': 16.8, 'health_flags': []}
