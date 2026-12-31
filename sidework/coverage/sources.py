@@ -56,7 +56,10 @@ def _hhmm(t: str | None) -> tuple[int, str] | None:
 
 # ======================================================================== jazz.report ==
 JR_API = "https://jazz.report/api/shows"
-JR_SKIP_SOURCES = {"nycjr"}          # copy of the NYC Jazz Record calendar, which we read directly (not a 2nd source)
+JR_SKIP_SOURCES = {"nycjr", "residencies"}
+# nycjr: copy of the NYC Jazz Record calendar, which we read directly (not a 2nd source).
+# residencies: generic nightly listings that name no act (Bemelmans, Tomi Jazz, Five Spot, Cellar Dog, Bill's Place);
+# they go to the repeat-nights system (branch repeat-nights), not to this event draft (Waverly 2026-12-31).
 JR_NOT_SHOW = re.compile(r"^\s*(?:closed\b|private (?:event|party)\b|no (?:music|show)\b)", re.I)
 JR_LEAD = re.compile(r"^\s*(?:featuring|feat\.?|ft\.?|with)\s+", re.I)
 JR_NOT_NAME = re.compile(r"^(?:sponsored\b|a program of\b|presented by\b)|keyed up", re.I)
@@ -124,7 +127,7 @@ def jazzreport(ctx: EvCtx):
     for s in shows:
         by[s.get("source")] = by.get(s.get("source"), 0) + 1
     ctx.stats.update(api_rows=len(shows), api_capped=len(shows) >= 3000, api_rows_by_source=by,
-                     skipped_nycjr_copy=by.get("nycjr", 0))
+                     skipped_nycjr_copy=by.get("nycjr", 0), skipped_residency_rows=by.get("residencies", 0))
     if len(shows) >= 3000:
         ctx.notes.append("API cap of 3,000 reached: split the window")
     for ev, perfs, venue in jr_rows(shows):

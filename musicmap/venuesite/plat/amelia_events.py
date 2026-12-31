@@ -8,7 +8,12 @@ periodEnd}] in the site's local time. One item per period. Events with `show: fa
 approved are dropped (a cancelled one is kept as cancelled). The site's robots.txt asks for a 60-second crawl delay,
 which the fetcher keeps.
 
-config: base (site root), exclude_title_all (regex, e.g. trivia and talks), dj_rx (regex on name+description that
+Routes: `route: plain` (v1, direct requests) or `route: render` (v2, Waverly 2026-12-31: a browser read). render opens
+the venue's calendar page in headless Chromium as a visitor; if that page shows any bot check or verification
+screen, the reader stops there and reports it (nothing is solved or waited out). Otherwise it reads the same events
+endpoint from inside the loaded page, one page of 12 at a time, keeping the site's crawl delay between requests.
+
+config: base (site root), route, exclude_title_all (regex, e.g. trivia and talks), dj_rx (regex on name+description that
 marks a DJ night in extras.dj; how it shows is decided elsewhere).
 """
 from __future__ import annotations
@@ -19,7 +24,7 @@ from datetime import date
 
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 1
+VERSION = 2   # v2: route render (browser read; Waverly 2026-12-31)
 
 
 def items_of(j: dict, base: str, page_url: str, dj_rx: str | None) -> list[dict]:
@@ -49,11 +54,67 @@ def items_of(j: dict, base: str, page_url: str, dj_rx: str | None) -> list[dict]
     return out
 
 
+def _render(ctx, cfg: dict, a: str, b: str) -> list[dict]:
+    import time
+    from playwright.sync_api import sync_playwright
+    from musicmap import config
+    from ..adapters import VERIFY_RX
+    base = cfg["base"].rstrip("/")
+    page_url = cfg.get("page_url") or base
+    delay = float(cfg.get("min_interval") or 60)
+    items = []
+    with sync_playwright() as p:
+        br = p.chromium.launch()
+        pg = br.new_context(user_agent=config.USER_AGENT, locale="en-US", timezone_id="America/New_York").new_page()
+        r = pg.goto(page_url, wait_until="domcontentloaded", timeout=90_000)
+        first = r.text() if r else ""
+        pg.wait_for_timeout(3000)
+        html = pg.content()
+        ctx.stats["requests"] += 1
+        ctx.stats["render_status"] = r.status if r else None
+        if (r is None or r.status != 200 or VERIFY_RX.search(first[:20000]) or VERIFY_RX.search(html[:20000])
+                or "amelia" not in html.lower()):
+            ctx.stats["errors"].append(f"amelia_events render: the page showed a bot check or no calendar "
+                                       f"(status {r.status if r else None}); stopped, nothing solved")
+            br.close()
+            return []
+        page, total = 1, None
+        while page <= 20:
+            if page > 1:
+                time.sleep(delay)
+            u = f"{base}/wp-admin/admin-ajax.php?action=wpamelia_api&call=/events&dates[]={a}&dates[]={b}&page={page}"
+            res = pg.evaluate("async (u) => { const r = await fetch(u, {credentials: 'same-origin'});"
+                              " return [r.status, await r.text()]; }", u)
+            ctx.stats["requests"] += 1
+            st, body = res
+            try:
+                j = json.loads(body)
+            except ValueError:
+                ctx.stats["errors"].append(f"amelia_events render: page {page} status {st}, not JSON; stopped")
+                break
+            got = items_of(j, base, page_url, cfg.get("dj_rx"))
+            items += got
+            total = (j.get("data") or {}).get("count") or 0
+            n = len((j.get("data") or {}).get("events") or [])
+            if not n or page * 12 >= total:
+                break
+            page += 1
+        br.close()
+    from datetime import datetime, timezone
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for it in items:
+        it.update(fetched_at=now, extras={**it["extras"], "read": "browser"})
+    ctx.stats["amelia_total"] = total
+    return items
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     base = cfg["base"].rstrip("/")
     api = f"{base}/wp-admin/admin-ajax.php"
     a = max(WINDOW_START, date.today()).isoformat() if isinstance(WINDOW_START, date) else str(WINDOW_START)
     b = WINDOW_END.isoformat() if isinstance(WINDOW_END, date) else str(WINDOW_END)
+    if cfg.get("route") == "render":
+        return _render(ctx, cfg, a, b)
     items, page, total = [], 1, None
     while page <= 20:
         p = ctx.get(f"{api}?action=wpamelia_api&call=/events&dates[]={a}&dates[]={b}&page={page}")
