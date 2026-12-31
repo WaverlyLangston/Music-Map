@@ -54,6 +54,7 @@ def _hhmm(t: str | None) -> tuple[int, str] | None:
 # ======================================================================== jazz.report ==
 JR_API = "https://jazz.report/api/shows"
 JR_SKIP_SOURCES = {"nycjr"}          # copy of the NYC Jazz Record calendar, which we read directly (not a 2nd source)
+JR_NOT_SHOW = re.compile(r"^\s*(?:closed\b|private (?:event|party)\b|no (?:music|show)\b)", re.I)
 JR_LEAD = re.compile(r"^\s*(?:featuring|feat\.?|ft\.?|with)\s+", re.I)
 JR_NOT_NAME = re.compile(r"^(?:sponsored\b|a program of\b|presented by\b)|keyed up", re.I)
 
@@ -84,6 +85,8 @@ def jr_rows(shows: list[dict], skip_sources=JR_SKIP_SOURCES):
         src = s.get("source") or ""
         if src in skip_sources:
             continue
+        if JR_NOT_SHOW.search(s.get("title") or ""):
+            continue                            # 'Closed', 'Private event': a venue calendar's note, not a show
         night, start = night_of(s.get("start_at"))
         end = night_of(s.get("end_at"))[1] if s.get("end_at") else None
         v = s.get("venue") or {}
