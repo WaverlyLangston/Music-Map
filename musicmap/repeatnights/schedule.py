@@ -17,6 +17,12 @@ The rules, in the order they are applied:
   RN6  Named show wins: if any listing we already publish is at the same venue on the same date and starts
        within `named_window_min` (120) minutes of the slot, the repeat night is hidden for that date.
   RN7  One per slot: two schedule rows that produce the same venue, date and start time collapse to one.
+  RN9  Venue calendar wins: if we already publish dated listings at the venue on most of the slot's nights (at
+       least half of the slot's dates up to the venue's last listed date have a listing), we take that calendar to
+       be complete, and a repeat night on a covered date with no named show inside the window is hidden (The
+       Django, 2027-01-05). Where our listings are sparse (11th St. Bar, Nublu's 7 pm room) the slot stays.
+  RN10 Holidays: no projected night on Dec 24, Dec 25, Dec 31 or Jan 1 (config "holidays"); venues change
+       hours and programs then (Roxy Bar and The Club Room calendars, 2026-12-31). Dated listings cover those.
   RN8  DJ nights are marked dj; how they show follows the DJ rule (Venue App project), not this module.
 """
 from __future__ import annotations
@@ -37,7 +43,8 @@ ORD = {"1st": 1, "2nd": 2, "3rd": 3, "4th": 4, "5th": 5}
 
 
 def load_config() -> dict:
-    cfg = {"max_age_days": 60, "named_window_min": 120, "extra_kinds": [], "window": None}
+    cfg = {"max_age_days": 60, "named_window_min": 120, "extra_kinds": [], "window": None,
+           "holidays": ["12-24", "12-25", "12-31", "01-01"]}
     if CONFIG.exists():
         cfg.update(json.loads(CONFIG.read_text()))
     return cfg
@@ -128,7 +135,8 @@ def expand(s: Slot, start: date, end: date, cfg: dict, confirmed: date | None = 
     hi = min(hi, horizon)
     out, d = [], lo
     while d <= hi:
-        if d.weekday() in days and _week_ok(d, s.weeks) and not _off(d, s.row.get("off", "")):
+        if (d.weekday() in days and _week_ok(d, s.weeks) and not _off(d, s.row.get("off", ""))
+                and d.strftime("%m-%d") not in cfg.get("holidays", [])):
             # a start after midnight belongs to the night before (data contract); keep the date as the night
             out.append({
                 "id": f"{s.slot_id}_{d.isoformat()}", "slot_id": s.slot_id, "v": s.venue_id,
@@ -155,6 +163,18 @@ def dedupe(nights: list[dict], named: list[dict], window_min: int) -> tuple[list
             t = e["startAt"].split("T")[1][:5]
             # data contract: a set after midnight keeps the night's date (2027-01-02T00:15 = late on Jan 2)
             by_vd.setdefault((e["v"], e["date"]), []).append((_mins(t), e["id"]))
+    horizon: dict[str, str] = {}
+    for (v, d) in by_vd:
+        horizon[v] = max(horizon.get(v, d), d)
+    by_slot: dict[str, list[str]] = {}
+    for n in nights:
+        by_slot.setdefault(n["slot_id"], []).append(n["date"])
+    dense = set()
+    for sid, ds in by_slot.items():
+        v = next(n["v"] for n in nights if n["slot_id"] == sid)
+        covered = [d for d in ds if d <= horizon.get(v, "")]
+        if covered and sum(1 for d in covered if (v, d) in by_vd) / len(covered) >= 0.5:
+            dense.add(sid)
     kept, hidden, seen = [], [], set()
     for n in sorted(nights, key=lambda n: (n["v"], n["date"], n["start"])):
         key = (n["v"], n["date"], n["start"])
@@ -165,6 +185,8 @@ def dedupe(nights: list[dict], named: list[dict], window_min: int) -> tuple[list
         hits = [eid for t, eid in by_vd.get((n["v"], n["date"]), []) if abs(t - _mins(n["start"])) <= window_min]
         if hits:
             hidden.append({**n, "hidden": "RN6 named show " + hits[0]})
+        elif n["slot_id"] in dense and n["date"] <= horizon.get(n["v"], ""):
+            hidden.append({**n, "hidden": "RN9 venue calendar covers this date"})
         else:
             kept.append(n)
     return kept, hidden

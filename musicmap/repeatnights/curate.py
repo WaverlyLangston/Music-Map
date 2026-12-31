@@ -115,6 +115,8 @@ FIX = {
     55: {"off": "2026-12-21..2026-12-30"},              # Lucille's: no live jazz Christmas week
     151: {"off": "2026-12-31"},
     223: {"venue_id": "v_bc61688e089f"},
+    222: {"source_url": "https://thecanarybk.com/"},       # checker: canonical domain; pages.dev is a copy
+    308: {"notes": "venue moved to 143 Troutman St, Bushwick (checker 2026-12-31); our venue record still says East Village"},
 }
 
 TITLE = {
@@ -130,7 +132,7 @@ BOROUGH = {
     "v_5e0859824b69": "Brooklyn", "v_370ce52f583b": "Manhattan", "v_8f0b1fca2cb2": "Manhattan", "v_44b2c9bc443b": "Manhattan",
     "v_990cf62c62b7": "Queens", "v_8a8c87acd89e": "Manhattan", "v_3bc681f2aff4": "Staten Island", "v_302e0b7e0b27": "Brooklyn",
     "v_bc61688e089f": "Manhattan", "v_8c2901098c53": "Manhattan", "v_b84bd1809381": "Manhattan", "v_8cf3fb24ed14": "Manhattan",
-    "v_de0cae92a0f8": "Manhattan", "v_c276c9df62ef": "Brooklyn", "v_3fc10bae2b34": "Manhattan", "v_ff747c7f6e35": "Manhattan",
+    "v_de0cae92a0f8": "Manhattan", "v_c276c9df62ef": "Brooklyn", "v_3fc10bae2b34": "Manhattan", "v_ff747c7f6e35": "Brooklyn",
     "v_62e8fbf61858": "Staten Island", "v_5819492eb672": "Queens", "v_66ba4f622707": "Staten Island", "v_5b17d686ddd2": "Manhattan",
     "v_80a818e45272": "Manhattan",
 }

@@ -42,3 +42,13 @@ def test_named_show_wins_and_late_sets():
     kept, hidden = S.dedupe(n, named, 120)
     assert [h["date"] for h in hidden] == ["2027-01-05", "2027-01-12"]
     assert kept == []
+
+
+def test_calendar_wins_only_when_dense():
+    n = S.expand(slot(start="19:00"), date(2027, 1, 5), date(2027, 1, 26), CFG)  # 4 Tuesdays
+    dense = [{"id": f"e{i}", "v": "v_x", "date": d, "startAt": d + "T22:00"} for i, d in
+             enumerate(["2027-01-05", "2027-01-12", "2027-01-19", "2027-01-26"])]
+    kept, hidden = S.dedupe(n, dense[1:], 120)  # calendar lists 3 of 4 nights, none at 19:00
+    assert kept == [] and {h["hidden"][:3] for h in hidden} == {"RN9"}
+    kept, hidden = S.dedupe(n, dense[3:], 120)  # only one listing: sparse, keep the slot
+    assert len(kept) == 4
