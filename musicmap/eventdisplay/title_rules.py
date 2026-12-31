@@ -3,6 +3,7 @@
   ES10  no confident event name, everything else confident and seen repeatedly -> the performers are the name
   ES11  the wording is only genre terms (config/genres.csv) -> a music event named by its genre
   ES12  no confident performer -> an act read from the title, accepted only when it is in our performer records
+  ES12c the venue titles its shows with the act's name -> a title that is nothing but names gives the performers
   ES13  group sizes ("Trio", "Quartet") are kept; the same leader at the same room and time with two sizes is listed
         for review, never merged across different times
 
@@ -478,3 +479,128 @@ def strict_title_act(title: str | None, venues, billed: dict[str, set], own_even
     if elsewhere:
         return {"act": act, "how": f"billed as a performer at {len(elsewhere)} other event(s)"}
     return None
+
+# ----------------------------------------------- ES12c: the title is the act ----
+# Waverly 2026-12-31: when the event name, venue, date and time are all trusted, the performers may be read from the event name,
+# if we are also confident that this is how the venue writes its titles. Two separate questions, both must be yes:
+#   1. the venue's format: its titles are normally the act or the bill (measured on its own shows whose performers are listed
+#      elsewhere, or read by hand and recorded in config/title_formats.csv)
+#   2. this title: nothing but names, with no event, series, tribute or program wording
+FORMAT_MIN_N, FORMAT_MIN_SHARE = 5, 0.95
+PRIMARY = {"venue_site", "dice", "eventbrite_api", "eventbrite", "ticketweb_events", "humanitix_events"}   # the venue or the seller
+FORMAT_EVENT_WORDS = re.compile(
+    r"\b(?:jams?|hosted|bash|reading|meet(?:up)?|takeover|variety|solo piano|music|grooves|sounds|house band|friday|saturday|sunday|"
+    r"monday|tuesday|wednesday|thursday|january|february|march|april|may \d+|new york|nyc|brooklyn|manhattan|queens|bronx|benefit|"
+    r"fundraiser|social|market|dance|disco|rave|karaoke|trivia|closed|private|film|movie|workshop|lesson|lecture|memorial|service|"
+    r"vespers|mass|classics|favorites|hits|karaoke|vs|versus|conversation|with special|open|weekly|monthly|every|residency|club|school|students?|vip|package|upgrade|subscription|event|scholarship|release|"
+    r"edition|after ?-?party|cafe|café|brunch|dinner|songs?|play(?:s|ed|ing)?|sings?|marathon|kick ?-?off|holiday|winter|spring|summer)\b|"
+    r"[?…]|\.\.\.|[\"“”]", re.I)
+BILL_RX = re.compile(r"\s*(?:•|\||//|/|,\s*(?:and\s+|&\s*)?|\s\+\s|\sw/\s*|\sft\.?\s|\sfeat\.?\s|\sfeaturing\s|\swith\s|\s[xX]\s)\s*", re.I)
+
+
+def bare_title(title: str | None, venues=()) -> list[str]:
+    """The names, when a title is nothing but names; else []."""
+    if not isinstance(title, str) or not title.strip() or NO_ACT_RX.search(title) or HONOR_RX.search(title):
+        return []
+    t = NOTE_RX.sub(" ", EMOJI_RX.sub(" ", html.unescape(title)))
+    t = re.sub(r"\s+", " ", strip_venue(re.sub(r"\(\s*\)", " ", t), venues)).strip(" -–—|:")
+    t = STRICT_PRESENTS.sub("", t)
+    t = re.sub(r"^(?:singer/songwriter|singer-songwriter|musician|singer|rapper)\s*(?=[A-Z])|\s*/\s*single release\W*$", "", t, flags=re.I)
+    t = strip_venue(t, venues)
+    prev = None
+    while prev != t and t:
+        prev, t = t, re.sub(r"\s*\+\s*more\W*$|\s*(?:[-–—|:]\s*)?\blive\W*$", "", t, flags=re.I).strip(" -–—|:,")
+    if not t or re.search(r":\s|\s[-–—]\s|\(", t):       # a second part: which side is the act is a guess
+        return []
+    names = [x.strip(" ,") for x in BILL_RX.split(t) if x and x.strip(" ,")]
+    for n in names:
+        if (len(key(n)) < 2 or not key(GROUP_RX.sub("", " " + n)) or len(n.split()) > 7 or STRICT_EVENT_WORDS.search(n) or FORMAT_EVENT_WORDS.search(n) or PROGRAM_RX.search(n)
+                or PIECE_RX.match(n) or not_an_act(n) or genre_reading(GROUP_RX.sub("", " " + n))["fit"] == "full"
+                or genre_reading(n)["fit"] != "none" and not ACT_WORD_RX.search(n)
+                or re.fullmatch(r"(?:very )?special guests?|friends|guests?|tba|tbd|more", n, re.I)):
+            return []
+    return list(dict.fromkeys(names))
+
+
+def _same_act(a: str, listed: list[str]) -> bool:
+    k = key(GROUP_RX.sub("", re.sub(r"^the\s+", "", a, flags=re.I)))
+    return any(k and x and (k == x or (len(k) >= 5 and k in x) or (len(x) >= 5 and x in k)) for x in
+               (key(GROUP_RX.sub("", re.sub(r"^the\s+", "", n, flags=re.I))) for n in listed))
+
+
+@functools.lru_cache(maxsize=1)
+def format_register() -> dict[str, dict]:
+    """config/title_formats.csv: venues whose titles a person (or Claude, noted) read: act = the title is the act, no = it is not."""
+    f = ROOT / "config/title_formats.csv"
+    if not f.exists():
+        return {}
+    with open(f, encoding="utf-8") as fh:
+        return {key(clean_venue(r["venue"]) or r["venue"]): r for r in csv.DictReader(fh)}
+
+
+def measure_formats(obs: pd.DataFrame, perf: pd.DataFrame) -> dict[str, dict]:
+    """Per venue: of the different titles that read as names and whose performers a source lists separately, how many agree."""
+    p = perf[~perf.name_basis.fillna("").astype(str).str.contains("title")]
+    listed = p.assign(event_id=p.obs_id.map(dict(zip(obs.obs_id, obs.event_id)))).groupby("event_id").name_raw.agg(list)
+    seen, out = set(), {}
+    for r in obs[obs.event_id.isin(listed.index)].itertuples():
+        v = key(clean_venue(r.venue_raw) or "")
+        k = (v, series_key(r.title))
+        if not v or k in seen:
+            continue
+        a = bare_title(r.title, [r.venue_raw])
+        if not a:
+            continue
+        seen.add(k)
+        s = out.setdefault(v, {"tested": 0, "right": 0, "wrong": []})
+        s["tested"] += 1
+        if all(_same_act(x, listed[r.event_id]) for x in a):
+            s["right"] += 1
+        else:
+            s["wrong"].append(str(r.title))
+    return out
+
+
+def venue_format(venue: str | None, measured: dict[str, dict]) -> str | None:
+    """Why this venue's titles may be read as the act, else None. A line in the register beats the measurement."""
+    k = key(clean_venue(venue) or "") if isinstance(venue, str) else ""
+    if not k:
+        return None
+    r = format_register().get(k)
+    if r:
+        return f"titles read by hand {r['decided']}" if r["verdict"] == "act" else None
+    m = measured.get(k)
+    if m and m["tested"] >= FORMAT_MIN_N and m["right"] / m["tested"] >= FORMAT_MIN_SHARE:
+        return f"{m['right']} of {m['tested']} of its titles matched the listed performers"
+    return None
+
+
+def title_is_act(title: str | None, venue: str | None, venues, sources, measured: dict[str, dict], independent) -> dict | None:
+    """ES12c: {'acts': [...], 'how': why} or None. The caller has already checked name, venue, date, start and fit."""
+    if not (set(sources) & PRIMARY) and len(independent(set(sources))) < 2:
+        return None
+    acts = bare_title(title, venues)
+    r = format_register().get(key(clean_venue(venue) or "")) if isinstance(venue, str) else None
+    fmt = venue_format(venue, measured)
+    if not fmt and len(acts) >= 3 and not (r and r["verdict"] == "no") and len(re.findall(r",|/|•|\|", title)) >= 2:
+        fmt = "a bill of three or more names"             # the punctuation itself is the format
+    acts = acts if fmt else []
+    return {"acts": acts, "how": fmt} if acts else None
+
+
+def format_watch(ed: pd.DataFrame, measured: dict[str, dict]) -> pd.DataFrame:
+    """Every venue ES12c could use or was measured for: how its titles compare with listed performers, and what to look at.
+    look = 'check' when a venue we rely on now has titles that disagree with the lineups other sources give."""
+    reg, names = format_register(), {}
+    for v in ed.venue_name.dropna().unique():
+        names.setdefault(key(clean_venue(v) or ""), v)
+    used = ed[ed.displayable & ed.performers_basis.eq("title is the act")].venue_name.map(lambda v: key(clean_venue(v) or "")).value_counts()
+    rows = []
+    for k in sorted((set(reg) | set(measured) | set(used.index)) - {""}):
+        m, r = measured.get(k, {"tested": 0, "right": 0, "wrong": []}), reg.get(k)
+        share = m["right"] / m["tested"] if m["tested"] else None
+        relied = venue_format(names.get(k, k), measured) is not None
+        rows.append(dict(venue=(r or {}).get("venue") or names.get(k, k), register=(r or {}).get("verdict", ""), tested=m["tested"], right=m["right"],
+                         share=None if share is None else round(share, 3), relied_on=relied, shows_from_titles=int(used.get(k, 0)),
+                         look="check" if relied and m["tested"] >= 3 and share < 0.9 else "", titles_that_differ="; ".join(m["wrong"][:8])))
+    return pd.DataFrame(rows).sort_values(["look", "shows_from_titles", "tested"], ascending=False)

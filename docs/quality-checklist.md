@@ -19,6 +19,7 @@ python scripts/quality_checks.py --sample 60
 | Q5 | Duplicates (same venue, night, start, title) and events with no start | Any duplicate pair | Dedupe rules |
 | Q6 | Accepted collectors whose venue shows nothing in the window | A venue that should have listings | Re-run or repair the collector |
 | Q7 | Comedy-guard and DJ-rule spot lists (10 random each) | A real concert held back, or a party let through | Adjust `musicmap/eventdisplay/fit.py`, record in `docs/events/music-scope.md` |
+| Q9 | Performers read from the event name (rule ES12c): how many, venues whose titles now disagree with listed lineups, ten at random | An event, party or series name shown as if it were a performer; any venue marked "check" | Mark the venue `no` in `config/title_formats.csv`, or answer the title in `data/curated/title_acts.csv` |
 | Q8 | Accuracy sample (`data/quality/accuracy_sample_<date>.csv`) | — | Feeds section C |
 
 ## B. UI checks (live site)
