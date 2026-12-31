@@ -92,7 +92,7 @@ def model():
     return W0, {"fit": 0.9, "likely_fit": 0.7, "borderline": 0.4, "unlikely_fit": 0.15}
 
 
-COMIC_RX = re.compile(r"\b(?:comedian\w*|comic\w*|stand[- ]?up|improv|comedy (?:show|night|hour|club|special|tour|central)|"
+COMIC_RX = re.compile(r"\b(?:comedian\w*|comic\w*|stand[- ]?up|(?<!jazz )(?<!free )improv|comedy (?:show|night|hour|club|special|tour|central)|"
                       r"sketch|roast)\b", re.I)
 
 
@@ -177,6 +177,10 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
             f["grey"] = 1
             for s in sorted(ss & {"drag", "dance_party", "nye_package", "worship", "dance_performance", "poetry"}):
                 sig.append({"signal": f"grey:{s}", "source": r.source, "direction": "0"})
+    # FT9: "Countdown 2027" or New Year wording is no doubt at a room where nearly everything is music and acts are billed
+    if f["grey"] and len(pf) and venue_share(vnames) >= 0.9 and \
+            {s["signal"] for s in sig if s["signal"].startswith("grey:")} == {"grey:nye_package"}:
+        f["grey"] = 0
     f["pos_text"] = min(3, len(pos))
     sig += [{"signal": f"text:{s}", "source": "titles/descriptions", "direction": "+"} for s in sorted(pos)]
     if f["dj_generic"] and not (pos or f["vinyl"] or f["composer"] or f["music_src"] >= 1 and pos):
@@ -331,7 +335,7 @@ COMEDY_RX = re.compile(r"\b(?:comedy|comedian|stand-?up|roast|improv|sketch show
                        r"speed dating|museum tour|book talk|book club|in conversation|selected shorts|reading series|lecture|"
                        r"basketball|league|wrestling|boxing|tournament|game night)\b|\bfest\b.*\bcomed", re.I)
 THEME_PARTY_RX = re.compile(
-    r"\b(?:emo|tribute|night of|90'?s|00'?s|2000'?s|80'?s|y2k|throwback|mash-?ups?|sing-?along|taylor|swift|beyonc|"
+    r"\b(?:emo|tribute|night of|90'?s|00'?s|2000'?s|80'?s|decades?|y2k|throwback|mash-?ups?|sing-?along|taylor|swift|beyonc|"
     r"britney|bad bunny|drake|rihanna|abba|disney|broadway|brunch|bingo|karaoke|anthems|nostalgia|pop[- ]punk|"
     r"boy ?bands?|eras|slow jams|ladies night|silent disco|playlist|vs\.?|hookah|bottle|2-for-1|open bar|"
     r"happy hour|table service)\b", re.I)
@@ -414,13 +418,16 @@ SOFT_TEXT = {"comedy": ("comedy",), "karaoke": ("karaoke",), "trivia": ("trivia"
              "theatre": ("theatre_play", "broadway_musical"), "drag": ()}
 
 
+NO_COMICS = {"nycjazzrecord", "nycnoise", "classicalvoice"}      # music calendars that don't list comedians
+
+
 def mentions(g, pf, matched, dfeat, ltags, music_share: float) -> set:
     """FT7: kinds (comedy, karaoke, theatre ...) named only in descriptions of a show that is plainly music. Then the word
     is about something else ("karaoke after the set", "mixes storytelling and comedy") and says nothing about the show.
     Plainly music = acts are billed, the texts name an ensemble, instrument, genre or live band, the room mostly hosts
-    music, and no page is typed as comedy or theatre. For comedy, no text may call the act a comedian either."""
+    music or a music calendar without comedians lists the show, and no page is typed as comedy or theatre. For comedy, no text may call the act a comedian either."""
     kinds = {t["tag"] for lt in ltags for t in lt if t["tag"] in SOFT_TEXT}
-    if not kinds or pf is None or not len(pf) or music_share < 0.7:
+    if not kinds or pf is None or not len(pf) or not (music_share >= 0.7 or set(g["source"]) & NO_COMICS):
         return set()
     kinds -= {t["tag"] for lt in ltags for t in lt if t.get("where") in ("title", "category")}
     if any(v == "same" and n and re.search("ComedyEvent|TheaterEvent", n.get("type") or "") for _, _, n, v, _ in matched):

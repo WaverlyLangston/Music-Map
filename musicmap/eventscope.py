@@ -113,7 +113,7 @@ TAG_RX = {
     "karaoke": ("M2", re.compile(r"\bkaraoke\b", re.I)),
     "trivia": ("M2", re.compile(r"\b(trivia|quiz night|pub quiz)\b", re.I)),
     "dueling_pianos": ("M2", re.compile(r"\bduel(l)?ing pianos?\b", re.I)),
-    "comedy": ("M3", re.compile(r"\b(comedy|stand[- ]?up|comedian|improv)\b", re.I)),
+    "comedy": ("M3", re.compile(r"\b(comedy|stand[- ]?up|comedian|(?<!jazz )(?<!free )improv)\b", re.I)),
     # "plays" alone is what musicians do ("Sam Lee plays two sets"), so only theatre's own phrases count
     "theatre": ("M4", re.compile(r"\b(broadway|off-broadway|theat(?:er|re)|musical theat\w*|drama|playwright|"
                                  r"(?:a|the|new|short|stage|one-act|full-length) plays?(?! ?list| date|ing))\b", re.I)),

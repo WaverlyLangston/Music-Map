@@ -39,7 +39,13 @@ def tags_of(r) -> list[dict]:
     a word known only from the full description (exclusion_signals) counts as standing in the description."""
     raw = getattr(r, "filter_tags", None)
     if isinstance(raw, str) and raw:
-        return json.loads(raw)
+        tags = json.loads(raw)
+        if any(t["tag"] == "dj_generic" for t in tags):
+            from musicmap.eventdisplay.fit import THEME_PARTY_RX
+            m = THEME_PARTY_RX.search(_s(r.title))
+            if m:                        # the DJ rule needs to see a theme party's title, so this listing stays in
+                tags.append({"rule": "M5", "tag": "theme_party", "where": "title", "match": m.group(0).lower()})
+        return tags
     cat = " ".join(_s(getattr(r, c, None)) for c in ("genre_raw", "tags_raw", "category_raw"))
     desc = _s(getattr(r, "subtitle", None)) + " " + _s(r.description_excerpt)
     tags = text_tags(_s(r.title), cat, desc, _s(getattr(r, "venue_raw", None)))
@@ -52,6 +58,8 @@ def tags_of(r) -> list[dict]:
         if x not in have:
             # "plays" used to count as theatre: when it is the only trace, it is a musician playing
             if x == "theatre" and re.search(r"\bplays?\b", _s(r.title) + " " + desc, re.I):
+                continue
+            if x == "comedy" and re.search(r"\b(?:jazz|free) improv\b", desc, re.I):
                 continue
             tags.append({"rule": {"comedy": "M3", "theatre": "M4", "drag": "M8"}.get(x, "M2"), "tag": x,
                          "where": "description", "match": None})
@@ -88,6 +96,8 @@ def listing_verdict(tags: list[dict]) -> dict | None:
 def silent(tags: list[dict]) -> bool:
     """No live-music word, and a comedy mention or a bare DJ mention: this listing alone says nothing for or against a
     show that other listings describe."""
+    if any(t["tag"] == "theme_party" for t in tags):
+        return False
     return any(not t.get("live", True) and (t["tag"] == "dj_generic" or (t["tag"] == "comedy" and t.get("where") == "description"))
                for t in tags)
 
