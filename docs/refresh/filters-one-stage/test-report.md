@@ -28,11 +28,11 @@ All were read. Doubtful: Konpa En Rose (HK Hall), Gbedu Galore (LilliStar), NYE 
 - DoNYC artist pages of resident bar DJs counted as music links (FT11).
 
 ## Checks
-- `filters-ready` (current `main` plus this work, no listings): 467 tests pass; emit, event matching and the display step ran to the end on `main`'s present listings: 4,797 -> 4,817 displayable shows, 20 gained,
-  0 lost (DJ Tara at Winter Jazzfest was lost at first; the DJ rule now counts the NYC Jazz Record).
-- With `refresh-lost-shows-2026-12-31` added: 479 tests pass, full rebuild runs, 4,839 shows, nothing lost against this branch alone.
+- **`filters-ready`** = `main` of December 31, 10:00 ET (lost shows live) plus this work, code only, no listings. 480 tests pass. Full rebuild on the live listings: 4,585 -> 4,597 shows, 6 gained at venues and nights
+  the live map lacks, **0 lost**.
+- The new listings with lost-shows added: 4,839 shows, nothing lost against this branch alone.
 - App on the new data: type check, unit tests and build pass. Playwright: 135 passed, 27 skipped, 3 failed. Two fail with the live data as well; the load test passes when run alone.
-- Merges without conflict with `refresh-lost-shows-2026-12-31` and `coverage-collectors`; with `repeat-nights` only in two list files.
+- Merges without conflict with `coverage-collectors`; with `repeat-nights` only in two list files.
 
 ## Before these listings go live
 - `eventbrite_api` needs its second pass (about 5 h, free). A normal refresh does two; the test did one. Without it 38 live shows at Brooklyn Music Kitchen would go.
