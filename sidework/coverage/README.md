@@ -41,3 +41,8 @@ in `checks/*_overlap.csv`. Time agreement = for shows we already hold, the draft
   projected forward.
 - Folk Music Society repeating sessions are a standing list the venues did not confirm (`extras.recurrence_basis`);
   Lucinda's shows the list's times can be stale.
+
+
+## Acceptance check (2026-12-31)
+
+See acceptance/README.md. Barzakh accepted; Radegast incomplete (detail fields unread); Green Room 42, Kissa Kissa, jazz.report, KEYED UP! and FMS failed, each with listed fixes. Branch only, not vetted.
