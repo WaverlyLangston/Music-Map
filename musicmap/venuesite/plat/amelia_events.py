@@ -18,6 +18,7 @@ marks a DJ night in extras.dj; how it shows is decided elsewhere).
 """
 from __future__ import annotations
 
+import html
 import json
 import re
 from datetime import date
@@ -61,7 +62,7 @@ def items_of(j: dict, base: str, page_url: str, dj_rx: str | None, rooms: dict |
         st = (e.get("status") or "").lower()
         if st not in ("approved", "canceled", "cancelled", ""):
             continue
-        desc = re.sub(r"<[^>]+>", " ", e.get("description") or "")
+        desc = html.unescape(re.sub(r"<[^>]+>", " ", e.get("description") or ""))
         desc = re.sub(r"\s+", " ", desc).strip() or None
         name = re.sub(r"\s+", " ", e.get("name") or "").strip()
         dj = bool(dj_rx and re.search(dj_rx, f"{name} {desc or ''}", re.I))
