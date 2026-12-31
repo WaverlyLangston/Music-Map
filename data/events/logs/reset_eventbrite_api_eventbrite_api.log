@@ -1,0 +1,82 @@
+
+===== reset:eventbrite_api =====
+{
+ "reset": "eventbrite_api"
+}
+----- reset:eventbrite_api done in 0s
+[commit] events: reset:eventbrite_api (run 52911394557)
+
+===== eventbrite_api =====
+[commit] events: eventbrite_api partial (400 kept, run 52911394557)
+[commit] events: eventbrite_api partial (800 kept, run 52911394557)
+[commit] events: eventbrite_api partial (1200 kept, run 52911394557)
+[commit] events: eventbrite_api partial (1600 kept, run 52911394557)
+[commit] events: eventbrite_api partial (2000 kept, run 52911394557)
+[commit] events: eventbrite_api partial (2400 kept, run 52911394557)
+[commit] events: eventbrite_api partial (2800 kept, run 52911394557)
+[commit] events: eventbrite_api partial (3200 kept, run 52911394557)
+[commit] events: eventbrite_api partial (3400 kept, run 52911394557)
+[commit] events: eventbrite_api partial (3763 kept, run 52911394557)
+{
+ "source": "eventbrite_api",
+ "shard": null,
+ "source_type": "api",
+ "tier": "3",
+ "url": "https://www.eventbriteapi.com/v3/",
+ "found_how": "prompt list",
+ "method": "api (/v3/organizers/{id}/events/ collection window, expand=venue,organizer,ticket_availability,music_properties,category,format + /v3/events/{id}/description/) for every organizer the `eventbrite` collector found",
+ "robots": {
+  "www.eventbriteapi.com": "allowed"
+ },
+ "key": "EVENTBRITE_TOKEN",
+ "terms": "Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); 2,000 calls/hour; attribution and link back to the Eventbrite event page",
+ "status": "partial",
+ "runtime_s": 20531,
+ "notes": "",
+ "stats": {
+  "organizers": 1010,
+  "requests": 9609,
+  "seen": 3925,
+  "kept": 3763,
+  "scope_borderline": 2143,
+  "tagged_EB_M5_dj_not_vinyl_or_composer": 1664,
+  "tagged_M5_dj_generic": 1033,
+  "tagged_EB_M4_M6_not_music": 491,
+  "tagged_EB_M3_comedy": 227,
+  "tagged_M3_comedy": 445,
+  "tagged_EB_M4_filed_as_theatre": 69,
+  "tagged_M4_theatre": 251,
+  "tagged_M5_dj_vinyl": 9,
+  "dropped_other_state": 5837,
+  "tagged_M1_no_music_evidence": 1015,
+  "tagged_old_dropped_before": 447,
+  "scope_keep": 1620,
+  "tagged_EB_weak_music_evidence": 81,
+  "tagged_EB_no_music_evidence": 759,
+  "tagged_EB_M1_live_music": 159,
+  "tagged_EB_M1_live_music_in_mixed_listing": 13,
+  "tagged_M7_location_unknown": 327,
+  "tagged_EB_M3_comedy_in_description": 121,
+  "tagged_EB_M2_karaoke_trivia": 21,
+  "tagged_M2_trivia": 9,
+  "tagged_EB_M5_vinyl_or_composer_dj": 5,
+  "tagged_M5_dj_composer": 1,
+  "tagged_M8_drag": 71,
+  "dropped_outside_nyc": 162,
+  "tagged_EB_M4_filed_as_dance": 152,
+  "tagged_M2_karaoke": 10,
+  "tagged_M2_dueling_pianos": 2,
+  "tagged_EB_M4_filed_as_musical": 1
+ },
+ "fetch": {
+  "fetched": 9609,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T11:34:22+00:00"
+}
+----- eventbrite_api done in 20531s
+[commit] events: eventbrite_api (run 52911394557)
