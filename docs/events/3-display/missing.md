@@ -7,7 +7,7 @@ Generated from `data/eventdisplay/event_display.parquet` (15,599 events). Shown 
 | field | shown | hidden (stored) | missing | shown % |
 |---|---|---|---|---|
 | name | 12960 | 1741 | 898 | 83.1% |
-| performers | 7314 | 683 | 7602 | 46.9% |
+| performers | 7307 | 656 | 7636 | 46.8% |
 | date | 14583 | 121 | 895 | 93.5% |
 | start | 14061 | 219 | 1319 | 90.1% |
 | doors | 2622 | 12 | 12965 | 16.8% |
@@ -24,16 +24,16 @@ Generated from `data/eventdisplay/event_display.parquet` (15,599 events). Shown 
 
 | req_missing | events |
 |---|---|
-| none | 6732 |
-| performers | 5533 |
+| none | 6716 |
+| performers | 5549 |
 | name + performers + date + venue_name | 928 |
-| name + performers | 693 |
-| name | 490 |
-| name + performers + venue_name | 453 |
+| name + performers | 692 |
+| name | 491 |
+| name + performers + venue_name | 449 |
 | performers + venue_name | 448 |
 | venue_name | 191 |
 | date | 71 |
-| name + venue_name | 43 |
+| name + venue_name | 47 |
 | name + performers + date | 7 |
 | name + date | 4 |
 | performers + date | 3 |
@@ -48,8 +48,8 @@ Generated from `data/eventdisplay/event_display.parquet` (15,599 events). Shown 
 | performers + doors + room + status | 1705 |
 | name + performers + date + start + doors + end + venue_name + room + ticket_url + info_url + price + age_policy + status | 906 |
 | doors + end + room + ticket_url + price + age_policy + status | 679 |
-| doors + end + room + price + age_policy + status | 640 |
-| doors + end + price + age_policy + status | 464 |
+| doors + end + room + price + age_policy + status | 638 |
+| doors + end + price + age_policy + status | 463 |
 | doors + end + room + age_policy + status | 456 |
 | room + status | 421 |
 | end + status | 420 |
@@ -58,7 +58,7 @@ Generated from `data/eventdisplay/event_display.parquet` (15,599 events). Shown 
 | doors + room + age_policy + status | 316 |
 | name + performers + doors + end + room + ticket_url + price + age_policy + status | 293 |
 | name + doors + end + room + ticket_url + price + age_policy + status | 282 |
-| doors + end + room + ticket_url + info_url + age_policy + status | 270 |
+| doors + end + room + ticket_url + info_url + age_policy + status | 266 |
 
 ## Map fit
 
@@ -92,35 +92,35 @@ Out / unlikely_fit by category:
 
 | why | events |
 |---|---|
-| displayable | 5148 |
-| fit | 1645 |
-| missing fields | 1266 |
-| missing fields + fit | 7540 |
+| displayable | 5149 |
+| fit | 1644 |
+| missing fields | 1265 |
+| missing fields + fit | 7541 |
 
 ### By event kind
 
 | event_kind | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| performance | 14339 | 5135 | 1621 | 1220 | 6363 |
+| performance | 14340 | 5137 | 1620 | 1219 | 6364 |
 | parent_series | 895 | 0 | 0 | 0 | 895 |
 | listing_only | 243 | 0 | 2 | 28 | 213 |
-| parent_festival | 122 | 13 | 22 | 18 | 69 |
+| parent_festival | 121 | 12 | 22 | 18 | 69 |
 
 Fit class by event kind:
 
 | event_kind | borderline | fit | likely_fit | out | unlikely_fit |
 |---|---|---|---|---|---|
 | listing_only | 36 | 15 | 13 | 131 | 48 |
-| parent_festival | 6 | 10 | 21 | 41 | 44 |
+| parent_festival | 6 | 9 | 21 | 41 | 44 |
 | parent_series | 0 | 0 | 0 | 0 | 895 |
-| performance | 1126 | 3065 | 3321 | 2863 | 3964 |
+| performance | 1126 | 3066 | 3321 | 2863 | 3964 |
 
 ### By source mix
 
 | multi | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| single-source | 10254 | 2151 | 1061 | 1065 | 5977 |
-| multi-source | 5345 | 2997 | 584 | 201 | 1563 |
+| single-source | 10254 | 2151 | 1060 | 1065 | 5978 |
+| multi-source | 5345 | 2998 | 584 | 200 | 1563 |
 
 Fit class by source mix:
 
@@ -134,7 +134,7 @@ Fit class by source mix:
 | first_source | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
 | eventbrite_api | 3760 | 86 | 126 | 59 | 3489 |
-| donyc | 1907 | 940 | 662 | 109 | 196 |
+| donyc | 1907 | 941 | 661 | 108 | 197 |
 | allevents | 1793 | 545 | 120 | 150 | 978 |
 | venue_site | 1765 | 1325 | 110 | 121 | 209 |
 | eventbrite | 1762 | 44 | 318 | 32 | 1368 |
@@ -187,7 +187,7 @@ Fit class by first source:
 
 | borough | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| Manhattan | 9479 | 3919 | 1051 | 874 | 3635 |
+| Manhattan | 9479 | 3920 | 1050 | 873 | 3636 |
 | Brooklyn | 3488 | 1097 | 483 | 267 | 1641 |
 | Queens | 1457 | 99 | 96 | 85 | 1177 |
 | unknown | 911 | 1 | 4 | 7 | 899 |
@@ -199,7 +199,7 @@ Fit class by first source:
 | week | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
 | W53 | 2637 | 623 | 358 | 178 | 1478 |
-| W02 | 2174 | 820 | 259 | 269 | 826 |
+| W02 | 2174 | 821 | 258 | 268 | 827 |
 | W01 | 1887 | 667 | 240 | 159 | 821 |
 | W03 | 1840 | 721 | 173 | 174 | 772 |
 | W04 | 1637 | 661 | 171 | 144 | 661 |
