@@ -294,12 +294,13 @@ NICKNAME_RX = re.compile(r"(?<=\w )[\"“”‘’']\w+[\"“”‘’'](?= \w)"
 
 
 def after_party_name(title: str, have: set) -> str:
-    """'Ear, Nose, & Throat: hazzi, Tagof, bsm' -> 'hazzi, Tagof, bsm': the words before the colon name the party when an act
-    we already have stands after it and none stands before it."""
-    head, sep, tail = title.partition(": ")
+    """'Ear, Nose, & Throat: hazzi, Tagof, bsm' -> 'hazzi, Tagof, bsm': the words before the colon (or 'ft.') name the party when
+    an act we already have stands after it and none stands before it. Twice for 'NYD: Ritual: The Illustrious Blacks, Kim Anh'."""
     acts = [k for k in have if len(k) >= 3]
-    if sep and any(k in key(tail) for k in acts) and not any(k in key(head) for k in acts):
-        return tail
+    while m := re.match(r"(.*?)(?::| ft\.?| feat\.?| featuring)\s+(.+)$", title, re.I | re.S):
+        if not any(k in key(m[2]) for k in acts) or any(k in key(m[1]) for k in acts):
+            break
+        title = m[2]
     return title
 
 
