@@ -213,6 +213,12 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
         if lk:
             sig.append({"signal": f"{lk} performer(s) with music-platform link", "source": "performers",
                         "direction": "+"})
+    # FT10: "film", "reading", "panel" ... in the text of a night that bills two or more acts with music pages, at a music room or
+    # on a music calendar, says nothing about the show ("Film Benefit Show" with four bands; the band Film and Gender)
+    if neg_counts and set(neg_counts) <= {"talk_screening"} and f["perf_link"] >= 2 and pf["performer_key"].nunique() >= 2 \
+            and (venue_share(vnames) >= 0.85 or f["music_src"] >= 1):
+        f["neg_text"] = 0
+        sig = [s for s in sig if s["signal"] != "text:talk_screening"]
     # fetched page types
     for u, tr, node, verdict, rr in matched:
         if verdict != "same" or not node:
