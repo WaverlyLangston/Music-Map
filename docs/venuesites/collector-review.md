@@ -25,7 +25,7 @@ Never fix a row by getting around a block. Sites that refuse us: [blocked-sites.
 | 1 | Cassette | v_04af15624cf5 | Same 30-event cut | Same |
 | 1 | Xanadu | v_90013d986e92 | Same 30-event cut. Kept on Waverly's instruction (DICE is the ticket seller) | Same |
 | 2 | Eventbrite API | eventbrite_api | Time limit reached before the last few of about 950 organizers; 378 new organizers queued | Finish the queue next run |
-| 2 | JamBase | jambase | Only the first page of each list is served | Keep as a second source only |
+| 2 | JamBase | jambase | 2026-12-30: page-by-page reading fixed in code (branch `refresh-reader-fixes-2026-12-30`), but the site answers 403 at every address, three tries, so nothing is read | Needs a free API key (`JAMBASE_KEY`) or permission. Do not retry without one |
 | 2 | ISSUE Project Room | — | The February 26 show on its site was not listed by the reader | Check why it was missed |
 | 2 | Red Room at KGB Bar | — | Coverage not confirmed in this run | Check a sample |
 | 2 | Brooklyn Society for Ethical Culture | — | Only about the first 12 events are read | Page through the rest |
