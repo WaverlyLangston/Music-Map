@@ -1,7 +1,7 @@
 # An Beal Bocht Cafe: round 2 phase 2 batch 2 (group A)
 venue_id: v_5a9f408a5be4
 name: An Beal Bocht Cafe
-config_version: 3
+config_version: 4
 status: building
 min_interval: 2
 sources:
@@ -18,8 +18,10 @@ sources:
 note: 'Squarespace events collection (music plus readings and talks). (round 2 phase 2 batch 2) Title pattern (contract v1.2, checker-verified): An Beal Bocht titles: the act (''John Pinamonti Band'', ''Stephen
   Sunshine''), ''Riverdale Jazz Series feat. Act w/ A, B & C''; sessions, open mics, theatre and named nights not split.'
 title_performers:
-  strip: \s+\d{1,2}(?::\d\d)?(?:\s*-\s*\d{1,2}(?::\d\d)?)?\s*[ap]m$
+  strip: (?<!\bat)\s+\d{1,2}(?::\d\d)?(?:\s*-\s*\d{1,2}(?::\d\d)?)?\s*[ap]m$
   patterns:
+  - ^(?P<headliner>[^:(]+?)['’]s\s+NYE\s+extravaganza!*$
+  - ^fandango\s+w/\s*(?P<headliner>.+)$
   - ^riverdale jazz series feat\. (?P<headliner>.+?) w/\s*(?P<support>.+)$
   - ^riverdale jazz series\s+w/\s*(?P<headliner>.+)$
   - ^(?:irish trad|trad|bluegrass|open mic)(?:\s+(?:session|jam))?\s+w/\s*(?P<host>.+)$

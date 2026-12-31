@@ -114,6 +114,41 @@ def bill_from(title: str | None, support: str | None) -> list[dict] | None:
     return out
 
 
+DJ_BY_RX = re.compile(r"\b(?:sounds|music|tunes)\s+by\s+(DJ\s+[^\s,.!]+)", re.I)
+
+
+def lineup_in_text(html: str | None, listed: list[dict], place: str = "") -> list[dict]:
+    """Opt-in (config lineup_description, 2026-12-30): acts the event text lists and the widget's artist list lacks.
+    Three printed forms only, never prose: the lines under a 'LINEUP' heading; a short text of bare name lines most of
+    which are listed artists; 'sounds by DJ X' / 'music by DJ X' (the artists a party plays are not performers)."""
+    from difflib import SequenceMatcher
+    from .squarespace_events import html_lines
+    lines = [re.sub(r"\s+", " ", x).strip() for x in html_lines(html or "")]
+    lines = [x for x in lines if x]
+    clean = lambda x: re.sub(r"\s*\((?:live|dj set|dj)\)\s*$", "", x, flags=re.I).strip()  # noqa: E731
+    same = lambda a, b: SequenceMatcher(None, _fold(a), _fold(b)).ratio() >= 0.85  # noqa: E731
+    names: list[str] = []
+    at = next((i for i, x in enumerate(lines) if re.fullmatch(r"line\s?-?up\s*:?", x, re.I)), None)
+    if at is not None:
+        for x in lines[at + 1:]:
+            if re.match(r"\d", x) or len(x) > 45 or len(x.split()) > 6 or (place and _fold(x) == _fold(place)):
+                break
+            names.append(clean(x))
+    elif 2 <= len(lines) <= 10 and all(len(x) <= 45 and len(x.split()) <= 6 and not re.search(r"\d|[.!?:@]", x) for x in lines):
+        hit = sum(any(same(clean(x), a["name"]) for a in listed) for x in lines)
+        if hit >= 2 and hit * 2 > len(lines):
+            names = [clean(x) for x in lines]
+    if not names:
+        names = [m.group(1) for x in lines for m in DJ_BY_RX.finditer(x)]
+    if not names:
+        return listed
+    out = []
+    for n in names:
+        a = next((a for a in listed if same(n, a["name"])), None)
+        out.append(a or {"name": n, "act_list": True, "name_basis": "lineup_block"})
+    return out + [a for a in listed if a not in out]
+
+
 def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | None = None) -> list[dict]:
     out = []
     from .squarespace_events import _clean_name, _is_name
@@ -160,7 +195,7 @@ def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | N
         status = e.get("status") or ""
         out.append({
             "title": (e.get("name") or "").strip(), "start": f"{d}T{shown}:00" if d and shown else None, "date": d,
-            "doors": f"{d}T{dr}:00" if d and dr and disp == "start" and dr != st else None,   # v4: equal = not shown
+            "doors": f"{d}T{dr}:00" if d and dr and disp == "start" and (dr != st or cfg.get("doors_equal")) else None,   # v4: equal = not shown
             "time_text": shown or None, "end": None, "source_event_id": e.get("id"),
             "event_url": cfg["event_url"].format(id=e["id"]) if cfg.get("event_url") else None,
             "ticket_url": e.get("ticketsUrl") or None, "ticket_platform": "venuepilot" if e.get("ticketsUrl") else None,
@@ -177,6 +212,10 @@ def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | N
             "extras": {k: v for k, v in {"promoter": e.get("promoter"), "support": e.get("support") or None,
                                          "end_time": (e.get("endTime") or "")[:5] or None,
                                          "vp_status": status or None}.items() if v}})
+        if cfg.get("lineup_description"):
+            out[-1]["performers"] = lineup_in_text(e.get("description"), out[-1]["performers"], cfg.get("place") or "")
+        if not out[-1]["ticket_url"] and re.match(r"https?://", e.get("websiteUrl") or ""):
+            out[-1]["extras"]["website_url"] = e["websiteUrl"]
     return out
 
 

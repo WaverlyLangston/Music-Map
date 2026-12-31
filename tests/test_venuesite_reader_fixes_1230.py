@@ -1,3 +1,4 @@
+import re
 """2026-12-30: running orders (Hart Bar), elsewhere.club page data, LunAtico lineups and two-show nights, title rules."""
 import json
 from pathlib import Path
@@ -204,3 +205,29 @@ def test_midnight_doors_reach_the_row():
     from musicmap.venuesite.extract import times_in
     it = _ical("Nü Girl Order", "$5 cover before 2:30 AM<br>Doors at Midnight<br>12:20AM Drag Performance by Corma<br>1AM Live Set by Cori Bratz<br>1:30AM DJ Nü Dez", "20270110T043000Z")
     assert times_in(it["doors_text"])[0] == "00:00" and it["start"][11:16] == "00:20"
+
+
+def test_venuepilot_acts_in_the_text():
+    from musicmap.venuesite.plat.venuepilot import items_from, lineup_in_text
+    nye = "<p>We’re starting 2027 with a bang</p><p>LINEUP</p><p>BAYLI (LIVE)</p><p>SEVYN 0000</p><p>CLUB ECOLOGY (DJ SET)</p><p>12/31/2026</p><p>Market Hotel</p>"
+    assert names(lineup_in_text(nye, [], "Market Hotel")) == ["BAYLI", "SEVYN 0000", "CLUB ECOLOGY"]
+    party = "<p>Playing Britney Spears, Rihanna and more! sounds by DJ N0ST4LG1A</p><p>Friday January 1st</p>"
+    assert names(lineup_in_text(party, [])) == ["DJ N0ST4LG1A"]
+    arts = [{"name": "dupontpavilion"}, {"name": "The Dallas Cowboys"}, {"name": "Josephine's Next Million Miles"}]
+    txt = "<p>DupontPavillion</p><p>The Dallas Cowboys</p><p>The Speeches</p><p>Josephine's Next Million Miles</p>"
+    assert names(lineup_in_text(txt, arts)) == ["dupontpavilion", "The Dallas Cowboys", "The Speeches", "Josephine's Next Million Miles"]
+    prose = "<p>BMB Live x Trans-Pecos Present</p><p>Lightris w/ Sero</p><p>7pm</p>"
+    assert names(lineup_in_text(prose, [{"name": "Lightris"}, {"name": "Sero"}])) == ["Lightris", "Sero"]
+    ev = [{"id": 1, "name": "X", "date": "2027-01-01", "startTime": "23:00:00", "doorTime": "23:00:00"}]
+    assert items_from(ev, {}, "u")[0]["doors"] is None and items_from(ev, {"doors_equal": True}, "u")[0]["doors"] == "2027-01-01T23:00:00"
+
+
+def test_an_beal_bocht_and_soho_titles():
+    import yaml
+    from musicmap.venuesite.extract import title_split
+    ab = yaml.safe_load(open("config/venuesites/v_5a9f408a5be4.yaml"))["title_performers"]
+    assert names(title_split("Johnny Seven's NYE Extravaganza!", ab)) == ["Johnny Seven"]
+    assert names(title_split("Fandango w/Greg Insero", ab)) == ["Greg Insero"]
+    assert re.sub(ab["strip"], "", "Cafe opens at 3pm") == "Cafe opens at 3pm" and re.sub(ab["strip"], "", "Open Mic w/ Eric Sullivan 9pm") == "Open Mic w/ Eric Sullivan"
+    so = yaml.safe_load(open("config/venuesites/v_5def65d87e62.yaml"))["title_performers"]
+    assert names(title_split("Wacko & Friends", so)) == ["Wacko"]
