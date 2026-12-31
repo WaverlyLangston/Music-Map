@@ -19,12 +19,38 @@ Prices: lowestFace is the cheapest ticket before fees; fees go to extras. Perfor
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-VERSION = 2   # v2: a superTitle ending in ":" leads the title, as the page shows it
+VERSION = 3   # v2: a superTitle ending in ":" leads the title; v3: acts named by the card's own cue words
 API = "https://us-east1-venuetixprod.cloudfunctions.net/clientApi/client/calendar-and-carousel"
 NY = ZoneInfo("America/New_York")
+
+
+NAME = r"[A-Z][\w.'’-]*(?:\s+(?:[A-Z][\w.'’-]*|de|van|von|la|le)){1,3}"
+CUES = [  # (field, pattern): explicit wording on the card that names the act
+    ("superTitle", re.compile(rf"^Starring\s+({NAME})\s*$")),
+    ("superTitle", re.compile(rf"^(?:Broadway|Ragtime|Hadestown)['’]s\s+({NAME})(?:\s+is(?:\s+the)?\.*)?\s*$")),
+    ("subTitle", re.compile(rf"^(?i:Featuring|Starring|Hosted by|with)\s+({NAME})(?:\s+and Friends)?\s*$")),
+    ("title", re.compile(rf"^({NAME})\s+with\s+({NAME})\s*$")),
+]
+NOT_PERSON = re.compile(r"\b(?:Night|Show|Cabaret|Club|Call|Lining|Stages|Queens|University|College|School|Studios?|Productions?|"
+                        r"Project|Society|Choral|Sessions?|Superstar|Roulette|Swap|Remix|Concert|Variety|Party|Kids|Throwback|"
+                        r"Comedy|Americana|Lightless|Feat|Doc|Gang|Women|Boys|Girls|Roles|Revolution|Words|Memories|Sunshine|"
+                        r"Hope|Holidays?|Christmas|Santa|Elf|Spring|Winter|Class|Showcase|Sings?|Folk|Broadway|Jazz|Live|Tour)\b", re.I)
+
+
+def cue_acts(e: dict) -> list[str]:
+    """Act names the card states outright: 'Starring Faith Pasch', "Broadway's Keith White", 'with Taylor Pattie',
+    'Seth Sikes with Tedd Firth'; or a title that is just a person's name ('Lauren Rose'). Prose is not read."""
+    for f, rx in CUES:
+        m = rx.match((e.get(f) or "").strip())
+        if m:
+            names = [g.strip() for g in m.groups() if g]
+            if not any(re.match(r"(?:Most|Biggest|Best|Greatest|Favorite|Ultimate|New|Next)\b", n) or NOT_PERSON.search(n) for n in names):
+                return names
+    return []
 
 
 def items_of(j: dict, site: str) -> list[dict]:
@@ -35,6 +61,9 @@ def items_of(j: dict, site: str) -> list[dict]:
         d = datetime.fromtimestamp(e["dateTime"] / 1000, NY)
         acts = [{"name": a["name"].strip(), "role": "headliner" if i == 0 else "support", "act_list": True}
                 for i, a in enumerate(e.get("artists") or []) if isinstance(a, dict) and (a.get("name") or "").strip()]
+        if not acts:
+            acts = [{"name": n, "role": "headliner" if i == 0 else "support", "act_list": False, "basis": "card wording"}
+                    for i, n in enumerate(cue_acts(e))]
         face, fees = e.get("lowestFace"), e.get("lowestFees")
         sup = (e.get("superTitle") or "").strip()
         # a superTitle ending in ':' is the name the page prints before the title ('Francesca Litterio: Identity Crisis')

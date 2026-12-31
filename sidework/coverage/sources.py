@@ -65,6 +65,31 @@ JR_LEAD = re.compile(r"^\s*(?:featuring|feat\.?|ft\.?|with)\s+", re.I)
 JR_NOT_NAME = re.compile(r"^(?:sponsored\b|a program of\b|presented by\b)|keyed up", re.I)
 
 
+GROUP_WORD = r"(?:Trio|Quartet|Quintet|Sextet|Septet|Octet|Nonet|Duo|Band|Big Band|Orchestra|Ensemble|Group|Project|Solo)"
+
+
+def jr_leader(title: str) -> str | None:
+    """'Hendrik Meurkens Quintet' -> 'Hendrik Meurkens'; 'Ms. Lisa Fischer featuring ...' -> 'Lisa Fischer'."""
+    t = re.split(r"\s+(?:featuring|feat\.?|ft\.?|with|&|\+|plus)\s+|\s*[:(|]", title or "", maxsplit=1, flags=re.I)[0]
+    t = re.sub(r"^(?:Ms\.|Mr\.|Dr\.)\s+", "", t.strip())
+    m = re.match(rf"^((?:[A-Z][\w.'’-]*\s+){{1,3}}?[A-Z][\w.'’-]*)(?:['’]s)?\s+{GROUP_WORD}\b", t)
+    return m.group(1).strip() if m else None
+
+
+def jr_described_lineup(desc: str | None) -> list[str]:
+    """Birdland descriptions open 'with: Scott Robinson (saxes, trumpet) Helen Sung (piano) ...'."""
+    m = re.match(r"\s*with:\s*(.+)", desc or "", re.I | re.S)
+    if not m:
+        return []
+    names = []
+    for nm in re.finditer(r"([A-Z][\w.'’-]*(?:\s+[A-Z][\w.'’-]*){0,3})\s*\(([^)]{1,40})\)", m.group(1)[:600]):
+        if nm.start() > 0 and not re.fullmatch(r"[\s,;&]*", m.group(1)[: nm.start()][-3:] or " ") and len(names) and \
+                m.group(1)[: nm.start()].rstrip()[-1:] not in ")":
+            break                       # the lineup has ended and the bio prose begins
+        names.append(nm.group(1).strip())
+    return names
+
+
 def jr_performers(s: dict) -> list[dict]:
     out = []
     for p in s.get("lineup") or []:
@@ -78,11 +103,30 @@ def jr_performers(s: dict) -> list[dict]:
             row["external_ids"] = {"instrument": p["instrument"]}
         out.append(row)
     if not out:
+        for n in jr_described_lineup(s.get("description")):
+            out.append({"name": n, "name_basis": "description lineup ('with: Name (instrument)')"})
+    if not out:
         for n in s.get("artists") or []:
             n = JR_LEAD.sub("", str(n or "")).strip()
-            if n and not JR_NOT_NAME.search(n):
+            if n and not JR_NOT_NAME.search(n) and n.lower() != (s.get("title") or "").strip().lower():
                 out.append({"name": n, "name_basis": "artists_field"})
+    lead = jr_leader(s.get("title") or "")
+    if out and lead:          # the leader named in the title comes first (django lists the drummer first for 'Richard Baratta Quintet')
+        i = next((k for k, p in enumerate(out) if p["name"].lower() == lead.lower()), None)
+        if i:
+            out.insert(0, out.pop(i))
+        if i is not None:
+            out[0]["role_stated"] = "headliner"
     return out
+
+
+def jr_price(s: dict) -> tuple[float | None, float | None]:
+    """'$35.46–$45.76' -> (35.46, 45.76); '$20' -> (20, 20); else the API's price_min alone."""
+    nums = [float(x) for x in re.findall(r"\$\s?(\d+(?:\.\d\d)?)", s.get("price") or "")]
+    if nums:
+        return min(nums), max(nums)
+    pm = s.get("price_min")
+    return (pm, pm) if isinstance(pm, (int, float)) else (None, None)
 
 
 def jr_rows(shows: list[dict], skip_sources=JR_SKIP_SOURCES):
@@ -101,7 +145,7 @@ def jr_rows(shows: list[dict], skip_sources=JR_SKIP_SOURCES):
               "title": (s.get("title") or "").strip(), "date": night, "start": start, "end": end,
               "status": s.get("status"), "description": s.get("description"),
               "ticket_url": s.get("ticket_url"), "price_text": s.get("price"),
-              "price_min": s.get("price_min"), "category": "jazz listing",
+              "price_min": jr_price(s)[0], "price_max": jr_price(s)[1], "category": "jazz listing",
               "extras": {"jr_source": src, "jr_kind": kind, "jr_short_code": s.get("short_code"),
                          "jr_created_at": s.get("created_at"), "jr_updated_at": s.get("updated_at"),
                          "jr_venue_id": v.get("id"), "via": "jazz.report"}}
@@ -174,6 +218,102 @@ def addr_parts(addr: str | None) -> dict:
             "city": m.group(1).strip() if m else None, "zip": z.group(1) if z else None}
 
 
+NYC_HINT = re.compile(r"\b(?:NY|New York|Brooklyn|Bklyn|BK|Queens|Bronx|Staten Island|Manhattan|Harlem|Astoria|Woodhaven|"
+                      r"Ridgewood|Bushwick|Williamsburg|Bed-Stuy|Long Island City|Jackson Heights|Sunnyside|Flushing|"
+                      r"Tribeca|Midtown|PLG|East Village|Morningside Heights)\b|\b1(?:0[0-4]|1[0-6])\d\d\b", re.I)
+OTHER_STATE = re.compile(r"\b(?:NJ|New Jersey|VT|Vermont|CT|Connecticut|PA|Pennsylvania|MA)\b|,\s*(?:0[1-9]|[2-9])\d{4}\b")
+KU_OWN_SITE = re.compile(r"lun[aà]tico", re.I)
+KU_GENERIC = re.compile(r"^(?:live jazz|jazz|nightly show|music explorers|.*\bjam session\b|.*\bjazz brunch\b|.*block party|"
+                        r"sunday nights|monday nights|tuesday nights|wednesday nights|thursday nights|friday night jazz|"
+                        r"prospect park sessions|.*\bmonday night jazz)\b", re.I)
+
+
+def ku_in_nyc(address: str | None, title: str) -> bool:
+    """Keep NYC events: drop on another state; keep on a NYC zip, borough or neighborhood in the address or in the
+    title's '(Neighborhood)' tag."""
+    a = address or ""
+    if OTHER_STATE.search(a) or re.search(r"\((?:[^)]*\b(?:NJ|VT|CT|PA)\b)[^)]*\)", title or ""):
+        return False
+    tag = " ".join(re.findall(r"\(([^)]*)\)", title or ""))
+    return bool(NYC_HINT.search(a) or NYC_HINT.search(tag))
+
+
+LEARN = re.compile(r"^(.+?)\s*\(learn more!?\)\s*$", re.I)
+PNAME = r"[A-Z][\w.'’-]+(?:\s+(?:La|De|Van|de|van)?\s*[A-Z][\w.'’-]+){1,2}"
+
+
+def ku_page_parts(lines: list[str]) -> dict:
+    """Event page footer: 'Venue (learn more!)', its address lines, then each act as 'Act (learn more!)'.
+    Also 'Name (host)' and 'Join Name and ...' in the text. Returns venue, address, acts."""
+    out = {"venue": None, "address": None, "acts": []}
+    learn = [(i, LEARN.match(x).group(1).strip()) for i, x in enumerate(lines) if LEARN.match(x)]
+    if learn:
+        i0, out["venue"] = learn[0]
+        addr = []
+        for x in lines[i0 + 1:]:
+            if LEARN.match(x) or re.match(r"^(?:Website|Instagram|Facebook|Spotify|Bandcamp|YouTube)$", x, re.I):
+                break
+            addr.append(x)
+        out["address"] = ", ".join(addr) or None
+        out["acts"] = [n for _, n in learn[1:]]
+    txt = " ".join(lines)
+    for m in re.finditer(rf"({PNAME})\s*\(host\)", txt):
+        out["acts"].append(m.group(1))
+    for m in re.finditer(rf"\bJoin\s+({PNAME})\s+and\b", txt):
+        out["acts"].append(m.group(1))
+    seen, acts = set(), []
+    for a in out["acts"]:
+        if a.lower() not in seen and a != out["venue"]:
+            seen.add(a.lower())
+            acts.append(a)
+    out["acts"] = acts
+    return out
+
+
+def ku_page_venue(soup) -> tuple[str, str] | None:
+    """Event page location block ('Ix  43 Lincoln Rd, Brooklyn, NY 11225 (map)'): name and address."""
+    for sel in (".eventitem-meta-address", ".event-meta-address", "address"):
+        el = soup.select_one(sel)
+        if el is None:
+            continue
+        parts = [x.get_text(" ", strip=True) for x in el.select(".eventitem-meta-address-line, .event-meta-address-line, span, li")] or [el.get_text(" ", strip=True)]
+        parts = [p for p in parts if p and p.lower() != "(map)"]
+        if parts and not re.match(r"\d", parts[0]):
+            return parts[0], ", ".join(parts[1:]) or None
+    return None
+
+
+def ku_price(lines: list[str], page_txt: str) -> str | None:
+    """'No cover' wins; a '$' line about food or drink deals is not a price; Jazz Generation's mission line is not one."""
+    if re.search(r"\bno cover\b|\bfree (?:admission|entry|show)\b|\balways\s+[“\"]?free", page_txt, re.I):
+        return "No cover"
+    for ln in lines:
+        if "$" in ln and not re.search(r"oyster|beer|wine|cocktail|happy hour|drink|food|menu|half price", ln, re.I):
+            return ln.strip()
+    return None
+
+
+def ku_performers(title: str, venue_name: str | None) -> list[dict]:
+    """The act named in the title: 'Tim Norton Trio at Diwine Bar', 'Patience Higgins Friday Jazz at ...',
+    '... with Oscar Caucaly Quartet', 'Kazemde George @ Ruth on Flatbush'. Generic series names give none."""
+    t = re.sub(r"\s*\([^)]*\)\s*$", "", title or "").strip(" -!")
+    acts = []
+    w = re.search(r"\bwith\s+(.+?)(?:\s+and\s+special guests?)?$", t, re.I)
+    if w and not re.match(r"keyed up", w.group(1), re.I):
+        acts.append(w.group(1))
+    else:
+        lead = re.split(r"\s+(?:at|@)\s+", t, maxsplit=1, flags=re.I)[0]
+        lead = re.sub(r"\s+(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?:s)?\s+(?:night\s+)?jazz$", "", lead, flags=re.I)
+        if lead != t and not KU_GENERIC.match(lead) and not (venue_name and venue_name.lower()[:6] in lead.lower()):
+            acts.append(lead)
+    out = []
+    for a in acts:
+        a = a.strip()
+        if a and len(a) <= 60 and not KU_GENERIC.match(a):
+            out.append({"name": a.title() if a.isupper() else a, "name_basis": "title (act named in the listing title)"})
+    return out
+
+
 @source("keyedup", "listing", url=KU_CAL, tier="1", found_how="coverage research 2026-12-31 (duet)",
         method="html (Squarespace summary list, rolling week) + event pages (Squarespace eventitem meta)",
         terms="none found; robots blocks ?month=, ?view=, ?format=json and /api/ (not used)")
@@ -187,9 +327,9 @@ def keyedup(ctx: EvCtx):
     ctx.stats["list_rows"] = len(rows)
     seen: set = set()
     for r in rows:
-        if r["end_ms"]:
+        if r["end_ms"]:     # only skip what has plainly ended; the event page's own date decides the rest
             end_d = datetime.fromtimestamp(r["end_ms"] / 1000, tz=timezone.utc).astimezone(NY).date()
-            if end_d < a or end_d > b + timedelta(days=1):
+            if end_d < a - timedelta(days=1):
                 ctx.bump("outside_window_list")
                 continue
         d = ctx.get(r["url"], raise_blocked=False, max_age_h=24)
@@ -213,10 +353,23 @@ def keyedup(ctx: EvCtx):
         if not dates:
             ctx.bump("no_date")
             continue
+        if dates[0] < a.isoformat() or dates[0] > b.isoformat():
+            ctx.bump("outside_window_page")
+            continue
         page_txt = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
         venue_name = r["venue"]
         address = r["address"]
         venue_basis = "calendar location"
+        if venue_name and re.match(r"\d", venue_name):      # the calendar's location label is an address ('108 Patchen Ave')
+            address = address or venue_name
+            venue_name = None
+        body = soup.select_one(".eventitem-column-content, .sqs-layout, .eventitem-content")
+        lines = html_lines(body) if body is not None else []
+        parts = ku_page_parts(lines)
+        if not venue_name and parts["venue"]:
+            venue_name, venue_basis = parts["venue"], "event page ('Venue (learn more!)')"
+        if parts["address"] and re.search(r"\b\d{5}\b", parts["address"]) and not re.search(r"\b\d{5}\b", address or ""):
+            address = parts["address"]          # the page's own address line has the ZIP the calendar label lacks
         if not venue_name:          # KEYED UP! titles read 'Act @ Venue (Neighborhood)'; used only for the venue name
             vm = re.search(r"\s@\s+(?:the\s+)?(.+?)(?:\s+(?:Mondays|Tuesdays|Wednesdays|Thursdays|Fridays|Saturdays|Sundays)!?)?\s*\(", e["title"] or r["title"], re.I)
             venue_name = vm.group(1).strip() if vm else None
@@ -224,11 +377,9 @@ def keyedup(ctx: EvCtx):
         if not address:
             am = re.search(r"\(map\)\s+(.+?)\s+United States", page_txt)
             address = am.group(1) if am else None
-        if address and not re.search(r"\bNY\b|New York", address):
+        if not ku_in_nyc(address, e["title"] or r["title"]):
             ctx.bump("dropped_outside_nyc_address")          # Burlington VT, New Jersey listings
             continue
-        body = soup.select_one(".eventitem-column-content, .sqs-layout, .eventitem-content")
-        lines = html_lines(body) if body is not None else []
         t0, t1 = _hhmm(times[0]) if times else None, _hhmm(times[1]) if len(times) > 1 else None
         start = f"{dates[0]}T{t0[0]:02d}:{t0[1]}:00" if t0 else None
         end = f"{dates[-1]}T{t1[0]:02d}:{t1[1]}:00" if t1 else None
@@ -238,9 +389,11 @@ def keyedup(ctx: EvCtx):
             continue
         seen.add(key)
         ap = addr_parts(address)
+        title = e["title"] or r["title"]
+        ptxt = ku_price(lines, page_txt)
         ev = {"source_event_id": urlsplit(r["url"]).path, "source_url": r["url"], "fetch_method": "html+detail",
-              "title": e["title"] or r["title"], "date": dates[0], "start": start, "end": end,
-              "description": "\n".join(lines), "price_text": price_line(lines) if lines else None,
+              "title": title, "date": dates[0], "start": start, "end": end,
+              "description": "\n".join(lines), "price_text": ptxt,
               "category": "KEYED UP! jazz program listing", "organizer_name": "KEYED UP! (Jazz Generation)",
               "organizer_url": "https://jazzgeneration.org/keyed-up",
               "extras": {"list_page": p.url, "times_text": times, "dates_seen": dates, "via": "jazzgeneration.org",
@@ -248,7 +401,13 @@ def keyedup(ctx: EvCtx):
                          "venue_basis": venue_basis}}
         venue = {"name": venue_name, "address_raw": ap.get("address_raw"), "street": ap.get("street"),
                  "city": ap.get("city"), "zip": ap.get("zip")}
-        ctx.add(ev, [], venue)
+        if venue_name and KU_OWN_SITE.search(venue_name):
+            ctx.bump("skipped_venue_has_own_collector")      # Bar Lunatico: its own site (accepted collector) wins
+            continue
+        acts = [{"name": a, "name_basis": "event page (act line or host)"} for a in parts["acts"]]
+        if not acts:
+            acts = ku_performers(title, venue_name)
+        ctx.add(ev, acts, venue)
 
 
 # ======================================================================== Folk Music Society of NY ==

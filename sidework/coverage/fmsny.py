@@ -141,7 +141,7 @@ def split_listing(text: str) -> tuple[str, dict]:
     title = re.sub(r"\b\d{1,2}(?::\d\d)?\s*[ap]?\.?m?\.?\s*-\s*\d{1,2}(?::\d\d)?\s*\+?\s*-?\s*[ap]\.?m?\b\.?", " ", title, flags=re.I)
     title = re.sub(r"\((?:bet|betw|between)\b[^)]*\)|\b(?:Bklyn|Mnhttn)\b\.?", " ", title, flags=re.I)
     title = re.sub(r"\s+", " ", title).strip(" ,;:-.")
-    b = borough_of(t)
+    b = borough_of(t.replace(title, " ", 1) if title else t)   # the place part only, never a word in the title
     if b:
         venue["borough"] = b
     return title, venue
@@ -313,12 +313,97 @@ def society_items(text: str, issue_year: int, issue_month: int) -> list[dict]:
     return out
 
 
+HOST_RX = re.compile(r"(?:\b(?i:hosted by|led by|host:|join leader)\s+)([A-Z][\w.'’-]+(?:\s+(?:van\s+|de\s+)?[A-Z][\w.'’-]+){1,2})")
+
+
+def hosts_of(text: str) -> list[dict]:
+    """'hosted by Allison Kelly', 'led by Don Meade', 'Host: Matthew Christian', 'Join leader Arwen van Stigt'."""
+    out, seen = [], set()
+    for m in HOST_RX.finditer(re.sub(r"\s+", " ", _norm(text))):
+        n = m.group(1).strip(" .,;")
+        if n.lower() not in seen:
+            seen.add(n.lower())
+            out.append({"name": n, "name_basis": "listing text (host/leader)", "role_stated": "host"})
+    return out
+
+
+def glance_items(text: str, issue_year: int, issue_month: int) -> list[dict]:
+    """Page 1 'Events at a Glance': 'Sat, 9: text' lines under a month header; a line that starts ': text' is a
+    second event on the date above it. Lines with no day number ('Sun, :') are skipped."""
+    t = _norm(text)
+    head = t[: t.find("Table of Contents")] if "Table of Contents" in t else t[:4000]
+    out, month, last = [], None, None
+    for raw in head.split("\n"):
+        ln = raw.strip()
+        mm = re.fullmatch(r"(January|February|March|April|May|June|July|August|September|October|November|December)", ln)
+        if mm:
+            month = MONTHS[mm.group(1).upper()]
+            last = None
+            continue
+        if not month:
+            continue
+        dm = re.match(r"^(?:Mon|Tue|Tues|Wed|Thur|Thu|Fri|Sat|Sun)\w*,\s*(\d{1,2})\s*:\s*(.+)$", ln)
+        if dm:
+            y = issue_year + (1 if month < issue_month else 0)
+            try:
+                last = date(y, month, int(dm.group(1)))
+            except ValueError:
+                last = None
+                continue
+            out.append({"date": last, "text": dm.group(2).strip(" †")})
+        elif ln.startswith(":") and last:
+            out.append({"date": last, "text": ln[1:].strip(" †")})
+        elif re.match(r"^(?:Mon|Tue|Tues|Wed|Thur|Thu|Fri|Sat|Sun)\w*,\s*:", ln):
+            last = None
+    return [it for it in out if not NOT_NYC.search(it["text"]) and not re.search(r"board of directors|meeting", it["text"], re.I)]
+
+
+def pvc_items(text: str, issue_year: int, issue_month: int) -> tuple[list[dict], str | None, str | None]:
+    """The Peoples' Voice Cafe ad: 'Saturday at 8PM' and 'Jan. 9: J.M. Clifford + Lydia Sylvia Martin' lines."""
+    t = _norm(text)
+    i = t.find("Peoples’ Voice Cafe\nat Judson")
+    if i < 0:
+        i = t.find("Peoples' Voice Cafe\nat Judson")
+    if i < 0:
+        return [], None, None
+    blk = t[i: i + 1500]
+    tm = re.search(r"Saturday at (\d{1,2})\s*PM", blk, re.I)
+    start = f"{int(tm.group(1)) % 12 + 12:02d}:00" if tm else None
+    pm = re.search(r"Suggested\s+donation:\s*\$(\d+)", blk, re.I)
+    lines, out = blk.split("\n"), []
+    for k, ln in enumerate(lines):
+        m = re.match(r"^\s*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s*(\d{1,2})\s*:\s*(.+)$", ln)
+        if not m:
+            if re.match(r"\s*Suggested", ln):
+                break
+            continue
+        body = m.group(3).strip()
+        if body.endswith("+") or body.endswith("with"):
+            body += " " + lines[k + 1].strip()
+        mo = MON3[m.group(1).lower()]
+        y = issue_year + (1 if mo < issue_month else 0)
+        out.append({"date": date(y, mo, int(m.group(2))), "text": body})
+    return out, start, (f"Suggested donation ${pm.group(1)}" if pm else None)
+
+
+def _vout(v: dict) -> dict:
+    """city 'New York' only with a known borough: the pipeline reads a bare 'New York' as Manhattan (a guess)."""
+    return {**v, "city": "New York"} if v.get("borough") else dict(v)
+
+
+def _similar(a: str, b: str) -> bool:
+    w = lambda x: set(re.findall(r"[a-z]{4,}", (x or "").lower()))
+    A, B = w(a), w(b)
+    return bool(A and B) and len(A & B) / min(len(A), len(B)) >= 0.5
+
+
 def fmsny_rows(text: str, pdf_url: str, a: date, b: date, repeating: bool = True, stats: dict | None = None):
     stats = stats if stats is not None else {}
     im = re.search(r"FMS(\d{4})-(\d{2})", pdf_url)
     iy, imo = int(im.group(1)), int(im.group(2))
     issue = f"{iy}-{imo:02d}"
     seen: set = set()
+    titles: dict = {}
 
     def _key(d, venue, title):
         return (d, (venue.get("name") or re.sub(r"\W+", "", title.lower())[:18]).lower())
@@ -344,7 +429,8 @@ def fmsny_rows(text: str, pdf_url: str, a: date, b: date, repeating: bool = True
                   "extras": {"issue": issue, "listing_text": it["text"], "time_text": ttxt,
                              "place_basis": venue.get("place_basis"), "dates_basis": "dates printed in the listing",
                              "via": "folkmusicny.org newsletter"}}
-            yield ev, [], {**{k2: v for k2, v in venue.items() if k2 != "place_basis"}, "city": "New York"}
+            titles.setdefault(d, []).append(title)
+            yield ev, hosts_of(it["text"]), _vout({k2: v for k2, v in venue.items() if k2 != "place_basis"})
     for it in dated_items(text, iy, imo):
         if not (a <= it["date"] <= b):
             continue
@@ -365,7 +451,43 @@ def fmsny_rows(text: str, pdf_url: str, a: date, b: date, repeating: bool = True
               "extras": {"issue": issue, "listing_text": it["text"], "mark": it["mark"] or None,
                          "time_text": ttxt, "weekday_mismatch": it.get("weekday_mismatch"),
                          "place_basis": venue.pop("place_basis", None), "via": "folkmusicny.org newsletter"}}
-        yield ev, [], {**venue, "city": "New York"}
+        titles.setdefault(d, []).append(title)
+        yield ev, hosts_of(it["text"]), _vout(venue)
+    for it in glance_items(text, iy, imo):          # page 1 items the calendar pages leave out (Five Borough Fling)
+        if not (a <= it["date"] <= b):
+            continue
+        d = it["date"].isoformat()
+        title, venue = split_listing(it["text"])
+        if any(_similar(title, t2) for t2 in titles.get(d, [])):
+            continue
+        pl = place_of(it["text"])
+        if pl and not venue.get("street"):
+            venue = {**venue, **{k: v for k, v in pl.items() if k != "basis"}}
+        s, e, ttxt = times_of(it["text"])
+        titles.setdefault(d, []).append(title)
+        ev = {"source_event_id": f"fmsny|{issue}|glance|{d}|{title}"[:200], "source_url": pdf_url, "fetch_method": "pdf",
+              "title": title, "date": d, "start": f"{d}T{s}:00" if s else None,
+              "end": f"{d}T{e}:00" if e and s and e > s else None, "description": it["text"],
+              "category": "folk calendar listing (events at a glance)",
+              "extras": {"issue": issue, "listing_text": it["text"], "time_text": ttxt, "via": "folkmusicny.org newsletter"}}
+        yield ev, hosts_of(it["text"]), _vout(venue)
+    pv, pv_start, pv_price = pvc_items(text, iy, imo)
+    for it in pv:                                   # the Peoples' Voice Cafe ad (its own season list, p. 12)
+        if not (a <= it["date"] <= b):
+            continue
+        d = it["date"].isoformat()
+        if any(_similar(it["text"], t2) for t2 in titles.get(d, [])):
+            continue
+        titles.setdefault(d, []).append(it["text"])
+        perfs = [{"name": n.strip(), "name_basis": "ad lineup"} for n in re.split(r"\s*\+\s*|\s+&\s+", it["text"])
+                 if n.strip() and not re.search(r"celebration|circle|friends", n, re.I)]
+        ev = {"source_event_id": f"fmsny|{issue}|pvc|{d}"[:200], "source_url": pdf_url, "fetch_method": "pdf",
+              "title": it["text"], "date": d, "start": f"{d}T{pv_start}:00" if pv_start else None,
+              "description": "Peoples' Voice Cafe ad: " + it["text"], "price_text": pv_price,
+              "category": "folk concert (venue ad in the newsletter)",
+              "extras": {"issue": issue, "listing_text": it["text"], "via": "folkmusicny.org newsletter (Peoples' Voice Cafe ad)"}}
+        yield ev, perfs, {"name": "Peoples' Voice Cafe at Judson Memorial Church", "street": "239 Thompson St",
+                          "borough": "Manhattan", "zip": "10012", "city": "New York"}
     if not repeating:
         return
     for it in repeating_items(text):
@@ -394,4 +516,4 @@ def fmsny_rows(text: str, pdf_url: str, a: date, b: date, repeating: bool = True
                              "recurrence_basis": "standing list in the FMSNY newsletter; venue did not confirm this date",
                              "place_basis": venue.get("place_basis"), "via": "folkmusicny.org newsletter"}}
             v = {k: x for k, x in venue.items() if k != "place_basis"}
-            yield ev, [], {**v, "city": "New York"}
+            yield ev, hosts_of(it["text"]), _vout(v)

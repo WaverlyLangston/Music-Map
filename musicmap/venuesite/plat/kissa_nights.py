@@ -16,7 +16,7 @@ import re
 
 from bs4 import BeautifulSoup
 
-VERSION = 2   # v2: also the guest-selector list (.dj-entry), which names nights the calendar lacks
+VERSION = 3   # v2: guest-selector list; v3: route render (the page adds booked nights by script), $ per person, sold out
 LIVE_RX = re.compile(r"\b(?:the players perform|perform(?:s|ing)? live|live (?:performance|set|music)|in concert)\b", re.I)
 
 
@@ -38,6 +38,10 @@ def items_of(html: str, page_url: str) -> list[dict]:
                 continue
             label, tm, sub, body = (_t(sl.select_one(s)) for s in (".kk-tk", ".kk-time", ".kk-sub", ".kk-body"))
             cover = _t(sl.select_one(".kk-free"))
+            pm = re.search(r"\$\s?(\d+(?:\.\d\d)?)\s*per person", sub)
+            if pm and not re.search(r"\$\d", cover):
+                cover = sub            # '$50 per person · all of it food and drink credit' (ticketed nights)
+            sold = sl.select_one(".kk-so") is not None
             m = re.search(r"needle\s+(\d{1,2}(?::\d\d)?\s*[AP]M)", tm, re.I)
             time_text = m.group(1) if m else tm
             doors = re.search(r"doors\s+(\d{1,2}(?::\d\d)?\s*[AP]M)", tm, re.I)
@@ -48,7 +52,10 @@ def items_of(html: str, page_url: str) -> list[dict]:
                         "doors_text": doors.group(1) if doors else None,
                         "description": "\n".join(x for x in (sub, body) if x) or None,
                         "price_text": cover or None,
-                        "free": True if re.search(r"\bfree\b|no cover", cover, re.I) else None,
+                        "price_min": float(pm.group(1)) if pm else None,
+                        "price_max": float(pm.group(1)) if pm else None,
+                        "status_raw": "Sold out" if sold else None,
+                        "free": True if not pm and re.search(r"\bfree\b|no cover", cover, re.I) else None,
                         "event_url": link["href"] if link else f"{page_url.rstrip('/')}/#{d}",
                         "ticket_url": res["href"] if res else None,
                         "source_event_id": f"{d}|{i}|{title}"[:200], "source_url": page_url,
@@ -110,13 +117,47 @@ def selector_items(html: str, page_url: str, today) -> list[dict]:
     return out
 
 
+def _render(u: str, ua: str) -> tuple[int, str]:
+    """The page's own script adds booked nights (data-source="booking") to the calendar; read it as a browser shows it."""
+    import time
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        br = pw.chromium.launch()
+        pg = br.new_context(user_agent=ua, locale="en-US", timezone_id="America/New_York").new_page()
+        r = pg.goto(u, wait_until="domcontentloaded", timeout=90_000)
+        try:
+            pg.wait_for_selector('.kk-slot[data-source="booking"]', timeout=30_000)
+        except Exception:  # noqa: BLE001  (no booked nights this month: the static cards stand)
+            pass
+        time.sleep(2)
+        status, html = (r.status if r else 0), pg.content()
+        br.close()
+    return status, html
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     u = cfg.get("url", "https://kissakissa.us/upcoming/")
-    p = ctx.get(u)
-    if not p.ok:
-        ctx.stats["errors"].append(f"kissa_nights: {p.status} {u}")
-        return []
-    from datetime import date
+    from datetime import date, datetime
+    if cfg.get("route") == "render":
+        from musicmap import config
+        try:
+            status, html = _render(u, config.USER_AGENT)
+        except Exception as e:  # noqa: BLE001
+            ctx.stats["errors"].append(f"kissa_nights render: {type(e).__name__}: {e}"[:300])
+            return []
+        ctx.stats["requests"] = ctx.stats.get("requests", 0) + 1
+        if status != 200 or re.search(r"verify you are human|cf-challenge", html[:20000], re.I):
+            ctx.stats["errors"].append(f"kissa_nights render: {status} or a check page")
+            return []
+
+        class _P:
+            body, url, fetched_at = html, u, datetime.now().astimezone().isoformat(timespec="seconds")
+        p = _P()
+    else:
+        p = ctx.get(u)
+        if not p.ok:
+            ctx.stats["errors"].append(f"kissa_nights: {p.status} {u}")
+            return []
     items = items_of(p.body, p.url)
     have = {(it["date"], re.sub(r"\W+", "", it["title"].lower())) for it in items}
     for it in selector_items(p.body, p.url, cfg.get("_today") or date.today()):

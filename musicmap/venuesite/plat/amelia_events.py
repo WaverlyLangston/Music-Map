@@ -24,10 +24,30 @@ from datetime import date
 
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 2   # v2: route render (browser read; Waverly 2026-12-31)
+VERSION = 3   # v2: route render (browser read); v3: room from the location list, acts from the title
 
 
-def items_of(j: dict, base: str, page_url: str, dj_rx: str | None) -> list[dict]:
+FT = re.compile(r"\s+(?:ft\.?|feat\.?|featuring)\s+", re.I)
+BANDISH = re.compile(r"^the\s|\b(?:band|quartet|trio|quintet|players|orchestra|ensemble)$", re.I)
+
+
+def title_acts(name: str, no_act_rx: str | None) -> list[dict]:
+    """Radegast titles name the act ('Lynn Ligammari Quartet'); 'Series ft Act' names the act after 'ft', and a band
+    before it is kept too ('The Mooks ft Vic Ruggiero of The Slackers'). Titles matching no_act_rx name none."""
+    t = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
+    if not t or (no_act_rx and re.search(no_act_rx, t, re.I)):
+        return []
+    parts = FT.split(t, maxsplit=1)
+    if len(parts) == 2:
+        names = ([parts[0]] if BANDISH.search(parts[0].strip()) else []) + [parts[1]]
+    else:
+        names = [t]
+    return [{"name": n.strip(), "role": "headliner" if i == 0 else "support", "basis": "event title"}
+            for i, n in enumerate(names) if n.strip()]
+
+
+def items_of(j: dict, base: str, page_url: str, dj_rx: str | None, rooms: dict | None = None,
+             acts_from_title: bool = False, no_act_rx: str | None = None) -> list[dict]:
     out = []
     for e in (j.get("data") or {}).get("events") or []:
         if not e.get("show", True):
@@ -45,6 +65,8 @@ def items_of(j: dict, base: str, page_url: str, dj_rx: str | None) -> list[dict]
             if not s:
                 continue
             out.append({"title": name, "start": s, "end": en if en and en > s else None,
+                        "room": (rooms or {}).get(e.get("locationId")),
+                        "performers": (title_acts(name, no_act_rx) or None) if acts_from_title else None,
                         "description": desc, "status_text": "cancelled" if st.startswith("cancel") else None,
                         "event_url": page_url, "source_event_id": f"{e.get('id')}|{per.get('id')}",
                         "source_url": page_url,
@@ -78,10 +100,18 @@ def _render(ctx, cfg: dict, a: str, b: str) -> list[dict]:
                                        f"(status {r.status if r else None}); stopped, nothing solved")
             br.close()
             return []
+        rooms = {}
+        try:      # the calendar's own location list (Bar Stage, Garden, ...): one request
+            st, body = pg.evaluate("async (u) => { const r = await fetch(u, {credentials: 'same-origin'});"
+                                   " return [r.status, await r.text()]; }",
+                                   f"{base}/wp-admin/admin-ajax.php?action=wpamelia_api&call=/entities&types=locations&lite=true")
+            ctx.stats["requests"] += 1
+            rooms = {x.get("id"): x.get("name") for x in (json.loads(body).get("data") or {}).get("locations") or []}
+        except Exception:  # noqa: BLE001
+            ctx.stats["errors"].append("amelia_events: location list not read")
         page, total = 1, None
         while page <= 20:
-            if page > 1:
-                time.sleep(delay)
+            time.sleep(delay)
             u = f"{base}/wp-admin/admin-ajax.php?action=wpamelia_api&call=/events&dates[]={a}&dates[]={b}&page={page}"
             res = pg.evaluate("async (u) => { const r = await fetch(u, {credentials: 'same-origin'});"
                               " return [r.status, await r.text()]; }", u)
@@ -92,7 +122,7 @@ def _render(ctx, cfg: dict, a: str, b: str) -> list[dict]:
             except ValueError:
                 ctx.stats["errors"].append(f"amelia_events render: page {page} status {st}, not JSON; stopped")
                 break
-            got = items_of(j, base, page_url, cfg.get("dj_rx"))
+            got = items_of(j, base, page_url, cfg.get("dj_rx"), rooms, bool(cfg.get("acts_from_title")), cfg.get("no_act_rx"))
             items += got
             total = (j.get("data") or {}).get("count") or 0
             n = len((j.get("data") or {}).get("events") or [])

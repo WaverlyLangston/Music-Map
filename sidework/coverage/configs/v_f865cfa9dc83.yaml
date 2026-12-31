@@ -14,6 +14,8 @@ sources:
     min_interval: 60
     exclude_title_all: '\btrivia\b|lectures? on tap|\blecture\b|\bquiz\b|\bbingo\b'
     dj_rx: '\bDJs?\b|\bselector\b'
+    acts_from_title: true       # titles name the act; 'Series ft Act' (acceptance 2026-12-31)
+    no_act_rx: 'radegast|santa|brunch|closed'
 note: >-
   The live-music page renders an Amelia events calendar from the plugin's public JSON endpoint (12 events a page).
   Trivia and talks are dropped by title. DJ nights (Saturday 9pm parties) are marked extras.dj from the name or
