@@ -1,30 +1,6 @@
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/eventdisplay/actions.py", line 274, in <module>
-    linkcheck(a)
-  File "/home/runner/work/Music-Map/Music-Map/musicmap/eventdisplay/actions.py", line 140, in linkcheck
-    c = pd.read_parquet(q, columns=["canon", "outcome"])
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parquet.py", line 760, in read_parquet
-    return impl.read(
-           ^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pandas/io/parquet.py", line 296, in read
-    pa_table = self.api.parquet.read_table(
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pyarrow/parquet/core.py", line 2009, in read_table
-    return dataset.read(columns=columns, use_threads=use_threads,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/pyarrow/parquet/core.py", line 1623, in read
-    table = self._dataset.to_table(
-            ^^^^^^^^^^^^^^^^^^^^^^^
-  File "pyarrow/_dataset.pyx", line 583, in pyarrow._dataset.Dataset.to_table
-  File "pyarrow/_dataset.pyx", line 419, in pyarrow._dataset.Dataset.scanner
-  File "pyarrow/_dataset.pyx", line 3812, in pyarrow._dataset.Scanner.from_dataset
-  File "pyarrow/_dataset.pyx", line 3725, in pyarrow._dataset.Scanner._make_scan_options
-  File "pyarrow/_dataset.pyx", line 3675, in pyarrow._dataset._populate_builder
-  File "pyarrow/error.pxi", line 89, in pyarrow.lib.check_status
-pyarrow.lib.ArrowInvalid: No match for FieldRef.Name(canon) in __fragment_index: int32
-__batch_index: int32
-__last_in_fragment: bool
-__filename: string
+shard 4/6: 453 URLs to check (19987 done)
+  100/453 [('live', 70), ('redirected', 20), ('blocked', 9), ('error', 1)]
+  200/453 [('live', 141), ('redirected', 35), ('blocked', 23), ('error', 1)]
+  300/453 [('live', 231), ('redirected', 45), ('blocked', 23), ('error', 1)]
+  400/453 [('live', 331), ('redirected', 45), ('blocked', 23), ('error', 1)]
+done [('live', 384), ('redirected', 45), ('blocked', 23), ('error', 1)] blocked hosts: {'moma.org': 3, 'ticketmaster.com': 20}
