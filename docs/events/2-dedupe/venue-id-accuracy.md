@@ -8,13 +8,13 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 |---|---|---|---|---|---|---|---|
 | brooklynpaper_events | 13 | 30 | 0 | 30 | 0 | 2 | 0 |
 | dice | 61 | 540 | 531 | 8 | 1 | 32 | 1 |
-| donyc | 120 | 2037 | 1989 | 2 | 73 | 80 | 6 |
-| ebv | 326 | 449 | 27 | 422 | 0 | 15 | 0 |
+| donyc | 120 | 2038 | 1990 | 2 | 73 | 80 | 6 |
+| ebv | 327 | 450 | 27 | 423 | 0 | 15 | 0 |
 | omr | 89 | 904 | 900 | 1 | 3 | 53 | 2 |
-| ra | 60 | 222 | 78 | 144 | 0 | 17 | 0 |
-| vs | 123 | 5537 | 5537 | 0 | 0 | 99 | 0 |
+| ra | 60 | 224 | 80 | 144 | 0 | 17 | 0 |
+| vs | 123 | 5546 | 5546 | 0 | 0 | 99 | 0 |
 
-## Which signals carried this run's 4898 high-confidence matches
+## Which signals carried this run's 4912 high-confidence matches
 
 | signal | share of mapped events |
 |---|---|
