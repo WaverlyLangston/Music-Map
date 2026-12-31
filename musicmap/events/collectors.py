@@ -317,15 +317,15 @@ def songkick(ctx: EvCtx):
 
 
 # ---------------------------------------------------------------- JamBase --
-JAMBASE_LISTS = ["concerts-in-new-york", "concerts-in-brooklyn", "concerts-in-queens", "concerts-in-bronx",
-                 "concerts-in-staten-island"]
-JAMBASE_MAX_PAGES = 80      # safety stop; the longest list (New York) had 42 pages in December 2026
+JAMBASE_LISTS = ["concerts-in-new-york-city-area"]     # five boroughs plus nearby towns, dropped later by address
+JAMBASE_MAX_PAGES = 90      # safety stop; the list had 77 pages in December 2026
 
 
-@source("jambase", "listing", url="https://www.jambase.com/concerts/us/new-york/concerts-in-new-york", tier="1",
-        method="jsonld (one list per borough, every page up to the window's end: /page/N; NYC kept by address)")
+@source("jambase", "listing", url="https://www.jambase.com/concerts/us/new-york/concerts-in-new-york-city-area", tier="1",
+        method="jsonld (New York City area list, every page up to the window's end: /page/N; NYC kept by address)")
 def jambase(ctx: EvCtx):
-    """The lists run in date order, 40 shows a page. Later pages are /page/N (?page=N answers 404)."""
+    """The list runs in date order, 40 shows a page. Later pages are /page/N (?page=N answers 404). A refusal (403,
+    429) ends the run there: what was read is kept and nothing else on the site is tried."""
     ctx.loc_required = True
     end = str(schema.WINDOW[1])
     for slug in JAMBASE_LISTS:
@@ -337,9 +337,10 @@ def jambase(ctx: EvCtx):
                 why = "out of time"
                 break
             u = base if page == 1 else f"{base}/page/{page}"
-            p = ctx.get(u, max_age_h=12)
+            p = ctx.get(u, max_age_h=12, raise_blocked=(page == 1))
             if not p.ok:
                 why = f"page {page} -> {p.status}"
+                ctx.status = "partial" if p.status in (401, 403, 429) else ctx.status
                 break
             nodes = ld.events_in(p.body)
             keys = {ld._t(n.get("url")) or str(n.get("name")) for n in nodes}
