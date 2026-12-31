@@ -12,34 +12,35 @@
  "key": "",
  "terms": "none found; robots blocks ?month=, ?view=, ?format=json and /api/ (not used)",
  "status": "done",
- "runtime_s": 34,
+ "runtime_s": 61,
  "notes": "",
  "stats": {
-  "requests": 18,
+  "requests": 31,
   "list_rows": 35,
-  "outside_window_list": 18,
-  "seen": 14,
-  "kept": 14,
-  "scope_keep": 12,
-  "scope_borderline": 2,
-  "dropped_outside_nyc_address": 3
+  "outside_window_list": 5,
+  "seen": 21,
+  "kept": 21,
+  "scope_keep": 18,
+  "scope_borderline": 3,
+  "dropped_outside_nyc_address": 4,
+  "dup_listing": 5
  },
  "fetch": {
-  "fetched": 18,
+  "fetched": 31,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "local-20261231T141930",
- "finished_at": "2026-12-31T14:20:08+00:00",
+ "run_id": "local-20261231T145830",
+ "finished_at": "2026-12-31T14:59:34+00:00",
  "history": [
   {
-   "run_id": "local-20261231T141930",
+   "run_id": "local-20261231T145830",
    "status": "done",
-   "runtime_s": 34,
-   "finished_at": "2026-12-31T14:20:08+00:00",
-   "kept": 14
+   "runtime_s": 61,
+   "finished_at": "2026-12-31T14:59:34+00:00",
+   "kept": 21
   }
  ]
 }

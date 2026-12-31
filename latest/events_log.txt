@@ -55,17 +55,18 @@
 ===== keyedup =====
 {
  "status": "done",
- "runtime_s": 34,
+ "runtime_s": 61,
  "notes": "",
  "stats": {
-  "requests": 18,
+  "requests": 31,
   "list_rows": 35,
-  "outside_window_list": 18,
-  "seen": 14,
-  "kept": 14,
-  "scope_keep": 12,
-  "scope_borderline": 2,
-  "dropped_outside_nyc_address": 3
+  "outside_window_list": 5,
+  "seen": 21,
+  "kept": 21,
+  "scope_keep": 18,
+  "scope_borderline": 3,
+  "dropped_outside_nyc_address": 4,
+  "dup_listing": 5
  }
 }
 ===== fmsny =====
@@ -447,7 +448,7 @@ Got invalid hex string: Odd-length string (b'1DF29')
 Got invalid hex string: Odd-length string (b'1DF2A')
 {
  "status": "done",
- "runtime_s": 3,
+ "runtime_s": 2,
  "notes": "",
  "stats": {
   "requests": 1,
