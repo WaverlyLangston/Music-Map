@@ -16,17 +16,21 @@
  "notes": "",
  "stats": {
   "requests": 114,
-  "seen": 173,
-  "kept": 129,
-  "scope_borderline": 75,
-  "scope_keep": 54,
-  "dup_in_run": 15,
   "pages": 2,
-  "dropped_scope": 29,
-  "dropped_scope_exclusion_signals_without_music": 25,
-  "dropped_scope_always_out_karaoke": 2,
-  "dropped_scope_always_out_trivia": 1,
-  "dropped_scope_generic_dj_without_live_music": 1
+  "seen": 194,
+  "kept": 179,
+  "scope_borderline": 116,
+  "tagged_M1_no_music_evidence": 84,
+  "tagged_old_dropped_before": 37,
+  "tagged_M4_theatre": 29,
+  "scope_keep": 63,
+  "dup_in_run": 15,
+  "tagged_M5_dj_generic": 4,
+  "tagged_M2_karaoke": 2,
+  "tagged_M3_comedy": 31,
+  "tagged_M8_drag": 1,
+  "tagged_M2_trivia": 1,
+  "tagged_M5_dj_composer": 1
  },
  "fetch": {
   "fetched": 114,
@@ -35,8 +39,8 @@
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "52198730921",
- "finished_at": "2026-12-28T01:03:22+00:00",
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T05:56:22+00:00",
  "history": [
   {
    "run_id": "52197961021",
@@ -51,6 +55,13 @@
    "runtime_s": 227,
    "finished_at": "2026-12-28T01:03:22+00:00",
    "kept": 129
+  },
+  {
+   "run_id": "52911394557",
+   "status": "done",
+   "runtime_s": 227,
+   "finished_at": "2026-12-31T05:56:22+00:00",
+   "kept": 179
   }
  ]
 }

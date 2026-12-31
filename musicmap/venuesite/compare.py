@@ -17,6 +17,7 @@ import yaml
 
 from . import accept
 from .emit import accepted_collectors, accepted_venues
+from .tagging import untagged
 from .settings import CONFIG, DATA, WINDOW_END, WINDOW_START
 
 BASE = ("2026-12-01", "2026-12-31")
@@ -63,6 +64,7 @@ def _shows(O: pd.DataFrame) -> pd.DataFrame:
 def load(cid: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     O = pd.read_parquet(DATA / "observations" / f"{cid}.parquet")
     O = O[(O.in_window == True) & ~O.extras.fillna("").str.contains('"check_only": true')].copy()  # noqa: E712
+    O = untagged(O).copy()
     O["date"] = O.date.astype(str).str[:10]
     O = O.sort_values("fetched_at")
     B = O[O.date.between(*BASE)]

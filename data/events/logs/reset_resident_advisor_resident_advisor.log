@@ -1,0 +1,61 @@
+
+===== reset:resident_advisor =====
+{
+ "reset": "resident_advisor"
+}
+----- reset:resident_advisor done in 0s
+[commit] events: reset:resident_advisor (run 52911394557)
+
+===== resident_advisor =====
+{
+ "source": "resident_advisor",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://ra.co/graphql",
+ "found_how": "prompt list",
+ "method": "api (GraphQL endpoint the ra.co pages call; area 8 = New York; event pages themselves return 403)",
+ "robots": {
+  "ra.co": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 277,
+ "notes": "",
+ "stats": {
+  "requests": 138,
+  "seen": 785,
+  "kept": 746,
+  "scope_keep": 448,
+  "scope_borderline": 298,
+  "tagged_M5_dj_generic": 263,
+  "tagged_old_dropped_before": 156,
+  "tagged_M5_dj_composer": 5,
+  "tagged_M5_dj_vinyl": 25,
+  "tagged_M4_theatre": 12,
+  "tagged_M2_dueling_pianos": 1,
+  "dropped_outside_nyc": 1,
+  "dup_in_run": 38,
+  "tagged_M3_comedy": 5,
+  "tagged_M2_karaoke": 1,
+  "image_ocr": {
+   "queued": 230,
+   "processed": 72,
+   "with_performers": 32,
+   "skipped_seen": 158,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 66,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T05:56:57+00:00"
+}
+----- resident_advisor done in 277s
+[commit] events: resident_advisor (run 52911394557)

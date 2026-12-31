@@ -21,6 +21,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from .. import config, window
+from ..eventscope import text_tags
 from ..collect import schema as cs  # normalizers + evidence regexes shared with the venue collection
 
 TZ = ZoneInfo("America/New_York")
@@ -48,7 +49,7 @@ EVENT_COLS = [
     "ticket_url", "ticket_platform", "ticket_platform_event_id", "price_min", "price_max", "currency", "price_text", "free",
     "organizer_name", "organizer_source_id", "organizer_url",
     "music_evidence", "dj_evidence", "exclusion_signals", "scope", "borough",
-    "extras",
+    "extras", "filter_tags",
 ]
 PERF_COLS = [
     "perf_obs_id", "event_obs_id", "source", "run_id", "name_raw", "name_basis", "source_performer_id",
@@ -64,7 +65,7 @@ VENUE_COLS = [
 FLOATS = {"price_min", "price_max", "lat", "lon", "geo_lat", "geo_lon"}
 INTS = {"description_len", "billing_order", "bio_len", "capacity"}
 BOOLS = {"free", "address_withheld"}
-JSONS = {"tags_raw", "genre_raw", "music_evidence", "exclusion_signals", "extras", "socials", "external_ids", "hours_raw"}
+JSONS = {"filter_tags", "tags_raw", "genre_raw", "music_evidence", "exclusion_signals", "extras", "socials", "external_ids", "hours_raw"}
 
 
 EMAIL_RX = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
@@ -233,8 +234,10 @@ LIVE_RX = re.compile(r"\b(live music|live band|band|bands|concert|gig|jazz|blues
                      r"post-punk|ska|afrobeat|highlife|mariachi|flamenco|fado|samba|bossa|bhangra|qawwali|kirtan)\b", re.I)
 
 
-def scope_tag(text: str, genres: list | None, category: str | None, n_performers: int, source_is_music: bool) -> dict:
-    """Evidence + scope decision. Borderline is kept and tagged; only clearly-out listings are dropped."""
+def scope_tag(text: str, genres: list | None, category: str | None, n_performers: int, source_is_music: bool,
+              title: str | None = None, venue: str | None = None, description: str | None = None) -> dict:
+    """Evidence and tags. Nothing is dropped here (rule FT1, 2026-12-30): `scope` is keep or borderline, `old_drop` says
+    which rule dropped such a listing at collection before, and the filter stage (eventdisplay/filters.py) decides."""
     blob = " ".join([text or "", " ".join(genres or []), category or ""])
     ev = []
     for m in LIVE_RX.finditer(blob):
@@ -248,24 +251,34 @@ def scope_tag(text: str, genres: list | None, category: str | None, n_performers
         ev.append({"kind": "source_category", "excerpt": cs.clip(category or "listed in a music section")})
     if n_performers:
         ev.append({"kind": "performers_listed", "excerpt": f"{n_performers} performer(s) listed"})
-    excl = cs.exclusion_signals(blob)
-    excl = [x for x in excl if not (x == "theatre" and re.search(r"\b(theat(er|re)\b.*\b(music|concert|band|jazz))", blob, re.I))]
+    tags = text_tags(title if title is not None else text, " ".join([str(g) for g in genres or []] + [category or ""]),
+                     description if title is not None else None, venue)
+    excl = [t["tag"] for t in tags]
+    old = cs.exclusion_signals(blob)      # the word lists used until 2026-12-30, only to say what they would have done
     dj = cs.dj_evidence(blob)
     live = bool(LIVE_RX.search(blob)) or bool(genres and any(LIVE_RX.search(str(g)) for g in genres))
     # rule ids: musicmap/eventscope.py and docs/events/music-scope.md
-    if set(excl) & {"karaoke", "trivia", "dueling_pianos"}:                        # M2: out even with live music
-        decision, why = "drop", "always_out:" + ",".join(sorted(set(excl) & {"karaoke", "trivia", "dueling_pianos"}))
-    elif excl and not live and not source_is_music:                               # M6
-        decision, why = "drop", "exclusion_signals_without_music"
-    elif excl and not live and "comedy" in excl:                                  # M3
-        decision, why = "drop", "exclusion_signals_without_live_music"
+    always = sorted(set(old) & {"karaoke", "trivia", "dueling_pianos"})
+    old_drop = None
+    if always:                                                                    # M2
+        old_drop = "always_out:" + ",".join(always)
+    elif old and not live and not source_is_music:                                # M6
+        old_drop = "exclusion_signals_without_music"
+    elif old and not live and "comedy" in old:                                    # M3
+        old_drop = "exclusion_signals_without_live_music"
     elif dj == "generic" and not live:                                            # M5
-        decision, why = "drop", "generic_dj_without_live_music"
-    elif excl or (dj != "none") or not (live or source_is_music):
-        decision, why = "borderline", ",".join(excl + ([f"dj_{dj}"] if dj != "none" else []) + ([] if (live or source_is_music) else ["no_music_evidence"]))
-    else:
-        decision, why = "keep", ""
-    return {"music_evidence": ev, "exclusion_signals": excl, "dj_evidence": dj, "scope": decision, "scope_reason": why}
+        old_drop = "generic_dj_without_live_music"
+    why = ",".join(excl + ([f"dj_{dj}"] if dj != "none" else []) + ([] if (live or source_is_music) else ["no_music_evidence"]))
+    decision = "borderline" if (why or old_drop) else "keep"
+    if dj != "none":
+        tags.append({"rule": "M5", "tag": f"dj_{dj}", "where": "text"})
+    if not (live or source_is_music):
+        tags.append({"rule": "M1", "tag": "no_music_evidence", "where": "text"})
+    for t in tags:                        # what the filter stage needs beside the word itself
+        t["live"] = live
+        t["music_source"] = bool(source_is_music)
+    return {"music_evidence": ev, "exclusion_signals": excl, "dj_evidence": dj, "scope": decision, "scope_reason": why,
+            "tags": tags, "old_drop": old_drop}
 
 
 # ------------------------------------------------------------------ performers --
@@ -493,13 +506,15 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
     from ..eventscope import away_from_nyc
     if away_from_nyc(venue.get("city"), venue.get("lat"), venue.get("lon"), ev.get("description"), source):   # M7
         return None, "outside_nyc"
-    if basis == "none" and loc_required:
-        return None, "location_unknown"
+    tags = list((ev.get("extras") or {}).get("filter_tags") or [])    # set by a venue's own reader (FT3)
+    if basis == "none" and loc_required:      # FT2: kept; matching or linking may still place it by venue name or id
+        tags.append({"rule": "M7", "tag": "location_unknown", "where": "venue"})
     if boro:
         venue["borough"] = boro
     desc = clean_text(ev.get("description"))
     # performers: clean, keep order, drop non-performers into extras
     extras = dict(ev.get("extras") or {})
+    extras.pop("filter_tags", None)
     plist, dropped = [], []
     for p in performers or []:
         nm = clean_performer(p.get("name"))
@@ -510,10 +525,10 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
     if dropped:
         extras["non_performer_names"] = dropped
     if not plist:  # free text tier before any image work: an explicit line-up block in the listing text
-        for raw, basis in ((ev.get("lineup_text"), "lineup_field"), (ev.get("description"), "description_lineup")):
+        for raw, nb in ((ev.get("lineup_text"), "lineup_field"), (ev.get("description"), "description_lineup")):
             got = lineup_from_text(raw)
             if got:
-                plist = [{"name": n, "name_basis": basis} for n in got]
+                plist = [{"name": n, "name_basis": nb} for n in got]
                 break
     if not plist:
         got = title_list_confirmed(ev.get("title"), " ".join(str(ev.get(k) or "") for k in ("subtitle", "description")))
@@ -521,9 +536,16 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
     assign_roles(plist)
     blob = " ".join(x for x in [ev.get("title"), ev.get("subtitle"), desc, ev.get("category"),
                                 " ".join(ev.get("tags") or [])] if x)
-    sc = scope_tag(blob, ev.get("genres"), ev.get("category"), len(plist), source_is_music)
-    if sc["scope"] == "drop":
-        return None, "scope:" + sc["scope_reason"]
+    cat = " ".join([ev.get("category") or ""] + [str(x) for x in ev.get("tags") or []]).strip() or None
+    sc = scope_tag(blob, ev.get("genres"), cat, len(plist), source_is_music,
+                   title=ev.get("title") or "", venue=clean_text(venue.get("name")),
+                   description=" ".join(x for x in (clean_text(ev.get("subtitle")), desc) if x))
+    if source.startswith("eventbrite"):       # Eventbrite files its events well: read them with its own rules (FT4)
+        from .eventbrite_tags import tag as _eb_tag
+        tags += _eb_tag(ev.get("title"), desc, ev.get("category"), ev.get("tags"))
+    tags += sc["tags"]
+    if sc["old_drop"]:                        # kept for comparison only: collection dropped such listings until 2026-12-30
+        tags.append({"rule": "old", "tag": "dropped_before", "match": sc["old_drop"]})
     sid = str(ev.get("source_event_id") or ev.get("source_url") or ev.get("title"))
     eid = h(source, sid, RUN_ID)
     withheld_note = venue.get("withheld_note")
@@ -533,7 +555,7 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
     if sc["scope_reason"]:
         extras["scope_reason"] = sc["scope_reason"]
     if basis in ("none",):
-        extras["location_basis"] = "source_scope_only"
+        extras["location_basis"] = "unknown" if loc_required else "source_scope_only"
     pt = ev.get("price_text")
     # price text -> numbers at collection (rule P1, docs/rules.md), so later stages never drop a text-only price
     from .price import fill as _price_fill
@@ -558,7 +580,7 @@ def build(source: str, source_type: str, ev: dict, performers: list[dict], venue
         "organizer_url": cs.norm_url(ev.get("organizer_url")),
         "music_evidence": _jsonify(sc["music_evidence"]), "dj_evidence": sc["dj_evidence"],
         "exclusion_signals": _jsonify(sc["exclusion_signals"]), "scope": sc["scope"], "borough": boro,
-        "extras": _jsonify(extras),
+        "extras": _jsonify(extras), "filter_tags": _jsonify(tags),
     }
     if erow["ticket_url"] and not erow["ticket_platform"]:
         from ..collect.common import ticketing_of

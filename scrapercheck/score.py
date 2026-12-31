@@ -124,6 +124,9 @@ def load_run(cid: str) -> tuple[pd.DataFrame, dict]:
     if O.empty:
         return O, {"error": "no in-window observations"}
     O = O[~O.extras.fillna("").astype(str).str.contains('"check_only": true')]
+    from musicmap.venuesite.tagging import untagged
+    if (~O.extras.fillna("").astype(str).str.contains('"filter_tags"')).any():
+        O = untagged(O)                   # listings tagged "not music" are not shows (rule FT3)
     last = O.sort_values("fetched_at").run_id.iloc[-1]
     L = O[O.run_id == last].copy()
     L["date"] = L["date"].astype(str).str[:10]

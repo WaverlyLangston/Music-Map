@@ -1,0 +1,61 @@
+
+===== reset:allevents =====
+{
+ "reset": "allevents"
+}
+----- reset:allevents done in 0s
+[commit] events: reset:allevents (run 52911394557)
+
+===== allevents =====
+{
+ "source": "allevents",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://allevents.in/new%20york/music",
+ "found_how": "web search (aggregators)",
+ "method": "jsonld (city music listing, 15 events per page, paged until empty; NYC kept by address)",
+ "robots": {
+  "allevents.in": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 744,
+ "notes": "",
+ "stats": {
+  "requests": 376,
+  "seen": 2359,
+  "kept": 1677,
+  "scope_keep": 1616,
+  "pages": 170,
+  "scope_borderline": 61,
+  "tagged_M4_theatre": 4,
+  "dup_in_run": 16,
+  "tagged_M5_dj_generic": 27,
+  "tagged_old_dropped_before": 52,
+  "dropped_date_outside_window": 666,
+  "tagged_M2_karaoke": 17,
+  "tagged_M3_comedy": 10,
+  "tagged_M2_trivia": 2,
+  "tagged_M2_dueling_pianos": 1,
+  "image_ocr": {
+   "queued": 1677,
+   "processed": 139,
+   "with_performers": 46,
+   "skipped_seen": 394,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 170,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T06:04:47+00:00"
+}
+----- allevents done in 744s
+[commit] events: allevents (run 52911394557)

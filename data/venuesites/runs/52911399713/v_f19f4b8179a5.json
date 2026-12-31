@@ -1,0 +1,58 @@
+{
+ "run_id": "52911399713",
+ "venue_id": "v_f19f4b8179a5",
+ "name": "Union Hall",
+ "window": [
+  "2026-12-27",
+  "2027-02-28"
+ ],
+ "last_date": null,
+ "offline": false,
+ "finished_at": "2026-12-31T06:31:23.391166+00:00",
+ "robots_disallowed_requests": 2,
+ "link_census": {
+  "pages": 134,
+  "pages_with_act_links": 7,
+  "act_link_kinds": {
+   "youtube.com": 2,
+   "instagram.com": 1,
+   "twitter.com": 1
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [
+  "https://www.eventbrite.com/api/v3/destination/events/?event_ids=2004793137241%2C2004872587880%2C2007248561481%2C2007685002889%2C2005891305893%2C2005650590908%2C2008046841157%2C2007326255867%2C2006340986901%2C2007683366996%2C2004430274910%2C2005034288531%2C2007926513253%2C2006096580876%2C2005905333851%2C2004682324798%2C2004908284650%2C2004629276128%2C2008060674533%2C2005806231433%2C2007188561018%2C2001404808659%2C2006076715458%2C2007621815895%2C2007686097162%2C2007044267432%2C2007926798105%2C2004049451858%2C2007017080114%2C2007569336929%2C2006341065135%2C2006527236980%2C2004732169886%2C2007926864303%2C2006078191874%2C2006927471091%2C2005098996073%2C2005099279922%2C2008151296586%2C2007189291202%2C2005168351517%2C2005034558338%2C2006737707503%2C2006738467777%2C2007926927492%2C2003831592234%2C2006097740344%2C2007590050885%2C2006048767866%2C2008066617308&page_size=50&include_parent_events=true",
+  "https://www.eventbrite.com/api/v3/destination/events/?event_ids=2007927180248%2C2007686410098%2C2004202578865%2C2007926662700%2C2007178526003%2C2003306527752%2C2003617158858%2C2003306735373%2C2007687001868%2C2003321950883%2C2008151612531%2C2005808792092%2C2005828401745%2C2005828513078%2C2005828619396%2C2005829198127%2C2005829279370&page_size=50&include_parent_events=true"
+ ],
+ "observations": 11,
+ "in_window": 0,
+ "per_source": [
+  {
+   "adapter": "eventbrite_music",
+   "items": 78,
+   "obs": 78,
+   "in_window": 0,
+   "tagged": 67,
+   "error": null
+  }
+ ],
+ "fill": {},
+ "fingerprint": [
+  "eventbrite_widget",
+  "jsonld_event",
+  "nextjs"
+ ],
+ "requests": 138,
+ "bytes": 15235244,
+ "seconds": 274.7,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 138
+ },
+ "errors": [],
+ "health_flags": []
+}

@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import re
 
+from ..tagging import set_aside
 from ..extract import parse_start
 from ..settings import WINDOW_END, WINDOW_START
 
@@ -334,7 +335,7 @@ def collect(ctx, cfg: dict) -> list[dict]:
             it["free"] = None   # v9 (checker, Brooklyn Monarch): 'From free' has paid tiers too; only 'Free' is free
         tags = set(((it or {}).get("extras") or {}).get("dice_tags") or [])
         if it and tags and not (tags & MUSIC_TAGS) and tags & NON_MUSIC_TAGS:
-            continue        # DICE's own tags say comedy / film / food / social / theatre / talks
+            set_aside(it, "dice_tags", ", ".join(sorted(tags & NON_MUSIC_TAGS)))   # comedy / film / food / social / talks
         if it:
             items.append(it)
     return items

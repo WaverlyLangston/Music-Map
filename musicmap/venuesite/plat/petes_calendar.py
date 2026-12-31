@@ -13,6 +13,7 @@ from datetime import date
 
 from bs4 import BeautifulSoup
 
+from ..tagging import set_aside
 from ..extract import WINDOW_END, WINDOW_START
 
 VERSION = 2
@@ -78,8 +79,9 @@ def collect(ctx, cfg: dict) -> list[dict]:
     for it in parse(p.body, url, p.fetched_at):
         if not (WINDOW_START.isoformat() <= it["date"] <= WINDOW_END.isoformat()):
             continue
-        if rx and re.search(rx, f"{it['title']} {it.get('description') or ''}", re.I):
-            continue
+        m = re.search(rx, f"{it['title']} {it.get('description') or ''}", re.I) if rx else None
+        if m:
+            set_aside(it, "exclude_rx", m.group(0))
         items.append(it)
     if not items:
         ctx.stats["errors"].append("petes_calendar: no events read")

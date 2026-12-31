@@ -21,6 +21,8 @@ from __future__ import annotations
 
 import re
 
+from ..tagging import set_aside
+
 VERSION = 9
 API = "https://www.eventbrite.com/api/organizer-profile/organizers/{oid}/events/"
 SERIES_API = "https://www.eventbrite.com/api/v3/series/{sid}/events/"
@@ -43,8 +45,6 @@ def items_from(evs: list[dict], cfg: dict, source_url: str, fetched_at: str | No
             continue
         pv = e.get("primary_venue") or {}
         if vm and not vm.search(pv.get("name") or ""):
-            continue
-        if xm and xm.search(e.get("name") or ""):
             continue
         ta = e.get("ticket_availability") or {}
         lo = _num((ta.get("minimum_ticket_price") or {}).get("major_value"))
@@ -72,6 +72,9 @@ def items_from(evs: list[dict], cfg: dict, source_url: str, fetched_at: str | No
                     "source_url": source_url, "fetched_at": fetched_at,
                     "extras": {k: v for k, v in {"sales_status": (e.get("event_sales_status") or {}).get("sales_status"),
                                                  "venue": pv.get("name")}.items() if v}})
+        m = xm.search(e.get("name") or "") if xm else None
+        if m:
+            set_aside(out[-1], "exclude_title", m.group(0))
     return out
 
 

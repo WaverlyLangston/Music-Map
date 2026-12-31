@@ -1,0 +1,70 @@
+
+===== reset:dice =====
+{
+ "reset": "dice"
+}
+----- reset:dice done in 0s
+[commit] events: reset:dice (run 52911394557)
+
+===== dice =====
+[commit] events: dice partial (200 kept, run 52911394557)
+[commit] events: dice partial (800 kept, run 52911394557)
+{
+ "source": "dice",
+ "shard": null,
+ "source_type": "ticketing",
+ "tier": "2",
+ "url": "https://dice.fm/browse/new-york",
+ "found_how": "prompt list",
+ "method": "embedded_json (browse pages incl. ~160 genre filters + NYC venue pages) -> each event page in the window (jsonld + __NEXT_DATA__)",
+ "robots": {
+  "dice.fm": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 5854,
+ "notes": "",
+ "stats": {
+  "requests": 2662,
+  "nyc_venue_pages": 695,
+  "browse_ids": 486,
+  "event_urls": 1616,
+  "event_urls_window": 1611,
+  "seen": 1611,
+  "kept": 945,
+  "scope_keep": 638,
+  "scope_borderline": 307,
+  "tagged_M5_dj_generic": 224,
+  "tagged_M5_dj_vinyl": 12,
+  "tagged_old_dropped_before": 142,
+  "tagged_M3_comedy": 26,
+  "dropped_date_outside_window": 207,
+  "dup_in_run": 370,
+  "dropped_outside_nyc": 89,
+  "tagged_M4_theatre": 10,
+  "tagged_M2_karaoke": 24,
+  "tagged_M8_drag": 8,
+  "tagged_M2_dueling_pianos": 1,
+  "tagged_M5_dj_composer": 1,
+  "tagged_M2_trivia": 1,
+  "image_ocr": {
+   "queued": 557,
+   "processed": 180,
+   "with_performers": 44,
+   "skipped_seen": 377,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 2478,
+  "cache_hits": 4,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T07:30:19+00:00"
+}
+----- dice done in 5854s
+[commit] events: dice (run 52911394557)

@@ -34,6 +34,7 @@ from . import adapters as AD
 from . import platforms as PF
 from .extract import OBS_COLS, build
 from .settings import CONFIG, DATA, PRIVATE, WINDOW_END, WINDOW_START
+from .tagging import is_tagged, obs_tagged, set_aside, untagged
 
 RUN_ID = os.environ.get("COLLECT_RUN_ID") or datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%S")
 OBS = DATA / "observations"
@@ -217,6 +218,40 @@ def link_census(ctx) -> dict:
             "flyer_examples": [u[-80:] for u in list(imgs)[:3]]}
 
 
+NO_SHOW_RX = re.compile(r"^\s*(?:closed\b.*|.*\bclosed\b.*|.*\bprivate (?:event|party)\b.*|.*\bholiday break\b.*|open for\b.*|(?:loco "
+                        r"carnaval:\s*)?tba\b.*|.*\b\d[- ]day (?:ticket|pass)\b.*|\s*livestream\b.*)$", re.I)   # a closed night, a pass or an online copy: no event in a place
+
+
+def place_and_tag(items: list[dict], s: dict) -> list[dict]:
+    """Rows that belong to another room, or are no show, are left out; the source's own music rules become tags."""
+    if s.get("include_room"):
+        # opt-in (genre round 2026-12-23): a ticketing page shared by several rooms of one owner (KYD for the
+        # Brooklyn Monarch, Meadows and Wood Shop) -> keep the rows whose own location names this venue
+        items = [it for it in items if re.search(s["include_room"], it.get("room") or "", re.I)]
+    if s.get("exclude_title_place"):
+        items = [it for it in items if not re.search(s["exclude_title_place"], it.get("title") or "", re.I)]
+    out = []
+    for it in items:
+        title = it.get("title") or ""
+        text = title + (" " + (it.get("description") or "") if s.get("include_in_description") else "")
+        if s.get("include_title") or s.get("include_category"):
+            # a music night: its title matches include_title, or the site's own category matches include_category
+            cats = " ; ".join((it.get("extras") or {}).get("categories") or [])
+            if not ((s.get("include_title") and re.search(s["include_title"], text, re.I))
+                    or (s.get("include_category") and re.search(s["include_category"], cats, re.I))):
+                set_aside(it, "include", None)
+        m = re.search(s["exclude_title_all"], title, re.I) if s.get("exclude_title_all") else None
+        if m:
+            if NO_SHOW_RX.match(title):
+                continue
+            # exclude_keep_text: an excluded title is kept when its own text says music is billed (a drag night with a DJ)
+            kt = s.get("exclude_keep_text")
+            if not (kt and re.search(kt, title + " " + (it.get("description") or ""), re.I)):
+                set_aside(it, "exclude_title_all", m.group(0))
+        out.append(it)
+    return out
+
+
 def run_one(vid: str, offline: bool = False) -> dict:
     cfg = load(vid)
     ctx = AD.Ctx(vid, offline=offline, min_interval=float(cfg.get("min_interval", 2.0)))
@@ -233,32 +268,17 @@ def run_one(vid: str, offline: bool = False) -> dict:
         except Exception as e:  # noqa: BLE001
             items, err = [], f"{type(e).__name__}: {e}"
             traceback.print_exc()
-        # optional per-source title filters (venues whose calendar also lists non-music nights, e.g. Sour Mouse)
-        if s.get("include_title") or s.get("include_category"):
-            # keep a night whose title matches include_title, or whose own site category matches include_category
-            def _keep(it):
-                cats = " ; ".join((it.get("extras") or {}).get("categories") or [])
-                txt = (it.get("title") or "") + (" " + (it.get("description") or "") if s.get("include_in_description")
-                                                 else "")
-                return bool((s.get("include_title") and re.search(s["include_title"], txt, re.I))
-                            or (s.get("include_category") and re.search(s["include_category"], cats, re.I)))
-            items = [it for it in items if _keep(it)]
-        if s.get("include_room"):
-            # opt-in (genre round 2026-12-23): a ticketing page shared by several rooms of one owner (KYD for the
-            # Brooklyn Monarch, Meadows and Wood Shop) -> keep the rows whose own location names this venue
-            items = [it for it in items if re.search(s["include_room"], it.get("room") or "", re.I)]
-        if s.get("exclude_title_all"):
-            # exclude_keep_text: an excluded title is kept when its own text says music is billed (a drag night with a DJ)
-            kt = s.get("exclude_keep_text")
-            items = [it for it in items if not re.search(s["exclude_title_all"], it.get("title") or "", re.I)
-                     or (kt and re.search(kt, (it.get("title") or "") + " " + (it.get("description") or ""), re.I))]
+        # per-source title and category rules (venues whose calendar also lists non-music nights): since 2026-12-30 they
+        # only tag a listing (rule FT3); the filter stage, eventdisplay/filters.py, sets it aside. Rules about where a
+        # show is (include_room, exclude_title_place) or about rows that are no show at all still leave the row out.
+        items = place_and_tag(items, s)
         if s.get("drop_performers"):
             # opt-in (2026-12-28): lineup entries that are not acts ("Skate Session", "Swing DJ") on a ticketing page
             for it in items:
                 if it.get("performers"):
                     it["performers"] = [p for p in it["performers"] if not re.search(
                         s["drop_performers"], (p.get("name") if isinstance(p, dict) else str(p)) or "", re.I)] or None
-        act_links(items)
+        act_links([it for it in items if not is_tagged(it)])
         dis = set(ctx.disallowed)
         for it in items:
             it.setdefault("url_role", s.get("url_role", "venue_calendar"))
@@ -277,7 +297,8 @@ def run_one(vid: str, offline: bool = False) -> dict:
         all_obs += obs
         all_priv += priv
         per_source.append({"adapter": name, "items": len(items), "obs": len(obs),
-                           "in_window": sum(o["in_window"] for o in obs), "error": err})
+                           "in_window": sum(o["in_window"] and not obs_tagged(o) for o in obs),
+                           "tagged": sum(o["in_window"] and obs_tagged(o) for o in obs), "error": err})
     for u in list(ctx.pages)[:3]:
         c = ctx.f.cached(u)
         if c and c.body:
@@ -287,7 +308,7 @@ def run_one(vid: str, offline: bool = False) -> dict:
     _write_obs(vid, all_obs, set())
     _write_private(vid, all_priv)
     st = {**ctx.stats, "seconds": round(time.time() - t0, 1)}
-    df = pd.DataFrame(all_obs, columns=OBS_COLS)
+    df = untagged(pd.DataFrame(all_obs, columns=OBS_COLS))     # counts and alarms are about the shows, as before
     inw = df[df.in_window == True]  # noqa: E712
     fill = {c: round(float(inw[c].notna().mean()), 3) for c in
             ("start_local", "doors_local", "price_min", "performers", "ticket_url", "event_url", "title",

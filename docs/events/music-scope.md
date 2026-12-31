@@ -6,7 +6,7 @@ grey-area tests), and are applied in two places:
 
 | Where | What happens |
 |---|---|
-| **Collection** (`musicmap/events/schema.py`, `scope_tag()` and `build()`) | Clearly-out listings are dropped and counted; everything else is kept and tagged `keep` / `borderline` with `music_evidence`, `dj_evidence`, `exclusion_signals` |
+| **Collection** (`musicmap/events/schema.py`, `scope_tag()` and `build()`) | Since 2026-12-30 nothing is dropped here for what it is (rules FT1–FT9 in [rules.md](../rules.md)); only M7 and the dates decide. The "Collection" column below is history. Every listing is kept and tagged `keep` / `borderline` with `music_evidence`, `dj_evidence`, `exclusion_signals` |
 | **Map fit** (`musicmap/eventdisplay/fit.py`, `score_event()`) | Every event gets a fit confidence 0–1 and a class (`fit`, `likely_fit`, `borderline`, `unlikely_fit`, `out`) from a logistic model trained on Claude's labels, then the hard rules below override it |
 
 ## The rules (version 2, 2026-12-03)
@@ -38,6 +38,7 @@ unlikely_fit ≥ 0.05, otherwise out.
 | 2026-12-25 | VS11: an event on an accepted venue collector's calendar, with acts billed and no doubt signal (comedy, theatre, drag, DJ/party, talk, grey area, listening party), is likely_fit at any venue; the venue no longer has to score venue_music ≥ 0.5 or be a nightly-music room | Waverly (option 1) |
 | 2026-12-26 | Comedy guard (CG): an act or title head seen on comedy-flagged listings, or a title naming comedy / stand-up / roast / improv / podcast / live taping / fashion show / speed dating / museum tour / book talk / in conversation, is borderline at most. FA: venue_music ≥ 0.7 with no doubt signal → likely_fit. FB: two or more independent music signals (music-only source, linked act, MusicEvent page, genre, live wording, DoNYC music), at least one of the first three, with no doubt signal → likely_fit. The guard's title words also cover book clubs, readings, lectures and sports (basketball, leagues, wrestling, boxing, tournaments, game nights). Grey areas (M8) stay borderline | Waverly (comedy guard + options A and B) |
 | 2026-12-26 | DJ rule (FD, M5 exemption): a DJ night listed on Resident Advisor or with a linked DJ is likely_fit unless its title names a theme party (emo, tribute, decades, artist nights, mashups, sing-alongs, brunch, bingo, bottle/hookah/open-bar promos …) or it is at a bar-party promoter (San Antonios); an RA listing with no billed act counts only at a venue where most listings are DJ nights (venue_dj ≥ 0.5; added 2026-12-27 after an antiques fair came in). Other DJ-only listings keep the vinyl / composer / live test (M5). Comedy guard, karaoke/trivia and grey areas still apply | Waverly (recommended DJ rule) |
+| 2026-12-30 | One filter stage: collection checks only New York and the dates and tags everything else; `eventdisplay/filters.py` decides (FT1–FT9) | Waverly |
 | 2026-12-03 | **v2:** M2 forced out, M5 forced out, M7 also applied at collection, M8 grey areas borderline | Waverly accepted Claude's proposed defaults (playbook request) |
 
 **Effect of v2 on the December data** (rebuild of 2026-12-03): 43 events changed class (35 DJ nights unlikely → out,

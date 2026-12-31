@@ -14,6 +14,8 @@ import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from ..tagging import set_aside
+
 VERSION = 2
 API = "https://awsapi.citywinery.com/events"
 TICKETS = "https://tickets.citywinery.com/event/"
@@ -44,8 +46,7 @@ def items_from(evs: list[dict], cfg: dict, source_url: str, fetched_at: str | No
         # v2 (checker): the site's genre fields decide (a Comedy tag sat on an R&B singer's shows); tags only when
         # the event has no primary genre
         gf = [at.get("primary_genre"), at.get("secondary_genre")]
-        if xg and (any(xg.search(g or "") for g in gf) or (not at.get("primary_genre") and any(xg.search(t) for t in tags))):
-            continue
+        hit = next((g for g in gf + ([] if at.get("primary_genre") else tags) if xg and xg.search(g or "")), None)
         st = _local(e.get("start"))
         if not st or not e.get("name"):
             continue
@@ -65,6 +66,8 @@ def items_from(evs: list[dict], cfg: dict, source_url: str, fetched_at: str | No
                     "source_url": source_url, "fetched_at": fetched_at,
                     "extras": {k: v for k, v in {"genres": genres or None, "tags": tags or None,
                                                  "sale_status": e.get("saleStatus")}.items() if v}})
+        if hit:
+            set_aside(out[-1], "exclude_genres", hit)
     return out
 
 

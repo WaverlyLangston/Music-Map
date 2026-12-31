@@ -15,11 +15,11 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 
 | Step | What happens | Rules |
 |---|---|---|
-| 1. Gather | Event sites, ticket sellers and accepted venue websites are read for the dates in the window. Clearly non-music and non-NYC listings are dropped; everything else is kept with its evidence. | G4–G8, M1–M9, E1–E3, VS0, VS5–VS10 |
+| 1. Gather | Event sites, ticket sellers and accepted venue websites are read for the dates in the window. Only listings outside New York or outside the dates are left out; everything else is kept, with tags. | G4–G8, M7, M9, FT1–FT4, E1–E3, VS0, VS5–VS10 |
 | 2. Clean | Prices, times, lineups and titles are turned into one format. | P1, P7, E-NJR, VS6, VS12–VS14 |
 | 3. Merge | Sightings of the same show become one event; early and late sets stay separate shows. A run of nights shares what is known about any one night. | ED1–ED8, ES13, ES15, ES16, ES20 |
 | 4. Choose values | For each field the best-supported value wins: Waverly's facts, then the venue's own site, then ticket sellers, then other sites. Sources that disagree leave the field blank. | G1–G3, VS1–VS4, T1–T8, P2–P6, ES3–ES7, ES9, ES17, ES19 |
-| 5. Is it music? | Every event gets a music score; only `fit` and `likely_fit` go on. | M1–M10, VS11, VS12, ES8 |
+| 5. Is it music? | The one filter stage: listings that are not music shows are set aside by their tags, then every event gets a music score from the listings left; only `fit` and `likely_fit` go on. | FT1–FT9, M1–M10, VS11, VS12, ES8 |
 | 6. Complete enough? | Date, venue, event name and performers must be confident. Four stand-ins are allowed. **Time and price may be missing.** | ES1, ES2, ES10–ES12, ES14, ES18 |
 | 7. Place it | The event is matched to one venue with a confident address and pin. | L1–L6, VS3, VS8 |
 | 7b. Genre | Event, then performers, then venue. Not shown yet. | GN1–GN6 |
@@ -61,6 +61,25 @@ Last full check against the code: 2026-12-18; rules added since are dated. "(Wav
 | VC4 | F | The word "closed" on a page or in an article does not close a venue by itself; lapsed licences and "permanently closed" records do. Changes under VC1-VC4 are listed in `data/display/review/carried.csv`. | `musicmap/display/carry.py` | 2026-12-28 |
 
 ## E — Events ([docs/events/](events/README.md))
+
+### Filter stage (one place, since 2026-12-30)
+
+| Id | Kind | Rule | Where | Since |
+|---|---|---|---|---|
+| FT1 | F | **All filtering happens at one stage (Waverly).** Collection leaves out only listings outside New York (M7), outside the dates, or with no date. Everything else is kept and tagged: the rule, the word, and whether it stands in the title, the category or the description. City permits and Parks events are still asked for by music word, as part of the request to that source. | `events/schema.py` `build()`, `eventscope.py` `text_tags()`, `eventdisplay/filters.py` | 2026-12-30 |
+| FT2 | F | A listing whose place is unknown is kept, tagged `location_unknown`. It reaches the map only if matching joins it to a placed listing, or linking finds its venue with two independent signals (L2). | `events/schema.py`, `linking/match.py` | 2026-12-30 |
+| FT3 | F | A venue reader's own music rules (`exclude_title_all`, `include_title`, `include_category`, `exclude_genres`, DICE tags …) tag the listing; the filter stage sets it aside. Rules about place (`include_room`, `exclude_title_place`) and rows that are no show ("closed", passes) still leave the row out. Counts, alarms and acceptance checks are about untagged rows. | `venuesite/collect.py` `place_and_tag()`, `venuesite/tagging.py` | 2026-12-30 |
+| FT4 | F | Eventbrite's own category, subcategory and tags are read for every Eventbrite listing. Filed as comedy, theatre or dance (not "DJ/Dance", "Musical" or "Opera"): out, when no other site lists the show; beside other sites it is evidence only. A venue-reader listing whose own text shows no music loses VS11's trust. | `events/eventbrite_tags.py`, `filters.py` | 2026-12-30 |
+| FT5 | F | Karaoke, trivia, dueling pianos (M2): out when the venue's own title, or at least half of the listings, say so in the title or category. In a description only, the show is not ruled out by it. | `filters.py` `decide()` | 2026-12-30 |
+| FT6 | F | A listing titled or filed as comedy, with no live-music word, is set aside; the show is judged on the rest. A listing with no live-music word that only mentions comedy or a DJ is set aside when other listings describe the show; alone, it is judged by the usual rules (M5, DJ rule). | `filters.py` | 2026-12-30 |
+| FT7 | F | A word that stands only in the description of a plainly musical show does not count ("CBS Hit Comedy" in a singer's biography): acts are billed, the text names an instrument, ensemble or genre, the room is at least 70% music or the show is on a music calendar without comedians, and nothing calls the act a comedian. "Plays" is not a theatre word, "Jazz Improv" not a comedy word. | `eventdisplay/fit.py` `mentions()` | 2026-12-30 |
+| FT8 | F | For CG1, comedy in a description counts only beside words like "comedian", or when the text has no music word. | `fit.py` `comedy_names()` | 2026-12-30 |
+| FT9 | F | New Year or "Countdown" wording is no doubt at a room that is at least 90% music with acts billed (Smoke's Coltrane festival). | `fit.py` `features()` | 2026-12-30 |
+| FT12 | F | A listing set aside as not music lends the show no name, act, time or price. A venue reader's explicit rule (title, genre, category, presenter) takes the whole show off, also when Songkick or another site lists it (comedians at Gramercy Theatre, a fashion week at Webster Hall). Weaker signs (not on the reader's music list, DICE tags, a word in the text) take only that listing out, and the show then gets no benefit of the doubt (FA, FB, VS11). Online copies ("LIVESTREAM") are no event in a place. | `filters.py` `decide()`, `lends_nothing()`; `build.py` | 2026-12-31 |
+| FT11 | F | For the DJ rule, a DJ's page on DoNYC is no music link (DoNYC makes one for every name): it takes Resident Advisor, Songkick, Bandcamp, SoundCloud, Spotify and the like, or a ticket on sale for the night. A bar's resident "DJ Awesome" therefore stays out. | `fit.py` `features()` | 2026-12-31 |
+
+Record: `data/eventdisplay/filter_log.parquet` (every listing's tags and verdict) and `filter_report.csv` (per rule and source: listings tagged, set aside,
+dropped before 2026-12-30, and shows that reached the map); `python -m musicmap.eventdisplay.filters` prints it.
 
 ### Collection
 

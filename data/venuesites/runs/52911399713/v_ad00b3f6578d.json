@@ -1,0 +1,64 @@
+{
+ "run_id": "52911399713",
+ "venue_id": "v_ad00b3f6578d",
+ "name": "Brooklyn Art Haus",
+ "window": [
+  "2026-12-27",
+  "2027-02-28"
+ ],
+ "last_date": "2027-01-21",
+ "offline": false,
+ "finished_at": "2026-12-31T05:54:54.667867+00:00",
+ "robots_disallowed_requests": 1,
+ "link_census": {
+  "pages": 76,
+  "pages_with_act_links": 35,
+  "act_link_kinds": {
+   "instagram.com": 24
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 0,
+ "robots_disallowed_urls": [
+  "https://www.eventbrite.com/api/v3/destination/events/?event_ids=2005722780830%2C2005946559157%2C2005946644412%2C2005946560160%2C2005946645415%2C2005946561163%2C2005946646418%2C2005946562166%2C2005946647421%2C2005946605295%2C2005946648424%2C2005946606298%2C2005946654442%2C2005946607301%2C2005946655445%2C2005946608304%2C2005946656448%2C2005946609307%2C2007690288699%2C2007689456209%2C2007733740665%2C2008176982413%2C2004976552842%2C2004976566884%2C2004976591959%2C2004976703292%2C2005947288338%2C2007175138872%2C2007177095725%2C2007177099737%2C2007691984772%2C2006838495964%2C2006838498973%2C2006838519033%2C2006838549123&page_size=50&include_parent_events=true"
+ ],
+ "observations": 17,
+ "in_window": 2,
+ "per_source": [
+  {
+   "adapter": "eventbrite_music",
+   "items": 50,
+   "obs": 50,
+   "in_window": 2,
+   "tagged": 33,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 1.0,
+  "doors_local": 0.0,
+  "price_min": 1.0,
+  "performers": 0.0,
+  "ticket_url": 1.0,
+  "event_url": 1.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.0
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "nextjs"
+ ],
+ "requests": 83,
+ "bytes": 9282742,
+ "seconds": 164.6,
+ "cache_hits": 5,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 88
+ },
+ "errors": [],
+ "health_flags": []
+}

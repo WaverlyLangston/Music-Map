@@ -20,6 +20,7 @@ import pandas as pd
 import yaml
 
 from .accept import wilson
+from .tagging import untagged
 from .settings import CONFIG, DATA, WINDOW_END, WINDOW_START
 
 OUT = DATA / "vetting"
@@ -50,6 +51,7 @@ def build(n: int = 10, seed: int = 11) -> pd.DataFrame:
     for cid, name in accepted().items():
         O = pd.read_parquet(DATA / "observations" / f"{cid}.parquet")
         O = O[(O.in_window == True) & O.date.astype(str).str[:10].between(WINDOW_START.isoformat(), WINDOW_END.isoformat())]  # noqa: E712
+        O = untagged(O)
         if O.empty:
             continue
         last = O.groupby("run_id").fetched_at.max().sort_values().index[-1]
