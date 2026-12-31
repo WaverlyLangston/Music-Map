@@ -106,7 +106,8 @@ def test_title_rules():
 def test_review_of_the_first_run():
     acts, _, _ = timed_lineup(["7:30 pm - Michael Rider", "8:30 pm - Urban Orangutan", "9:30 pm - The Road to Ruin", "10:30 pm - The Veligers", "11pm Already Late"])
     assert names(acts) == ["Michael Rider", "Urban Orangutan", "The Road to Ruin", "The Veligers", "Already Late"]
-    assert timed_lineup(["12:20AM Drag Performance by Corma", "1AM Live Set by Cori Bratz", "1:30AM DJ Nu Dez"])[0] == []
+    acts, first, doors = timed_lineup(["$5 cover before 2:30 AM", "Doors at Midnight", "12:20AM Drag Performance by Corma", "1AM Live Set by Cori Bratz", "1:30AM DJ Nu Dez"])
+    assert names(acts) == ["Cori Bratz", "DJ Nu Dez"] and (first, doors) == ("00:20", "00:00")
     ics = ("BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:20270110T043000Z\nUID:x\nSUMMARY:Late one\n"
            "DESCRIPTION:$10 advance / $15 day of show<br>12:20am A Band<br>1am B Band\nEND:VEVENT\nEND:VCALENDAR")
     from types import SimpleNamespace as NS
@@ -181,3 +182,19 @@ def test_second_review():
     ps = o["performers"] if isinstance(o["performers"], list) else json.loads(o["performers"])
     assert names(ps) == ["Oscil", "Uttaraa", "Alter"]
     assert E.price_of([{"fees": 587, "total": 2087, "face_value": 1500}]) == "$20.87" and E.price_of([{"total": 2000}, {"total": 3044}]) == "$20-$30.44" and E.price_of([]) is None
+
+
+def test_third_review():
+    assert names(_ical("Ethical Drift", "Ethical Drift spinning 10-3AM in the upstairs cabin bar area!!", "20270228T030000Z")["performers"]) == ["Ethical Drift"]
+    got = comma_lineup(["Binky Griptite ~ guitar, voice", "”Moist” Paula Henderson ~ baritone sax", "Jeremy Kay ~ bass"])
+    assert names(got)[1] == "”Moist” Paula Henderson"
+    got = comma_lineup(["John Ellis ~ Reeds", "Chris Morrissey ~ Bass", "Dan Rieser ~ Drums", "& feat. The Gentle Reminders: Vanisha Gould | Sami Stevens"])
+    assert names(got)[-2:] == ["Vanisha Gould", "Sami Stevens"]
+    from musicmap.venuesite.plat.squarespace_events import expand
+    ev = {"title": "New Year's Eve w/Saha Gnawa", "url": "https://x/y", "dates": ["2026-12-31"], "times": ["8:30pm", "11:59pm"], "body_html":
+          "<p>***Tickets for our New Year’s Eve shows are SOLD OUT***<br>8PM SHOW * TICKET HOLDER INFO *<br>7PM DOORS * $35 FOOD &amp; DRINK MINIMUM<br>"
+          "11PM SHOW * TICKET HOLDER INFO *<br>10PM DOORS * $35 FOOD &amp; DRINK MINIMUM</p>"}
+    a, b = expand(ev, {"sets_words": True, "sets_from": ["body"]}, None)
+    assert (a["start"][11:16], a["doors"][11:16], b["start"][11:16], b["doors"][11:16], a["status_text"]) == ("20:00", "19:00", "23:00", "22:00", "sold out")
+    c = expand(ev, {"sets_from": ["body"]}, None)
+    assert len(c) == 1 and not c[0]["status_text"]                     # venues without the option are unchanged

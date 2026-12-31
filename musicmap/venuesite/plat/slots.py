@@ -39,6 +39,11 @@ def timed_lineup(lines: list[str]) -> tuple[list[dict], str | None, str | None]:
     acts, first, doors, prev = [], None, None, None
     for ln in lines:
         ln = re.sub(r"[\s\xa0]+", " ", ln).strip()
+        em = re.search(rf"\bdoors\s*(?:open\s*)?(?:at|@|:|-)?\s*(midnight|{T})", ln, re.I)       # 'Doors at Midnight', also beside a price
+        if em and doors is None and re.search(r"midnight|[ap]\.?m|\bat\b|@", em.group(0), re.I):
+            d = minutes(re.sub("midnight", "12am", em.group(1), flags=re.I))
+            doors = hhmm(d) if d is not None else None
+            continue
         if re.search(r"\$|\bpresale\b|\badv|\bat (?:the )?doors?\b|/\s*\d+\s*doors?\b|\bday of\b", ln, re.I):      # a price line, never a time
             continue
         if DOORS_RX.search(ln):
@@ -51,7 +56,7 @@ def timed_lineup(lines: list[str]) -> tuple[list[dict], str | None, str | None]:
         m = SLOT_RX.match(ln)
         if not m:
             continue
-        mins, act = minutes(m.group("t")), m.group("act").strip()
+        mins, act = minutes(m.group("t")), re.sub(r"^(?:live|dj)\s+set\s+by\s+", "", m.group("act").strip(), flags=re.I)
         if mins is not None and prev is not None and mins < min(prev, 360) and not re.search(r"[ap]\.?m", m.group("t"), re.I):
             mins += 720                       # a bare '1:15' after '11:15' is past midnight
         prev = mins if mins is not None else prev
@@ -109,6 +114,8 @@ def named_block(lines: list[str], title: str | None) -> list[dict]:
         if all(got):
             return got
     t = (title or "").strip().lower()
+    if t and L and re.match(re.escape(t) + r"\s+(?:is\s+)?spinning\b", L[0], re.I):       # 'Ethical Drift spinning 10-3AM': the title is the act
+        return [{"name": title.strip(), "name_basis": "lineup_block"}]
     for i, x in enumerate(L):
         if i and t and x.lower() == t:
             got = block(i)

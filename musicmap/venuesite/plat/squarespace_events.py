@@ -337,9 +337,12 @@ def comma_lineup(lines: list[str]) -> list[dict]:
             n, inst = ln[:m.start()].strip(), ln[m.end():].strip(" )")
             if inst and INSTR_RX.search(inst) and re.fullmatch(LOOSE_WORDS, inst, re.I):
                 if PLACEHOLDER_RX.match(n) or (2 <= len(n) <= 45 and 1 < len(n.split()) <= 5 and not re.search(r"\d|[?!$]", n)
-                                               and all(w[0].isupper() or w[0] in "“\"'" or w in ("de", "da", "del", "van", "von", "la", "le", "dos", "y") for w in n.split())):
+                                               and all(w[0].isupper() or w[0] in "“”„‘’\"'" or w in ("de", "da", "del", "van", "von", "la", "le", "dos", "y") for w in n.split())):
                     got.append((n, inst))
                 break
+        fm = re.match(r"^(?:&\s*)?feat(?:uring|\.)?\s+[^:|]{2,40}:\s*([^|]+(?:\|[^|]+)+)$", ln, re.I)     # '& feat. The Gentle Reminders: A | B'
+        if fm and got:
+            got += [(_clean_name(x), None) for x in fm.group(1).split("|") if _is_name(_clean_name(x))]
     out = []
     for n, i in got:
         if not PLACEHOLDER_RX.match(n) and n.lower() not in [x["name"].lower() for x in out]:
@@ -589,6 +592,13 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
             break
     if not sets and cfg.get("sets_words"):
         sets, sets_raw = find_shows(body_lines or ex_lines)
+    set_doors = []
+    if cfg.get("sets_words"):
+        L = body_lines or ex_lines
+        if any(re.search(r"\b(?:tickets|shows?)\b[^.]*\bsold\s+out\b", x, re.I) and re.search(r"SOLD\s+OUT", x) for x in L):
+            ev = {**ev, "status_text": ev.get("status_text") or "sold out"}
+        set_doors = [t for x in L for m in re.finditer(r"\b(\d{1,2}(?::\d\d)?\s*pm)\s+doors\b", x, re.I) for t in times_in(m.group(1))]
+        set_doors = set_doors if len(set_doors) == len(sets) > 1 and all(d < s for d, s in zip(set_doors, sets)) else []
     start = _to_time(ev["times"][0]) if ev.get("times") else None
     end = _to_time(ev["times"][-1]) if len(ev.get("times") or []) > 1 else None
     perfs = []
@@ -682,7 +692,8 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
             items.append({
                 "title": ev.get("title"), "date": night.isoformat(),
                 "start": f"{cal.isoformat()}T{t}:00" if t else None,
-                "doors": f"{cal.isoformat()}T{doors_t}:00" if doors_t and single else None,
+                "doors": f"{cal.isoformat()}T{doors_t}:00" if doors_t and single else
+                f"{cal.isoformat()}T{set_doors[i]}:00" if set_doors else None,
                 "end": (f"{d1.isoformat()}T{end}:00" if end and single and int(end[:2]) >= 6 else None),
                 "time_text": sets_raw or (" – ".join(ev.get("times") or []) or None),
                 "date_raw": " – ".join(ev.get("dates") or []) or ev.get("date_text"),
