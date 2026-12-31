@@ -25,20 +25,17 @@ in `checks/*_overlap.csv`. Time agreement = for shows we already hold, the draft
 | The Green Room 42 | `plat/venuetix.py` (`route: render`) | 107 (83 main room, 24 Hudson Local) | 105 | 27/27 of the research's browser rows found; two runs identical |
 | KEYED UP! | `sources.py: keyedup` | 21 (the calendar shows one week) | 19 | 2/2 matched times agree; 4 out-of-town listings dropped, 5 repeated links dropped |
 | Folk Music Society | `sources.py: fmsny` + `fmsny.py` | 215 | 194 | 195/219 research rows found (the rest are the seasonal Gowanus Dredgers jams, dropped on purpose); 12/20 matched times agree, the 8 others are Lucinda's Tuesday bluegrass (newsletter 7pm, Lucinda's own calendar 8pm) |
-| Radegast Hall | `plat/amelia_events.py` | 32 (first run) | 32 | 31/31 research browser rows found. Runs 2 and 3 got a bot-check page from GitHub's runners: not retried |
+| Radegast Hall | `plat/amelia_events.py` (`route: render`, browser read) | 32 | 32 | 31/31 research browser rows found. Plain requests got a bot-check page on runs 2 and 3; the browser read (Waverly 2026-12-31) showed no check and matched run 1 exactly. It stops if a check appears |
 | Kissa Kissa | `plat/kissa_nights.py` | 30 | 30 | all nights marked `extras.dj`; two runs identical |
 | Barzakh Café | existing `viewcy` | 16 | 16 | 16/16 research rows found; two runs identical |
 
 ### Open points for Waverly
 - jazz.report publishes no reuse terms (API page: "Free, read-only JSON ... Please be gentle"). The `nycjr` rows (a
   copy of the NYC Jazz Record, which we read directly) are skipped so they don't count as a second source.
-- VenueTix's API answers a plain request with 403 and answers the venue's page. The draft loads the page in a headless
-  browser (`route: render`). A direct request sending the page's Origin (`route: api_origin`) is lighter but is a
-  request the API refuses without it, so it is off.
-- Radegast's site now shows a bot check to GitHub's runners. A browser session (duet) can read it; no workaround here.
-- jazz.report's 139 generic nightly rows (`jr_kind: residency_pattern`: Bemelmans, Tomi Jazz, Five Spot, Cellar Dog,
-  Bill's Place) are a candidate input for the repeat-nights system (branch `repeat-nights`), not something to show as
-  they are.
+- Green Room 42 and Radegast: browser reads, Waverly 2026-12-31. VenueTix's copied-Origin route stays off.
+- jazz.report's generic nightly rows (its `residencies` source: Bemelmans, Tomi Jazz, Five Spot, Cellar Dog, Bill's
+  Place; 139 to 143 rows a day) are left out of this draft since 2026-12-31 and go to the repeat-nights system
+  (branch `repeat-nights`).
 - KEYED UP! shows one week ahead, so it needs a weekly read to stay full. Rows are KEYED UP!'s own listings, not
   projected forward.
 - Folk Music Society repeating sessions are a standing list the venues did not confirm (`extras.recurrence_basis`);
