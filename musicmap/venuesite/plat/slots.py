@@ -39,6 +39,8 @@ def timed_lineup(lines: list[str]) -> tuple[list[dict], str | None, str | None]:
     acts, first, doors, prev = [], None, None, None
     for ln in lines:
         ln = re.sub(r"[\s\xa0]+", " ", ln).strip()
+        if re.search(r"\$|\bpresale\b|\badv|\bat (?:the )?doors?\b|/\s*\d+\s*doors?\b|\bday of\b", ln, re.I):      # a price line, never a time
+            continue
         if DOORS_RX.search(ln):
             ln = re.sub(r"\bmidnight\b", "12am", ln, flags=re.I)
             m = re.search(T, ln, re.I)
@@ -56,6 +58,8 @@ def timed_lineup(lines: list[str]) -> tuple[list[dict], str | None, str | None]:
         h = HANDLE_RX.search(act)
         name = act[:h.start()] if h else act
         name = re.sub(r"\((?:[^)]*)\)?\s*$", "", name).strip(" -–—:;,.*(")
+        if mins is not None and re.search(r"\b(?:performance|set) by\b", act, re.I) and (first is None or mins < first):
+            first = mins                      # a timed set that isn't an act line still starts the night
         if mins is None or not name or len(name) > 45 or len(name.split()) > 7 or NOT_ACT.search(name) or NOT_ACT.search(act):
             continue
         if first is None or mins < first:
@@ -79,6 +83,7 @@ def named_block(lines: list[str], title: str | None) -> list[dict]:
     def act(x):
         h = HANDLE_RX.search(x)
         n = re.sub(r"\([^)]*\)?\s*$", "", x[:h.start()] if h else x).strip(" -–—:;,.*(!")
+        n = re.sub(r"^[^\w\"“'(]+", "", n)      # a leading emoji
         if not n or len(n) > 40 or len(n.split()) > 6 or re.search(r"\d{1,2}\s*(?::\d\d|[ap]m)|\$|https?:|[?]|\.\s", x) or NOT_ACT.search(n) or not re.search(r"\w", n):
             return None
         return {"name": n, "name_basis": "lineup_block",

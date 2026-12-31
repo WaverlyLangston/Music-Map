@@ -2,7 +2,8 @@
 (`?page=N`, `hasNextPage`): name, artists, rooms, start_date (UTC), age, sold_out, Eventbrite link, address.
 * The event page labels the time "Doors", so it is kept as doors; no start time is claimed.
 * "Elsewhere presents" shows at other rooms (99 Scott, Knockdown Center) have another address and are left out.
-* The price: `representative_ticket_price` (cents) is kept only in extras until checked against the event page.
+* The price comes from the event page's ticket tiers (`total`, fees included). Club nights show none there; the list's
+  `representative_ticket_price` mixes face value and totals, so it stays in extras only.
 """
 from __future__ import annotations
 
@@ -47,9 +48,15 @@ def items_from(events: list[dict], page_url: str, fetched_at: str | None = None)
             "status_text": "sold out" if e.get("sold_out") else None, "room": " / ".join(rooms) or None,
             "source_url": page_url, "fetched_at": fetched_at,
             "extras": {k: v for k, v in {"type": e.get("type"), "representative_ticket_price": cents,
-                                         "tickets": json.dumps(e.get("tickets"))[:600] if e.get("tickets") else None,
                                          "presented_by": e.get("presented_by")}.items() if v}})
     return out
+
+
+def price_of(tiers: list) -> str | None:
+    """What a buyer pays: the tiers' totals, fees included, as the event page shows ('$20.87 total')."""
+    t = sorted({x["total"] / 100 for x in tiers if isinstance(x, dict) and isinstance(x.get("total"), (int, float))})
+    f = lambda v: f"${v:.2f}".replace(".00", "")  # noqa: E731
+    return None if not t else f(t[0]) if len(t) == 1 else f"{f(t[0])}-{f(t[-1])}"
 
 
 def find_key(d, key):
@@ -84,5 +91,5 @@ def collect(ctx, cfg: dict) -> list[dict]:
         m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', p.body or "", re.S) if p.ok else None
         tk = find_key(json.loads(m.group(1)), "tickets") if m else None
         if tk:
-            it["extras"]["tickets"] = json.dumps(tk)[:900]
+            it["price_text"] = price_of(tk)
     return items

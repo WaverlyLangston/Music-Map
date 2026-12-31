@@ -323,7 +323,7 @@ def label_lineup(lines: list[str]) -> list[dict]:
     return out
 
 
-LOOSE_WORDS = rf"(?:{INSTR}|slide|lead|electric|acoustic|upright|double|hammond|backing|musical|band ?leader|leader|\s|&|,|and|/|\||\.)+"
+LOOSE_WORDS = rf"(?:{INSTR}|slide|lead|electric|acoustic|upright|double|hammond|backing|musical|pianist|guitarist|bassist|drummer|vocalist|band ?leader|leader|\s|&|,|and|/|\||\.)+"
 
 
 def comma_lineup(lines: list[str]) -> list[dict]:

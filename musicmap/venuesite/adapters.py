@@ -429,7 +429,11 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
                 html = re.sub(r"\n", "<br>", it.get("description") or "")
                 lines = html_lines(html)
                 acts, first, doors = timed_lineup(lines)
-                acts = acts or named_block(lines, it.get("title"))
+                block = [] if acts else named_block(lines, it.get("title"))
+                if block and not any(a["name"].lower() == (it.get("title") or "").strip().lower() for a in block):
+                    # untimed names: the title's bill (config title_performers) gives order and roles, and any act missing here
+                    it["performers"], it["billing_rule"] = [{**a, "act_list": True} for a in block], False
+                acts = acts or (block if "performers" not in it else [])
                 if acts:
                     it["performers"], it["billing_rule"] = bill(acts, it.get("title")), False
                 st = it.get("start") or ""

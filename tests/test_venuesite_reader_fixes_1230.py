@@ -167,3 +167,17 @@ def test_all_ages_in_a_bio_is_not_an_age_policy():
     it = {"title": "Quartet", "start": "2027-01-25T21:00:00", "source_url": "u"}
     assert not build([{**it, "description": "They teach students of all ages."}], **kw)[0][0]["age_restriction"]
     assert build([{**it, "description": "All ages welcome."}], **kw)[0][0]["age_restriction"]
+
+
+def test_second_review():
+    it = _ical("Nev /Trinity Giselle / Kitten Princess + More!", "10 presale 15 at door<br>6:00pm doors<br>7pm- Nev<br>8pm - Trinity Giselle", "20270117T230000Z")
+    assert it["doors"] == "2027-01-17T18:00:00" and it["start"] == "2027-01-17T19:00:00"
+    it = _ical("Warm Leatherette", "NO COVER<br>Sounds by:<br>🦇Ivy Oh<br>🦇Supes Base")
+    assert names(it["performers"]) == ["Ivy Oh", "Supes Base"]
+    from musicmap.venuesite.extract import build
+    spec = yaml.safe_load((CFG / "v_351185187144.yaml").read_text())["title_performers"]
+    it = _ical("Resonance NYD: Oscil / Uttaraa / Alter", "Join us<br>Sounds by:<br>Uttaraa<br>Alter", "20270102T030000Z")
+    o = build([it], venue_id="v", run_id="r", fetched_at="", tier=2, adapter="ical", adapter_version=2, config_version=1, url_role="venue_calendar", title_performers=spec)[0][0]
+    ps = o["performers"] if isinstance(o["performers"], list) else json.loads(o["performers"])
+    assert names(ps) == ["Oscil", "Uttaraa", "Alter"]
+    assert E.price_of([{"fees": 587, "total": 2087, "face_value": 1500}]) == "$20.87" and E.price_of([{"total": 2000}, {"total": 3044}]) == "$20-$30.44" and E.price_of([]) is None
