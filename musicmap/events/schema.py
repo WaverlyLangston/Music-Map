@@ -255,7 +255,6 @@ def scope_tag(text: str, genres: list | None, category: str | None, n_performers
                      description if title is not None else None, venue)
     excl = [t["tag"] for t in tags]
     old = cs.exclusion_signals(blob)      # the word lists used until 2026-12-30, only to say what they would have done
-    old = [x for x in old if not (x == "theatre" and re.search(r"\b(theat(er|re)\b.*\b(music|concert|band|jazz))", blob, re.I))]
     dj = cs.dj_evidence(blob)
     live = bool(LIVE_RX.search(blob)) or bool(genres and any(LIVE_RX.search(str(g)) for g in genres))
     # rule ids: musicmap/eventscope.py and docs/events/music-scope.md
