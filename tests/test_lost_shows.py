@@ -100,3 +100,18 @@ def test_lost_show_report():
     new = dict(venues=[], events=[e("new id", "2027-01-03", "3"), e("kept", "2027-01-04", "5")])
     r = m.lost(old, new, "2026-12-31", {"gone": "held: x"})
     assert [(x["name"], x["why"]) for x in r] == [("gone", "held: x")]
+
+
+def test_long_own_titles_are_shortened():
+    f = B.short_own_title
+    assert f("National Sawdust and New Sounds Live Present: Silkroad Up-Close featuring Kaoru Watanabe and Layale Chaker") == \
+        "Silkroad Up-Close featuring Kaoru Watanabe and Layale Chaker"
+    assert f("STANDARDS, REIMAGINED - DEVON GATES - Kevin Oliver Jr. - Hannah Mayer - Janae Yates - Set and Session") == "STANDARDS, REIMAGINED"
+    assert f("Collective Scream Presents: Xavier Ayy + The Homies / Young and Doomed / I May Never Return").startswith("Xavier Ayy")
+    c = "COUNTDOWN COLTRANE FESTIVAL: A Supreme Blue: Inspired by “A Love Supreme” and “Kind of Blue”"
+    assert f(c) == c
+
+
+def test_the_festival_is_not_its_own_performer():
+    ed, did = run(ev("a", "parent_festival", "9 pm", "Reggae Fest", name="Reggae Fest"), ev("b", "parent_festival", "4 pm", "Agape Winter Festival · Ben Klock", venue="X"))
+    assert list(ed.event_kind) == ["parent_festival", "performance"] and ed.performers[1] == "Ben Klock"

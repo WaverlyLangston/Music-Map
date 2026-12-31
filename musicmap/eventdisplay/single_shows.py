@@ -21,6 +21,7 @@ from .text import key
 from .title_rules import GROUP_RX, _same_venue, _start_order
 
 CONTAINER_RX = re.compile(r"\b(?:pass(?:es)?|marathon|talks|package|season|subscription)\b", re.I)
+FEST_NAME_RX = re.compile(r"\bfest(?:ival)?\b|\bconcert series$|^talks$", re.I)       # the event, not somebody playing at it
 NEAR = 60       # minutes
 
 
@@ -60,7 +61,8 @@ def promote(ed: pd.DataFrame) -> pd.DataFrame:
     for r in shown[shown.event_kind.eq("parent_festival")].sort_values("n_sources", ascending=False).itertuples():
         def note(did, other=None):
             log.append(dict(event_id=r.event_id, date=r.date, start=r.start, venue=r.venue_name, name=r.name, performers=r.performers, did=did, other=other))
-        t, mine = minutes(r.start), acts(r.performers)
+        t = minutes(r.start)
+        mine = [a for a in acts(r.performers) if not FEST_NAME_RX.search(a)]
         if CONTAINER_RX.search(str(r.name or "")):
             note("left off: a pass, marathon or series")
             continue
@@ -88,6 +90,7 @@ def promote(ed: pd.DataFrame) -> pd.DataFrame:
                 ed.at[o.Index, "displayable"] = False
                 ed.at[o.Index, "not_displayable_reasons"] = json.dumps([f"part_of:{r.event_id}"])
         ed.at[r.Index, "event_kind"] = "performance"
+        ed.at[r.Index, "performers"] = " · ".join(mine)
         note("put on the map as one show")
         by_night[r.date] = pd.concat([g, ed.loc[[r.Index]]]) if g is not None else ed.loc[[r.Index]]
     return pd.DataFrame(log, columns=["event_id", "date", "start", "venue", "name", "performers", "did", "other"])

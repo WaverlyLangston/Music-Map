@@ -123,6 +123,20 @@ def checks_by_canon():
 
 
 # ------------------------------------------------------------------ fields ----
+def short_own_title(t: str) -> str:
+    """ES5b: the venue's own long title without its presenter and without the bill, which the performers line shows."""
+    m = re.match(r"^.{2,80}?\bpresents?\s*:\s*(\S.{8,})$", t, re.I)
+    if m:
+        t = m.group(1)                          # "National Sawdust and New Sounds Live Present: Silkroad Up-Close featuring ..."
+    parts = re.split(r"\s+[-–]\s+", t)
+    if len(parts) >= 4:                         # "STANDARDS, REIMAGINED - DEVON GATES - Kevin Oliver Jr. - ... - Set and Session"
+        return parts[0]
+    head, _, rest = t.partition(": ")
+    if len(head.split()) >= 3 and rest.count(",") + rest.count(" / ") >= 3:
+        return head                             # "X's 75th Birthday Celebration: A, B / C & D / E"
+    return t
+
+
 def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, str]]):
     """g = member observations of one event. Returns record dict."""
     variants = defaultdict(lambda: {"srcs": set(), "obs": [], "spell": Counter()})
@@ -194,17 +208,16 @@ def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, st
     if is_generic(disp, venues):
         conf *= 0.45
         reason += "; generic or venue-only title"
+    whole = disp
     if len(disp) > 90:
         if "venue_site" in srcs:                # ES5b: length is a doubt about listing sites, not about the venue's own title
-            head, _, rest = disp.partition(": ")
-            if len(head.split()) >= 3 and rest.count(",") + rest.count(" / ") >= 3:
-                disp = head                     # "X's 75th Birthday Celebration: A, B / C & D / E": the bill is the performers line
+            disp = short_own_title(disp)
             reason += "; long title, the venue's own"
         else:
             conf *= 0.8
             reason += "; long title"
     obs_ids = [o for k in grp for o in variants[k]["obs"]]
-    return dict(value=disp, display_value=disp, confidence=round(conf, 3), sources=sorted(srcs), obs_ids=obs_ids,
+    return dict(value=whole, display_value=disp, confidence=round(conf, 3), sources=sorted(srcs), obs_ids=obs_ids,
                 method="fetch_confirmed" if any(o.startswith("fetch:") for o in obs_ids) and len(srcs) > 1 else "rule",
                 reason=reason, alternatives_n=len(groups) - 1, agreement=round(top / (top + rival), 3),
                 alternatives=[max(((sp, q) for k in g2 for (sp, _), q in variants[k]["spell"].items()),
@@ -212,7 +225,7 @@ def choose_name(g: pd.DataFrame, venues: list[str], ld_names: list[tuple[str, st
 
 
 # ticket and billing text that a lineup split leaves behind ("$15 ADV", "Support by", "Solo Piano", "Surprise Headliner")
-BILL_TEXT_RX = re.compile(r"\$\s*\d|^\W*(?:support(?:ed)? (?:by|from)|solo piano|(?:vocal )?open mic|surprise (?:headliner|guests?)|(?:plus |and )?special guests?|(?:his|her|their) (?:big )?(?:orchestra|band|trio|quartet|quintet|sextet|septet|octet|group|friends)|"
+BILL_TEXT_RX = re.compile(r"\$\s*\d|^\W*(?:support(?:ed)? (?:by|from)|solo piano|(?:vocal )?open mic|surprise (?:headliner|guests?)|presented by .*|(?:plus |and )?special guests?|(?:his|her|their) (?:big )?(?:orchestra|band|trio|quartet|quintet|sextet|septet|octet|group|friends)|"
                           r"more tba|tba|doors?|adv|dos)\W*$", re.I)
 
 
@@ -332,6 +345,7 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
         nm0 = re.sub(r"\s*\((w/|with)[^)]*$", "", nm0).strip(" (")
         nm0 = re.sub(r"\s*\((?:(?:album|record|ep|single)? ?release(?: show| party)?|live|solo|dj set|full band|early|late"
                      r"(?: show| set)?)\)$", "", nm0, flags=re.I).strip()
+        nm0 = re.sub(r"\s*\((?:[^()]*\bfest(?:ival)?|\d+ ?h(?:ou)?rs?(?: set)?)\)$", "", nm0, flags=re.I).strip()     # "aja monet (Winter Jazzfest)"
         for v in venues:
             if isinstance(v, str) and len(v) >= 4 and nm0.lower().endswith(" " + v.lower()):
                 nm0 = nm0[: -len(v)].strip(" -@,")
