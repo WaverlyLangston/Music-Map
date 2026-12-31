@@ -1,0 +1,73 @@
+"""Kissa Kissa (kissakissa.us/upcoming/) — tier 3 venue reader. Side work (coverage-collectors, 2026-12-31), NOT VETTED.
+
+The upcoming page is server-rendered: one `li.kk-night[data-date]` per night, one `.kk-slot[data-kind]` per program
+(kinds seen: se = special/listening night, dj = guest selector, vm = Verve Mondays, ct = Coltrane 100, cn = curated
+night, closed). Each slot has the label (`.kk-tk`), the name (`h3.kk-tt`), the clock text (`.kk-time`: '7:00–11:00 PM',
+'from 7:00 PM', 'doors 5:30 PM · needle 7:00 PM'), a subtitle, a body and the cover line (`.kk-free`). The page's
+JSON-LD lists only some of these nights, so the cards are read.
+
+Kissa Kissa plays records: every slot is marked `extras.dj = true` unless its own text says players perform live
+(`extras.dj_basis` says why). How DJ nights show on the map is decided elsewhere (DJ rule, 2026-12-31); this reader only
+marks them. Closed nights are dropped. Guest selectors are named in the title; no performer is split out of it.
+"""
+from __future__ import annotations
+
+import re
+
+from bs4 import BeautifulSoup
+
+VERSION = 1
+LIVE_RX = re.compile(r"\b(?:the players perform|perform(?:s|ing)? live|live (?:performance|set|music)|in concert)\b", re.I)
+
+
+def _t(el) -> str:
+    return re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip() if el is not None else ""
+
+
+def items_of(html: str, page_url: str) -> list[dict]:
+    soup = BeautifulSoup(html or "", "lxml")
+    out = []
+    for li in soup.select("li.kk-night[data-date]"):
+        d = li["data-date"]
+        for i, sl in enumerate(li.select(".kk-slot")):
+            kind = sl.get("data-kind") or ""
+            if kind == "closed":
+                continue
+            title = _t(sl.select_one(".kk-tt"))
+            if not title:
+                continue
+            label, tm, sub, body = (_t(sl.select_one(s)) for s in (".kk-tk", ".kk-time", ".kk-sub", ".kk-body"))
+            cover = _t(sl.select_one(".kk-free"))
+            m = re.search(r"needle\s+(\d{1,2}(?::\d\d)?\s*[AP]M)", tm, re.I)
+            time_text = m.group(1) if m else tm
+            doors = re.search(r"doors\s+(\d{1,2}(?::\d\d)?\s*[AP]M)", tm, re.I)
+            link = sl.select_one('a[href*="/upcoming/"]')
+            res = sl.select_one("a.kk-res[href]")
+            live = LIVE_RX.search(" ".join([title, sub, body]))
+            out.append({"title": title, "date": d, "time_text": time_text,
+                        "doors_text": doors.group(1) if doors else None,
+                        "description": "\n".join(x for x in (sub, body) if x) or None,
+                        "price_text": cover or None,
+                        "free": True if re.search(r"\bfree\b|no cover", cover, re.I) else None,
+                        "event_url": link["href"] if link else f"{page_url.rstrip('/')}/#{d}",
+                        "ticket_url": res["href"] if res else None,
+                        "source_event_id": f"{d}|{i}|{title}"[:200], "source_url": page_url,
+                        "event_type": None,
+                        "extras": {"kind": kind, "label": label or None, "time_raw": tm or None,
+                                   "dj": not bool(live), "dj_basis": ("text says players perform: " + live.group(0)) if live
+                                   else "records played on the house system (listening bar)"}})
+    return out
+
+
+def collect(ctx, cfg: dict) -> list[dict]:
+    u = cfg.get("url", "https://kissakissa.us/upcoming/")
+    p = ctx.get(u)
+    if not p.ok:
+        ctx.stats["errors"].append(f"kissa_nights: {p.status} {u}")
+        return []
+    items = items_of(p.body, p.url)
+    for it in items:
+        it["fetched_at"] = p.fetched_at
+    if not items:
+        ctx.stats["errors"].append("kissa_nights: no li.kk-night slots on the page")
+    return items

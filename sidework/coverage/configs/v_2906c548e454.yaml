@@ -1,0 +1,14 @@
+# side work (coverage-collectors, 2026-12-31). Rough draft, NOT VETTED. Kept out of config/venuesites until vetted.
+venue_id: v_2906c548e454
+name: Kissa Kissa
+config_version: 1
+status: building
+min_interval: 2
+sources:
+  - adapter: kissa_nights
+    tier: 3
+    url_role: venue_calendar
+    url: https://kissakissa.us/upcoming/
+note: >-
+  Jazz listening bar: records on the house system, guest selectors and listening nights, almost always free.
+  Every night is marked extras.dj unless its text says players perform. Closed nights are dropped.

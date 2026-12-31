@@ -1,0 +1,100 @@
+"""VenueTix (<venue>.venuetix.com) ticketing calendar — tier 2 reader. Side work (coverage-collectors, 2026-12-31),
+NOT VETTED. First venue: The Green Room 42 (thegreenroom42.venuetix.com), which also sells its second room, Hudson
+Local (Ink48 Hotel).
+
+The site is a script-drawn app. Its home page loads every upcoming show in one call to the VenueTix client API,
+`https://us-east1-venuetixprod.cloudfunctions.net/clientApi/client/calendar-and-carousel`. That API answers a plain
+request with **403** and answers the venue's own page (which sends the page's Origin) with JSON. Two routes:
+
+  route: render      (default) open the venue's page in headless Chromium, as a visitor does, and read the JSON the
+                     page itself receives. Needs the Playwright step in the runner. No bot check is involved.
+  route: api_origin  one direct GET sending the page's Origin/Referer headers. Lighter, but it is a request the API
+                     refuses without those headers, so it stays off until Waverly decides (QUEUE cov-1).
+
+Each event: eventId, seriesId, title, superTitle, subTitle, dateTime (epoch ms), lowestFace (+ lowestFees),
+genres, artists [{id, name}] (often empty), venueName (room). Event page: /showdetails/<seriesId>/<eventId>.
+Prices: lowestFace is the cheapest ticket before fees; fees go to extras. Performers come only from `artists`
+(never from titles). Genre labels stay in extras (cabaret, Broadway, variety, pop culture: the music filter decides).
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+VERSION = 1
+API = "https://us-east1-venuetixprod.cloudfunctions.net/clientApi/client/calendar-and-carousel"
+NY = ZoneInfo("America/New_York")
+
+
+def items_of(j: dict, site: str) -> list[dict]:
+    out = []
+    for e in j.get("events") or []:
+        if not e.get("dateTime") or not e.get("title"):
+            continue
+        d = datetime.fromtimestamp(e["dateTime"] / 1000, NY)
+        acts = [{"name": a["name"].strip(), "role": "headliner" if i == 0 else "support", "act_list": True}
+                for i, a in enumerate(e.get("artists") or []) if isinstance(a, dict) and (a.get("name") or "").strip()]
+        face, fees = e.get("lowestFace"), e.get("lowestFees")
+        out.append({"title": e["title"].strip(), "start": d.strftime("%Y-%m-%dT%H:%M:%S"),
+                    "description": " · ".join(x.strip() for x in (e.get("superTitle"), e.get("subTitle")) if x and x.strip()) or None,
+                    "performers": acts or None,
+                    "price_min": face if isinstance(face, (int, float)) and face > 0 else None,
+                    "currency": "USD" if isinstance(face, (int, float)) and face > 0 else None,
+                    "price_text": f"from ${face:g} + ${fees:g} fees" if isinstance(face, (int, float)) and face > 0 and isinstance(fees, (int, float)) else None,
+                    "room": (e.get("venueName") or "").strip() or None,
+                    "event_url": f"{site.rstrip('/')}/showdetails/{e.get('seriesId')}/{e.get('eventId')}",
+                    "ticket_url": f"{site.rstrip('/')}/showdetails/{e.get('seriesId')}/{e.get('eventId')}",
+                    "ticket_platform": "venuetix", "source_event_id": e.get("eventId"),
+                    "extras": {"series_id": e.get("seriesId"), "super_title": e.get("superTitle") or None,
+                               "sub_title": e.get("subTitle") or None, "fees_from": fees,
+                               "genres": [g.get("name") for g in e.get("genres") or [] if isinstance(g, dict)] or None,
+                               "tags": e.get("tags") or None, "weekday_shown": e.get("weekDay"),
+                               "time_shown": f"{e.get('hour')}:{int(e.get('minutes') or 0):02d} {e.get('timeFormat')}"}})
+    return out
+
+
+def _render(site: str, ua: str) -> tuple[int, str]:
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        br = p.chromium.launch()
+        pg = br.new_context(user_agent=ua, locale="en-US", timezone_id="America/New_York").new_page()
+        with pg.expect_response(lambda r: "calendar-and-carousel" in r.url, timeout=90_000) as ri:
+            pg.goto(site, wait_until="domcontentloaded", timeout=90_000)
+        r = ri.value
+        status, body = r.status, r.text()
+        br.close()
+    return status, body
+
+
+def collect(ctx, cfg: dict) -> list[dict]:
+    site = cfg["site"].rstrip("/")
+    route = cfg.get("route", "render")
+    fetched = datetime.now().astimezone().isoformat(timespec="seconds")
+    if route == "api_origin":
+        p = ctx.get(API, headers={"Origin": site, "Referer": site + "/"}, max_age_h=0)
+        status, body, src = p.status, p.body, p.url
+        fetched = getattr(p, "fetched_at", fetched)
+    else:
+        from musicmap import config
+        try:
+            status, body = _render(site, config.USER_AGENT)
+        except Exception as e:  # noqa: BLE001
+            ctx.stats["errors"].append(f"venuetix render: {type(e).__name__}: {e}"[:300])
+            return []
+        src = site
+        ctx.stats["requests"] = ctx.stats.get("requests", 0) + 1
+    ctx.stats["venuetix_route"] = route
+    ctx.stats["venuetix_status"] = status
+    if status != 200:
+        ctx.stats["errors"].append(f"venuetix: {status} ({route})")
+        return []
+    try:
+        j = json.loads(body)
+    except ValueError:
+        ctx.stats["errors"].append("venuetix: answer is not JSON")
+        return []
+    items = items_of(j, site)
+    for it in items:
+        it.update(source_url=src, fetched_at=fetched)
+    return items

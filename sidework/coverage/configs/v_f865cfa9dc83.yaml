@@ -1,0 +1,18 @@
+# side work (coverage-collectors, 2026-12-31). Rough draft, NOT VETTED. Kept out of config/venuesites until vetted.
+venue_id: v_f865cfa9dc83
+name: Radegast Hall & Biergarten
+config_version: 1
+status: building
+min_interval: 60
+sources:
+  - adapter: amelia_events
+    tier: 2
+    url_role: venue_calendar
+    base: https://radegasthall.com
+    page_url: https://radegasthall.com/events-2/live-music/
+    exclude_title_all: '\btrivia\b|lectures? on tap|\blecture\b|\bquiz\b|\bbingo\b'
+    dj_rx: '\bDJs?\b|\bselector\b'
+note: >-
+  The live-music page renders an Amelia events calendar from the plugin's public JSON endpoint (12 events a page).
+  Trivia and talks are dropped by title. DJ nights (Saturday 9pm parties) are marked extras.dj from the name or
+  description; how they show is decided elsewhere. robots.txt asks for a 60-second crawl delay (kept).

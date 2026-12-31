@@ -30,6 +30,10 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12", cache: pip, cache-dependency-path: requirements-collect.txt }
       - run: pip install -r requirements-collect.txt pyyaml pytest
+      - name: Playwright (collect and all modes; the VenueTix draft renders its page)
+        run: |
+          MODE=$(head -n1 sidework/coverage/run.txt | awk '{print $1}')
+          if [ "$MODE" = "collect" ] || [ "$MODE" = "all" ]; then pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null; fi
       - name: Run
         run: |
           set -o pipefail
