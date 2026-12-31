@@ -445,12 +445,12 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
                         return (cal + timedelta(minutes=gap)).strftime("%Y-%m-%dT%H:%M:%S") if lo <= gap <= hi else None
                     span = next((m for m in (re.match(r"(\d{1,2})\s*[-–]\s*\d{1,2}\s*am\b", x, re.I) for x in lines) if m), None)
                     d, f = near(doors) if doors else None, near(first) if first else None
-                    if d:
+                    if d and d[11:16] == "00:00":      # an ISO midnight reads as "no time" (extract.parse_start)
+                        it["doors_text"] = "12:00am"
+                    elif d:
                         it["doors"] = d
-                    if f:                              # the first act's time is the start; without a doors line the
-                        it["start"] = f                # calendar's own earlier time is the doors
-                        if not d and f > st:
-                            it["doors"] = st
+                    if f:                              # the first act's time is the start; doors only where the text says so
+                        it["start"] = f                # (the calendar's own time is kept in extras.calendar_start)
                     elif d:                            # only the doors are known: no start is claimed
                         night = (datetime.fromisoformat(d) - timedelta(hours=6)).date().isoformat()
                         it["start"], it["date"] = None, night

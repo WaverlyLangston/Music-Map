@@ -112,7 +112,7 @@ def test_review_of_the_first_run():
            "DESCRIPTION:$10 advance / $15 day of show<br>12:20am A Band<br>1am B Band\nEND:VEVENT\nEND:VCALENDAR")
     from types import SimpleNamespace as NS
     it = AD.ical(NS(get=lambda u: NS(ok=True, body=ics, url=u, fetched_at=None)), {"urls": ["https://x/basic.ics"], "lineup_slots": True, "price_from_description": True})[0]
-    assert it["doors"] == "2027-01-09T23:30:00" and it["start"] == "2027-01-10T00:20:00"
+    assert "doors" not in it and it["start"] == "2027-01-10T00:20:00"
     assert it["price_text"] == "$10 advance / $15 day of show"
     assert split("v_351185187144", "Celebrating 30 Years of Elliott Smith's Either/Or") == []
     e = "v_eb0c184e86fe"
@@ -198,3 +198,9 @@ def test_third_review():
     assert (a["start"][11:16], a["doors"][11:16], b["start"][11:16], b["doors"][11:16], a["status_text"]) == ("20:00", "19:00", "23:00", "22:00", "sold out")
     c = expand(ev, {"sets_from": ["body"]}, None)
     assert len(c) == 1 and not c[0]["status_text"]                     # venues without the option are unchanged
+
+
+def test_midnight_doors_reach_the_row():
+    from musicmap.venuesite.extract import times_in
+    it = _ical("Nü Girl Order", "$5 cover before 2:30 AM<br>Doors at Midnight<br>12:20AM Drag Performance by Corma<br>1AM Live Set by Cori Bratz<br>1:30AM DJ Nü Dez", "20270110T043000Z")
+    assert times_in(it["doors_text"])[0] == "00:00" and it["start"][11:16] == "00:20"
