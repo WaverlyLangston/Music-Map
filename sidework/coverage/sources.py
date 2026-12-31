@@ -176,6 +176,7 @@ def keyedup(ctx: EvCtx):
         raise RuntimeError(f"{KU_CAL} -> {p.status}")
     rows = ku_summary(p.body, p.url)
     ctx.stats["list_rows"] = len(rows)
+    seen: set = set()
     for r in rows:
         if r["end_ms"]:
             end_d = datetime.fromtimestamp(r["end_ms"] / 1000, tz=timezone.utc).astimezone(NY).date()
@@ -188,19 +189,45 @@ def keyedup(ctx: EvCtx):
             continue
         e = parse_event_page(d.body, d.url)
         soup = BeautifulSoup(d.body, "lxml")
-        addr_el = soup.select_one(".eventitem-meta-address")
-        addr_lines = [x.get_text(" ", strip=True) for x in addr_el.select(".eventitem-meta-address-line")] if addr_el else []
-        venue_name = r["venue"] or (addr_lines[0] if addr_lines else None)
-        address = r["address"] or (", ".join(addr_lines[1:]) if len(addr_lines) > 1 else None)
-        lines = html_lines(BeautifulSoup(e["body_html"], "lxml")) if e["body_html"] else []
+        # this site's template: <time class="event-meta-heading">Sunday, January  3, 2027</time> and
+        # <time class="event-time-12hr">9:00pm – 11:55pm</time> (no eventitem-meta block)
         dates = sorted(set(x[:10] for x in e["dates"]))
-        times = e["times"]
+        if not dates:
+            for t in soup.select("time.event-meta-heading, time.event-date"):
+                try:
+                    dates.append(datetime.strptime(re.sub(r"\s+", " ", t.get_text(" ", strip=True)), "%A, %B %d, %Y").date().isoformat())
+                except ValueError:
+                    continue
+            dates = sorted(set(dates))
+        times = e["times"] or re.findall(r"\d{1,2}(?::\d\d)?\s*[ap]\.?m", " ".join(
+            t.get_text(" ", strip=True) for t in soup.select("time.event-time-12hr")), re.I)
         if not dates:
             ctx.bump("no_date")
             continue
+        page_txt = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
+        venue_name = r["venue"]
+        address = r["address"]
+        venue_basis = "calendar location"
+        if not venue_name:          # KEYED UP! titles read 'Act @ Venue (Neighborhood)'; used only for the venue name
+            vm = re.search(r"\s@\s+(?:the\s+)?(.+?)(?:\s+(?:Mondays|Tuesdays|Wednesdays|Thursdays|Fridays|Saturdays|Sundays)!?)?\s*\(", e["title"] or r["title"], re.I)
+            venue_name = vm.group(1).strip() if vm else None
+            venue_basis = "title (Act @ Venue)" if vm else None
+        if not address:
+            am = re.search(r"\(map\)\s+(.+?)\s+United States", page_txt)
+            address = am.group(1) if am else None
+        if address and not re.search(r"\bNY\b|New York", address):
+            ctx.bump("dropped_outside_nyc_address")          # Burlington VT, New Jersey listings
+            continue
+        body = soup.select_one(".eventitem-column-content, .sqs-layout, .eventitem-content")
+        lines = html_lines(body) if body is not None else []
         t0, t1 = _hhmm(times[0]) if times else None, _hhmm(times[1]) if len(times) > 1 else None
         start = f"{dates[0]}T{t0[0]:02d}:{t0[1]}:00" if t0 else None
         end = f"{dates[-1]}T{t1[0]:02d}:{t1[1]}:00" if t1 else None
+        key = (dates[0], start, (venue_name or "").lower(), re.sub(r"\W+", "", (e["title"] or r["title"]).lower()))
+        if key in seen:
+            ctx.bump("dup_listing")           # the calendar repeats some weekly items under two links
+            continue
+        seen.add(key)
         ap = addr_parts(address)
         ev = {"source_event_id": urlsplit(r["url"]).path, "source_url": r["url"], "fetch_method": "html+detail",
               "title": e["title"] or r["title"], "date": dates[0], "start": start, "end": end,
@@ -208,7 +235,8 @@ def keyedup(ctx: EvCtx):
               "category": "KEYED UP! jazz program listing", "organizer_name": "KEYED UP! (Jazz Generation)",
               "organizer_url": "https://jazzgeneration.org/keyed-up",
               "extras": {"list_page": p.url, "times_text": times, "dates_seen": dates, "via": "jazzgeneration.org",
-                         "venue_text": r["venue"], "address_text": address}}
+                         "venue_text": r["venue"], "address_text": address,
+                         "venue_basis": venue_basis}}
         venue = {"name": venue_name, "address_raw": ap.get("address_raw"), "street": ap.get("street"),
                  "city": ap.get("city"), "zip": ap.get("zip")}
         ctx.add(ev, [], venue)

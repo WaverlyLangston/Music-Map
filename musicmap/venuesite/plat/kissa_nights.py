@@ -16,7 +16,7 @@ import re
 
 from bs4 import BeautifulSoup
 
-VERSION = 1
+VERSION = 2   # v2: also the guest-selector list (.dj-entry), which names nights the calendar lacks
 LIVE_RX = re.compile(r"\b(?:the players perform|perform(?:s|ing)? live|live (?:performance|set|music)|in concert)\b", re.I)
 
 
@@ -59,13 +59,71 @@ def items_of(html: str, page_url: str) -> list[dict]:
     return out
 
 
+MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                       "september", "october", "november", "december"], 1)}
+
+
+def _year_for(month: int, day: int, weekday: str, today) -> int | None:
+    """'Friday, January 1' has no year: take this year or next, whichever matches the weekday and is not past."""
+    from datetime import date
+    wd = weekday.lower()[:3]
+    for y in (today.year, today.year + 1):
+        try:
+            d = date(y, month, day)
+        except ValueError:
+            continue
+        if d.strftime("%a").lower() == wd and d >= today:
+            return y
+    return None
+
+
+def selector_items(html: str, page_url: str, today) -> list[dict]:
+    """The guest-selector schedule (div.dj-entry and div.kk-booking-entry: date, 'H:MM PM ET', name, handle, note, reservation link)."""
+    soup = BeautifulSoup(html or "", "lxml")
+    out = []
+    for en in soup.select("div.dj-entry, div.kk-booking-entry"):
+        dd = en.select_one(".dj-date")
+        info = en.select_one(".dj-info")
+        if dd is None or info is None:
+            continue
+        parts = [_t(x) for x in dd.find_all("div", recursive=False)]
+        m = next((re.match(r"(\w+),\s+([A-Za-z]+)\s+(\d{1,2})$", x) for x in parts if re.match(r"\w+,\s+[A-Za-z]+\s+\d", x)), None)
+        tm = next((x for x in parts if re.search(r"\d\s*[AP]M", x, re.I)), None)
+        if not m or m.group(2).lower() not in MONTHS:
+            continue
+        y = _year_for(MONTHS[m.group(2).lower()], int(m.group(3)), m.group(1), today)
+        if not y:
+            continue
+        d = f"{y}-{MONTHS[m.group(2).lower()]:02d}-{int(m.group(3)):02d}"
+        bits = [_t(x) for x in info.find_all("div", recursive=False)]
+        name = bits[0] if bits else ""
+        if not name:
+            continue
+        note = " · ".join(b for b in bits[1:] if b and not b.lower().startswith("reserve"))
+        res = info.select_one("a[href*='toasttab'], a[href*='reserve']")
+        out.append({"title": name, "date": d, "time_text": re.sub(r"\s*ET$", "", tm or "").strip() or None,
+                    "description": note or None, "price_text": None, "free": None,
+                    "event_url": f"{page_url.rstrip('/')}/#{d}", "ticket_url": res["href"] if res else None,
+                    "source_event_id": f"{d}|selector|{name}"[:200], "source_url": page_url,
+                    "extras": {"kind": "dj", "label": "Guest selector (selector list)", "dj": True,
+                               "dj_basis": "guest selector: records on the house system"}})
+    return out
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     u = cfg.get("url", "https://kissakissa.us/upcoming/")
     p = ctx.get(u)
     if not p.ok:
         ctx.stats["errors"].append(f"kissa_nights: {p.status} {u}")
         return []
+    from datetime import date
     items = items_of(p.body, p.url)
+    have = {(it["date"], re.sub(r"\W+", "", it["title"].lower())) for it in items}
+    for it in selector_items(p.body, p.url, cfg.get("_today") or date.today()):
+        if (it["date"], re.sub(r"\W+", "", it["title"].lower())) in have:
+            ctx.stats["selector_dup"] = ctx.stats.get("selector_dup", 0) + 1
+            continue
+        items.append(it)
     for it in items:
         it["fetched_at"] = p.fetched_at
     if not items:
