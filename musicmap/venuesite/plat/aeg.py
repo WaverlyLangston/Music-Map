@@ -26,6 +26,7 @@ import html as _html
 import re
 from urllib.parse import urlsplit
 
+from ..tagging import set_aside
 from ..settings import WINDOW_END, WINDOW_START
 from ._util import html_lines
 
@@ -142,8 +143,6 @@ def items_from(events: list[dict], cfg: dict, source_url: str, fetched_at: str |
             h = _txt(t.get("headlinersText") or t.get("headliners"))
             if h and not re.search(r"[:|]|\b(?:presents?|tour|tribute|night|party)\b", h, re.I):
                 perfs = [{"name": h, "role": "headliner"}]    # 'Strings from Paris' over 'Aaron Paris'
-        if cfg.get("exclude_presented_by") and re.search(cfg["exclude_presented_by"], _txt(t.get("presentedByText")), re.I):
-            continue
         seen = {p["name"].lower() for p in perfs}
         perfs += [p for p in sup if p["name"].lower() not in seen]
         for p in perfs:
@@ -172,6 +171,8 @@ def items_from(events: list[dict], cfg: dict, source_url: str, fetched_at: str |
                 "aeg_price_low": e.get("ticketPriceLow") if e.get("ticketPriceLow") not in (None, "$0", "$0.00") else None,
                 "aeg_price_high": e.get("ticketPriceHigh") if e.get("ticketPriceHigh") not in (None, "$0", "$0.00") else None,
                 "additional_dates": len(e.get("additionalDates") or []) or None}.items() if x}})
+        if cfg.get("exclude_presented_by") and re.search(cfg["exclude_presented_by"], _txt(t.get("presentedByText")), re.I):
+            set_aside(out[-1], "exclude_presented_by", _txt(t.get("presentedByText")))
     return out
 
 

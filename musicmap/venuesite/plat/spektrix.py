@@ -17,6 +17,7 @@ from __future__ import annotations
 import re
 from datetime import datetime, timedelta
 
+from ..tagging import set_aside
 from ..settings import WINDOW_END, WINDOW_START
 
 VERSION = 1
@@ -44,8 +45,6 @@ def items_from(instances: list[dict], events: dict, cfg: dict, source_url: str, 
             continue
         seen.add(key)
         genre = e.get("attribute_Genre") or e.get("attribute_EventType") or ""
-        if rx and not rx.search(genre):
-            continue
         title = _txt(e.get("attribute_WebsiteTitle") or e.get("name"))
         if not title:
             continue
@@ -69,6 +68,8 @@ def items_from(instances: list[dict], events: dict, cfg: dict, source_url: str, 
                 "spektrix_client": cfg["client"], "spektrix_event_id": eid, "genre": genre or None,
                 "rental_event": str(e.get("attribute_IsRentalEvent")).lower() == "true" or None,
                 "presenter": e.get("attribute_Presenter") or None}.items() if v}})
+        if rx and not rx.search(genre):
+            set_aside(out[-1], "include_genre", genre)
     return out
 
 

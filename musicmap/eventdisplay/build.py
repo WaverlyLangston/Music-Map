@@ -77,7 +77,7 @@ def load():
              o.start_local, o.doors_local, o.end_local, o.status_raw, o.price_min, o.price_max, o.free, o.price_text,
              o.age_policy, o.ticket_url, o.source_url, o.genre_raw, o.tags_raw, o.category_raw, o.music_evidence,
              o.dj_evidence, o.exclusion_signals, o.scope, o.borough, o.fetched_at, o.description_excerpt,
-             o.organizer_name, o.extras, v.name_raw venue_raw, v.room_raw, v.website venue_web, v.city, v.lat, v.lon
+             o.organizer_name, o.extras, o.filter_tags, v.name_raw venue_raw, v.room_raw, v.website venue_web, v.city, v.lat, v.lon
       from lk l join o on o.event_obs_id = l.event_obs_id
       left join (select event_obs_id, any_value(name_raw) name_raw, any_value(room_raw) room_raw,
                         any_value(website) website, any_value(city) city, any_value(lat) lat,
@@ -1335,7 +1335,12 @@ def main():
     obs_g = {k: v for k, v in obs.groupby("event_id")}
     # venue music / DJ shares for map fit, this window plus earlier ones
     from musicmap.eventdisplay.venue_history import with_history
-    music, dj = with_history(obs)
+    # the filter stage's record: every listing's tags and verdict (rule FT1); set-aside listings don't count for a room
+    from musicmap.eventdisplay import filters as FL
+    tagl = [FL.tags_of(r) for r in obs.itertuples()]
+    verd = [FL.listing_verdict(t) for t in tagl]
+    FL.log_frame(obs, tagl, verd).to_parquet(OUT / "filter_log.parquet", index=False)
+    music, dj = with_history(obs[[v is None for v in verd]])
     FIT.VSTATS_DJ.clear()
     FIT.VSTATS_DJ.update(dj)
     FIT.VSTATS.clear()

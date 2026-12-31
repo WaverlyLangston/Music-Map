@@ -115,7 +115,9 @@ def emit(include_all: bool | None = None) -> pd.DataFrame:
                              **({"purchase_minimum_parsed": json.loads(o.purchase_minimum_parsed)}
                                 if getattr(o, "purchase_minimum_parsed", None) else {}),
                              **({"robots_disallowed": True} if isinstance(o.extras, str)
-                                and '"robots_disallowed": true' in o.extras else {})}}
+                                and '"robots_disallowed": true' in o.extras else {}),
+                             **({"filter_tags": json.loads(o.extras)["filter_tags"]} if isinstance(o.extras, str)
+                                and '"filter_tags"' in o.extras else {})}}
             plist, band = [], []
             for p in json.loads(o.performers) if isinstance(o.performers, str) else []:
                 if p.get("role") == "band":       # sidemen of the leader's group: kept as line-up, not as acts

@@ -101,3 +101,37 @@ def grey_area(text: str | None) -> str | None:
     if w in ("nutcracker", "ballet") and CONCERT_TAKE_RX.search(text or ""):
         return None
     return w
+
+
+# ---------------------------------------------------------------- FT: filter tags --
+# Collection keeps every listing that is in New York and in the window (rule FT1) and writes down what a filter might
+# want to know as tags. The one place that filters is musicmap/eventdisplay/filters.py. A tag says which rule it
+# belongs to, the word that matched and where it stood: a word in the title or category says what the event is, a word
+# in the description may be about anything ("karaoke after the set").
+TAG_RX = {
+    "karaoke": ("M2", re.compile(r"\bkaraoke\b", re.I)),
+    "trivia": ("M2", re.compile(r"\b(trivia|quiz night|pub quiz)\b", re.I)),
+    "dueling_pianos": ("M2", re.compile(r"\bduel(l)?ing pianos?\b", re.I)),
+    "comedy": ("M3", re.compile(r"\b(comedy|stand[- ]?up|comedian|improv)\b", re.I)),
+    # "plays" alone is what musicians do ("Sam Lee plays two sets"), so only theatre's own phrases count
+    "theatre": ("M4", re.compile(r"\b(broadway|off-broadway|theat(?:er|re)|musical theat\w*|drama|playwright|"
+                                 r"(?:a|the|new|short|stage|one-act|full-length) plays?(?! ?list| date|ing))\b", re.I)),
+    "drag": ("M8", re.compile(r"\bdrag (show|brunch)\b", re.I)),
+}
+AT_THEATRE_RX = re.compile(r"(?:\bat|@)\s+(?:the\s+)?[^,|@]{0,40}?\btheat(?:er|re)\b", re.I)   # a place, not a kind of show
+
+
+def text_tags(title=None, category=None, description=None, venue=None) -> list[dict]:
+    """[{rule, tag, where, match}] for one listing; `where` = title / category / description (the strongest place only)."""
+    title = AT_THEATRE_RX.sub(" ", title or "")
+    if venue and len(venue) >= 4:
+        title = re.sub(re.escape(venue), " ", title, flags=re.I)
+        description = re.sub(re.escape(venue), " ", description or "", flags=re.I)
+    out = []
+    for tag, (rule, rx) in TAG_RX.items():
+        for where, txt in (("title", title), ("category", category), ("description", description)):
+            m = rx.search(txt or "")
+            if m:
+                out.append({"rule": rule, "tag": tag, "where": where, "match": m.group(0).lower()})
+                break
+    return out

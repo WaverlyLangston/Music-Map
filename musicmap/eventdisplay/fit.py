@@ -14,6 +14,7 @@ import pandas as pd
 
 from musicmap.eventdisplay import signals as S
 from musicmap.eventdisplay.common import MUSIC_ONLY, REVIEW
+from musicmap.eventdisplay.filters import listing_verdict, set_aside_result, tags_of, untrusted
 
 POS_TEXT = {"live_band", "ensemble", "instrument", "genre_word", "music_open_mic"}
 NEG_CAT = {"comedy": "comedy", "karaoke": "karaoke", "broadway_musical": "musical", "theatre_play": "theatre",
@@ -129,8 +130,11 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
     neg_counts: dict[str, int] = {}
     pos = set()
     vnames = [str(v) for v in g["venue_raw"].dropna().unique()] if len(g) else []
-    bio_comedy = comedy_only_in_bio(g, pf, venue_share(vnames))                      # CG3
-    for r in g.itertuples():
+    ltags = [tags_of(r) for r in g.itertuples()]
+    soft = mentions(g, pf, matched, dfeat, ltags, venue_share(vnames))                # FT7
+    if comedy_only_in_bio(g, pf, venue_share(vnames)):                               # CG3
+        soft = soft | {"comedy"}
+    for r, lt in zip(g.itertuples(), ltags):
         blob = " ".join(x for x in (r.title, r.subtitle, r.genre_raw, r.tags_raw, r.category_raw,
                                     r.description_excerpt) if isinstance(x, str))
         blob = BOILER_RX.sub(" ", blob)
@@ -141,8 +145,7 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
         fd = dfeat.get(r.obs_id)
         if fd and isinstance(fd.get("signals"), str):
             ss |= set(json.loads(fd["signals"]))
-        if bio_comedy:
-            ss -= {"comedy"}
+        ss -= {x for k in soft for x in SOFT_TEXT.get(k, ())}
         for s in ss & POS_TEXT:
             pos.add(s)
         for s in ss:
@@ -160,12 +163,8 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
             f["genre"] = 1
         if re.search(r"\b(opera|symphony|philharmonic|orchestra|choir|chorus|recital|quartet|messiah)\b", blob, re.I):
             f["opera_classical"] = 1
-        try:
-            ex = json.loads(r.exclusion_signals) if isinstance(r.exclusion_signals, str) else []
-        except json.JSONDecodeError:
-            ex = []
-        for x in ex:
-            if x == "comedy" and bio_comedy:
+        for x in dict.fromkeys(t["tag"] for t in lt):
+            if x in soft:
                 continue
             k = {"comedy": "excl_comedy", "karaoke": "excl_karaoke", "theatre": "excl_theatre",
                  "trivia": "excl_trivia", "dueling_pianos": "excl_dueling", "drag": "excl_drag"}.get(x)
@@ -352,7 +351,10 @@ def comedy_names(obs: pd.DataFrame, perf: pd.DataFrame) -> set:
     from musicmap.eventdisplay.text import key as _key
     blob = (obs["category_raw"].fillna("").astype(str) + " " + obs["genre_raw"].fillna("").astype(str) + " "
             + obs["tags_raw"].fillna("").astype(str))
-    flag = obs["exclusion_signals"].astype(str).str.contains("comedy") | blob.str.contains(r"\bcomedy\b", case=False)
+    # the word comedy counts in a title or category, or beside "comedian", "stand-up" ...; not anywhere in a biography (FT8)
+    text = obs["title"].fillna("").astype(str) + " " + obs["description_excerpt"].fillna("").astype(str)
+    flag = blob.str.contains(r"\bcomedy\b", case=False) | obs["title"].astype(str).str.contains(r"\bcomedy\b", case=False) \
+        | (obs["exclusion_signals"].astype(str).str.contains("comedy") & text.str.contains(COMIC_RX))
     # a listing's names: its title head and its acts. A musician whose show once mentions improv or comedy is not a
     # comedian: most of the listings that name the act must be comedy (2026-12-28: Wendy Eisenberg, Nate Wooley)
     pairs = [(o, title_head(t)) for o, t in zip(obs["obs_id"], obs["title"]) if isinstance(t, str)]
@@ -404,7 +406,44 @@ def ruled_out(pf, day) -> str:
     return kinds[0] if kinds and all(kinds) else ""
 
 
+SOFT_TEXT = {"comedy": ("comedy",), "karaoke": ("karaoke",), "trivia": ("trivia",), "dueling_pianos": ("dueling_pianos",),
+             "theatre": ("theatre_play", "broadway_musical"), "drag": ()}
+
+
+def mentions(g, pf, matched, dfeat, ltags, music_share: float) -> set:
+    """FT7: kinds (comedy, karaoke, theatre ...) named only in descriptions of a show that is plainly music. Then the word
+    is about something else ("karaoke after the set", "mixes storytelling and comedy") and says nothing about the show.
+    Plainly music = acts are billed, the texts name an ensemble, instrument, genre or live band, the room mostly hosts
+    music, and no page is typed as comedy or theatre. For comedy, no text may call the act a comedian either."""
+    kinds = {t["tag"] for lt in ltags for t in lt if t["tag"] in SOFT_TEXT}
+    if not kinds or pf is None or not len(pf) or music_share < 0.7:
+        return set()
+    kinds -= {t["tag"] for lt in ltags for t in lt if t.get("where") in ("title", "category")}
+    if any(v == "same" and n and re.search("ComedyEvent|TheaterEvent", n.get("type") or "") for _, _, n, v, _ in matched):
+        return set()
+    text = " ".join(str(x) for c in ("title", "subtitle", "description_excerpt") for x in g[c].dropna())
+    ss = set(S.fit_signals(text))
+    for o in g["obs_id"]:
+        fd = dfeat.get(o)
+        if fd and isinstance(fd.get("signals"), str):
+            ss |= set(json.loads(fd["signals"]))
+    if not ss & {"ensemble", "instrument", "genre_word", "live_band"}:
+        return set()
+    if COMIC_RX.search(text):
+        kinds -= {"comedy"}
+    return kinds
+
+
 def score_event(e, g, pf, matched, dfeat, rec) -> dict:
+    # FT2-FT6: listings that are not music shows are set aside first; the show is judged on the rest
+    if len(g):
+        verdicts = [listing_verdict(tags_of(r)) for r in g.itertuples()]
+        keep = [v is None for v in verdicts]
+        if not any(keep):
+            return set_aside_result(verdicts[0])
+        if not all(keep):
+            g = g[keep]
+            pf = pf[pf["obs_id"].isin(set(g["obs_id"]))] if len(pf) else pf
     W, T = model()
     f, sig = features(e, g, pf, matched, dfeat)
     away = out_of_area(g)
@@ -431,10 +470,12 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
             and not any(v in _vn for v in PARTY_PROMO_VENUES):
         f["dj_artistic"] = 1
     forced = None
-    if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):   # M2
-        p, forced = min(p, 0.04), "out"
-        sig.insert(0, {"signal": "karaoke / dueling pianos / trivia (always out)", "source": "rule", "direction": "-"})
-    elif (f.get("dj_presumed_alone") or f.get("dj_generic_alone")) and not (f.get("perf_link") or f.get("ld_music")
+    # M2: a title or category that says karaoke, trivia or dueling pianos was set aside above (FT5). What is left names
+    # it in a description only and has no plain music evidence (FT7): borderline at most
+    if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):
+        p = min(p, T["likely_fit"] - 0.001)
+        sig.insert(0, {"signal": "karaoke / dueling pianos / trivia named in the description", "source": "rule", "direction": "-"})
+    if (f.get("dj_presumed_alone") or f.get("dj_generic_alone")) and not (f.get("perf_link") or f.get("ld_music")
                                                                           or f.get("dj_artistic")):  # M5
         p, forced = min(p, 0.04), "out"
         sig.insert(0, {"signal": "DJ event without vinyl, composer or live evidence (out)", "source": "rule",
@@ -445,7 +486,8 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
                        "direction": "-"})
     elif f.get("excl_comedy"):                                                     # M3
         p = min(p, 0.3 if not f.get("live_tag") else 0.6)
-    elif len(g) and "venue_site" in set(g["source"]) and f.get("perf_any") \
+    elif len(g) and any(s == "venue_site" and not untrusted(tags_of(r)) for s, r in zip(g["source"], g.itertuples())) \
+            and f.get("perf_any") \
             and not any(f.get(k) for k in VS_DOUBT if not (
                 # a musician's biography that mentions theatre is no doubt at a room where nearly everything is music
                 k == "excl_theatre" and f.get("venue_music", 0) >= 0.9
@@ -464,6 +506,7 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     dj_doubts = ("dj_word", "dj_generic", "ra_club", "dj_presumed_alone", "party_word")
     doubt = any(f.get(k) for k in VS_DOUBT if not (f.get("dj_artistic") and k in dj_doubts)) or f.get("grey_rule")
     nsig = sum(1 for k in MUSIC_SIGNALS if f.get(k))
+    doubt = doubt or f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia")
     if not forced and not guard and not doubt and p < T["likely_fit"]:
         if f.get("venue_music", 0) >= 0.7:                                          # FA: music room, nothing against
             p = T["likely_fit"]
