@@ -48,6 +48,8 @@ def con(mem: bool = True) -> duckdb.DuckDBPyConnection:
     c.execute(f"create view rel as select * from '{DED}/relations.parquet'")
     c.execute(f"create view dc as select * from '{DED}/date_conflicts.parquet'")
     c.execute(f"create view o as select * from read_parquet('{OBS}/events/*.parquet', union_by_name=true)")
+    if "filter_tags" not in {r[0] for r in c.execute("describe o").fetchall()}:      # listings collected before rule FT1
+        c.execute(f"create or replace view o as select *, null::varchar filter_tags from read_parquet('{OBS}/events/*.parquet', union_by_name=true)")
     c.execute(f"create view op as select * from read_parquet('{OBS}/performers/*.parquet', union_by_name=true)")
     c.execute(f"create view ov as select * from read_parquet('{OBS}/venues/*.parquet', union_by_name=true)")
     return c
