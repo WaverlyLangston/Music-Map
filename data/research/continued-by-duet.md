@@ -64,3 +64,27 @@ restaurant gigs with no second listing online.
 ### Left
 Steps 4 to 7. Also: Green Room 42 after Jan 17, Radegast Jan 31 on, exact Carlyle nights, Folk Music Society January
 issue, NoMAA later weeks.
+
+## 2026-12-31, steps 4 and 5
+
+### Step 4: weekly nights (138 rows whose `events_basis` began `est.`)
+| Result | Rows | Notes |
+|---|---|---|
+| Confirmed from a venue or organizer page, or a dated listing from Nov 2026 on | 56 | e.g. Rock House, Mingles, Eve's Lounge, Iona, Fred's, Hartley's, Grace's, Dead Rabbit (now 6-10pm), An Béal Bocht, Paddy Reilly's, Nublu, Henrietta Hudson, Terraza 7, Bar Bas (Tue 8:30-11pm), Mount Morris (Thu only, $30) |
+| Confirmed only by the Folk Music Society December newsletter | 30 | A standing list the venues didn't re-check: weaker. It still lists the Gowanus Dredgers jam, which ends in October |
+| Not confirmed (newest evidence and its date are in each row) | 40 | All the Irish sessions in batch B (newest evidence March 2026), Mona's, Marie's Crisis, Ear Inn, Club Cumming, Jazkaya, Bronx Burger House, The Canary, Laurels, Rambling House |
+| Ended for the season | 1 | Gowanus Dredgers Wednesday jam (April to October) |
+| Duplicates set to 0 | 3 | 408 = 343, 415 = 359, 449 = 349; row 400 counts Saturdays only (352 has Fridays) |
+| JamBase rows, not opened | 2 | rows 363 and 497 |
+- Saint Tuesday says its music is paused through December, with no restart date.
+- Weekday counts fixed: the window has 8 Mondays, Tuesdays and Wednesdays and 9 of each other day.
+- Lists still publishing in-window dates, re-estimated: happeningnext 137, Tixel 480, Partiful ~65, Posh 17. WBGO calendar now shows only stale repeats (0).
+- New lead: Brooklyn Traditional Slow Jam medium-speed Sunday sessions at Freddy's Bar (Jan 24 and Feb 28, 2pm, $10 donation).
+- An Béal Bocht's calendar runs to Feb 27 with about 26 dated music nights besides the Sunday session.
+
+### Step 5: performers' own sites (25 performers)
+- 12 of 25 have a usable current gig page; 3 stale, 7 none, 3 Squarespace sites timed out.
+- 44 NYC shows in the window; `known.py` called 21 new, but 9 were sideman gigs we hold under the leader's name and 1 a held record. **11 truly new**, all from three jazz players (Ray Gallon 7, Pasquale Grasso 3, Roberta Piket 1). Indie, folk and Latin added 0.
+- New shows are at Arturo's, Roxy Bar and Ai Fiori (not in our data), Saint Tuesday (dataset only), Café Ornithology (1 show collected), Cellar Dog and the Django (after our data for them ends).
+- **Verdict:** a general performer-site reader isn't worth building. At most a short allow-list of 10-20 NYC jazz players on Bandzoogle, Wix or WordPress; adding Arturo's and Saint Tuesday as venues is probably cheaper. jazz.report already reads Roxy Bar and Café Ornithology.
+- lipcritic.com looks hijacked (torrent links, crypto addresses); not read.
