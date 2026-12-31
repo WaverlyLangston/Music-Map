@@ -14,3 +14,5 @@ Old flow for comparison: the same new listings without the ones the old rules dr
 - 01:55 ET: venue sites done (118 venues, all jobs passed; 579 of 3,992 upcoming listings tagged when first read, nearly all rightly). First passes found and fixed: Songkick copies
   bringing comedians and a fashion week past the venue's own "not music" (FT10), "LIVESTREAM" copies, party names read as acts, DoNYC pages counted as DJ links (FT11), an old
   slip that hid the "location unknown" note. next: when donyc, dice, ohmyrockness and eventbrite end, run both flows on one snapshot, compare, review every gain and loss.
+
+- 03:28 ET: `main` has moved (now 1a554adf). Merged this branch into it on `filters-candidate`: 465 tests pass; FT10 here renamed FT12 there (the lost-shows branch has its own FT9 and FT10). Next: compare current main's code with the candidate on one snapshot, once eventbrite_api ends.
