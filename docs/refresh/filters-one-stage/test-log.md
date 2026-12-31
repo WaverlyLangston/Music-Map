@@ -31,3 +31,5 @@ Old flow for comparison: the same new listings without the ones the old rules dr
   Links opened: 3,245. Running geocode for eventbrite_api, the last 1,597 links (Eventbrite) and descscore; done about 07:45 ET. next: pass m3 + linking, read results, report.
 - 06:45 ET: geocode done; pass m3 dedupe running in both copies; display + linking follow when the Eventbrite link check ends.
 - 07:44 ET: all link checks done. Display + linking of m3 running in both copies, then a third copy with the lost-shows branch added.
+- 07:58 ET: m3 display (complete data, links and descriptions checked): 5,011 -> 5,078 displayable, 83 gained, 16 "lost" (all read: no concert among the lost; 82 of the gains are music). Fixed: "5 Hour Premium Open Bar" read as an act (Sony Hall NYE party);
+  John Kiriakou's two talks at Gramercy ruled out (the live map shows one). Linking of both, then a copy with lost-shows added; then report.
