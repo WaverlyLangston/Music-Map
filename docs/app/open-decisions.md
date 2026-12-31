@@ -21,7 +21,8 @@ Badge-style awards, like Pokémon gym badges or Steam game achievements: each ha
 fall under categories we define, so they rely on tracking the events and shows each user has attended.
 
 1. **Do it for the moms.** Attend some number of venues that have mom, mother, mama, nana or other maternal
-   references in the name (Mama Tried, Don't Tell Mama, etc.).
+   references in the name (Mama Tried, Don't Tell Mama, etc.). "All in the Family" also counts as an option
+   (Waverly, 2026-12-31).
    - Open: how many venues; which words count as a maternal reference.
 2. **City never sleeps.** Attend an event that starts within every four-hour window of a day.
    - Open: which six four-hour windows (e.g. starting at midnight or at another hour); how events with no start time
