@@ -46,14 +46,14 @@ Order of work: section 1, then 3 (AEG and Tockify first), then 4. Section 2 is W
 ### Open defects
 | id | Item | Owner | Access | Status | Next step | Links |
 |---|---|---|---|---|---|---|
-| d-3 | An Beal Bocht `v_5a9f408a5be4` | cloud | fetch | open | One Square ticket link missed; re-check | same |
-| d-4 | Market Hotel `v_06c461fce24c`, Trans-Pecos `v_eb5504575e94` | duet | browser | open | Built; VenuePilot widget needs a browser to check | same |
-| d-5 | Hart Bar `v_351185187144` | duet | browser | open | ' X ' bills; Google Calendar embed needs a browser to check | same |
+| d-3 | An Beal Bocht `v_5a9f408a5be4` | cloud | fetch | done 2026-12-30 (branch refresh-reader-fixes-2026-12-30, not merged) | Accepted. One Square ticket link missed; re-check | same |
+| d-4 | Market Hotel `v_06c461fce24c`, Trans-Pecos `v_eb5504575e94` | duet | browser | done 2026-12-30 (branch refresh-reader-fixes-2026-12-30, not merged) | Accepted. Built; VenuePilot widget needs a browser to check | same |
+| d-5 | Hart Bar `v_351185187144` | duet | browser | done 2026-12-30 (branch refresh-reader-fixes-2026-12-30, not merged) | Accepted. ' X ' bills; Google Calendar embed needs a browser to check | same |
 | d-6 | Madame X `v_06877e8e18b6` | duet | browser | open | No music event in December; check when it lists one | [future-work.md](venuesites/future-work.md) 10 |
-| d-7 | Bar LunAtico `v_f2e9032588bb` | cloud | fetch | open | Lists no January–February night yet (run 2026-12-20: 0 in window). Re-run after it posts January, with jf-3; then doors on ticketed shows and "Group: members" roles; re-check | [acceptance](venuesites/acceptance/v_f2e9032588bb.md) |
+| d-7 | Bar LunAtico `v_f2e9032588bb` | cloud | fetch | done 2026-12-30 (branch refresh-reader-fixes-2026-12-30, not merged) | Accepted. Run again when it lists February. Lists no January–February night yet (run 2026-12-20: 0 in window). Re-run after it posts January, with jf-3; then doors on ticketed shows and "Group: members" roles; re-check | [acceptance](venuesites/acceptance/v_f2e9032588bb.md) |
 | d-12 | Five Spot NYE roles; Terra Blues co-leader roles | cloud | fetch | open | Minor gaps at accepted venues | [future-work.md](venuesites/future-work.md) 4 |
 | d-13 | Deferred: Judson `v_39e3d3af48b9`, pinkFROG `v_2879aa9f522d` (Union Hall and Brooklyn Art Haus split out to d-13u, d-13b, 2026-12-21) | cloud | fetch | open | Music filters and missing sources; reasons in each config's note | `config/venuesites/` |
-| d-14 | Deferred: Good Room `v_3a02f9582318`, Roulette `v_7e0fa4eada51` (cloud 2026-12-24: Roulette built from its own calendar pages, venue id v_ffde622f68be, in check — skip it here), Soho Live `v_5def65d87e62`, Basement `v_164b03eb6189` | duet | browser | open | Find the VenuePilot ids; find where Basement sells its nights | `config/venuesites/` |
+| d-14 | Deferred: Good Room `v_3a02f9582318`, Roulette `v_7e0fa4eada51` (cloud 2026-12-24: Roulette built from its own calendar pages, venue id v_ffde622f68be, in check — skip it here), Soho Live `v_5def65d87e62` (accepted 2026-12-30 on branch refresh-reader-fixes-2026-12-30, skip it here), Basement `v_164b03eb6189` | duet | browser | open | Find the VenuePilot ids; find where Basement sells its nights | `config/venuesites/` |
 | d-15 | SmallsLIVE prices: fetch TicketWeb pages in small slices across runs | cloud | none | open | Rule VS4; TicketWeb answers 403 after ~30 pages | [rules.md](rules.md) |
 | d-16 | 123 value conflicts after VS9 | cloud | none | open | Review the list by script first | `data/eventdisplay/review/time_price_conflicts.csv` |
 | d-17 | `app-checks` fails on main (13 of 74 checks) | cloud | none | open | 11 are outdated tests: the route label now names two lines ("or 6 Q 30 min") and a saved event id changed in a rebuild. Point the tests at `data/archive/december-2026/app/app.json`. 2 may be real: at 360 px the composition stays visible after a pan; on desktop a card sits over the sheet | [checks.md](app/checks.md) |
@@ -163,13 +163,13 @@ Single venues taken out of open batches for the channel's Brooklyn and Queens ta
 | id | Venue | Owner | Access | Status | Next step | Links |
 |---|---|---|---|---|---|---|
 | r-9977cb | Talon Bar `v_9977cb6c3fbe` (squarespace_events, batch S1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Config built (music filter in config); no January-February music night listed yet (2026-12-21). Re-run when it lists one, then one checker | [queue-batches.csv](queue-batches.csv) |
-| r-633db8 | Mama Tried `v_633db87e6a46` (squarespace_events, batch S2) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Config built (music filter in config); no January-February music night listed yet (2026-12-21). Re-run when it lists one, then one checker | [queue-batches.csv](queue-batches.csv) |
+| r-633db8 | Mama Tried `v_633db87e6a46` (squarespace_events, batch S2) | cloud | fetch | done 2026-12-30 (branch refresh-reader-fixes-2026-12-30, not merged) | Accepted. Config built (music filter in config); no January-February music night listed yet (2026-12-21). Re-run when it lists one, then one checker | [queue-batches.csv](queue-batches.csv) |
 | r-8e392c | Flower Cat `v_8e392c919523` (squarespace_events, batch S5) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Config built (music filter in config); no January-February music night listed yet (2026-12-21). Re-run when it lists one, then one checker | [queue-batches.csv](queue-batches.csv) |
 | r-02241f | Sanger Hall `v_02241f4bea4f` (squarespace_events, batch S1) | cloud | fetch | checked-out vet-venue-map-work, 2026-12-21 | Calendar is a Squarespace month view: needs month_api_collection with its collection id; nothing listed for January yet (2026-12-21); mixed programme needs a music filter | [queue-batches.csv](queue-batches.csv) |
 ### Needing new code
 | id | Item | Owner | Access | Status | Next step | Links |
 |---|---|---|---|---|---|---|
-| c-1 | Elsewhere `v_eb0c184e86fe` | cloud | fetch | open | Build from elsewhere.club (full lineups by room); first custom collector | config note |
+| c-1 | Elsewhere `v_eb0c184e86fe` | cloud | fetch | done 2026-12-30 (branch refresh-reader-fixes-2026-12-30, not merged) | Accepted. Build from elsewhere.club (full lineups by room); first custom collector | config note |
 | c-2 | Rubulad `v_56fb5ac2ecf6`, ShapeShifter Lab and the other custom sites | cloud | fetch | open | In phase-2 rank order | [inventory](../inventory/README.md) |
 | c-3 | Wix Events: 38 venues, no accepted collector | cloud | fetch | open | `wix_warmup` draft exists in side work; vet it, then batch | [inventory](../inventory/platform_summary.csv) |
 | c-4 | Vetting-sheet tabs for The DL, 3 Dollar Bill and the 11 DICE venues | cloud | none | open | `python -m musicmap.venuesite.vetting build` | [future-work.md](venuesites/future-work.md) 9 |
