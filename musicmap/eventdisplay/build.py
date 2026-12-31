@@ -209,8 +209,12 @@ BILL_TEXT_RX = re.compile(r"\$\s*\d|^\W*(?:support(?:ed)? (?:by|from)|solo piano
                           r"more tba|tba|doors?|adv|dos)\W*$", re.I)
 
 
+# what a party package offers, never an act: "5 Hour Premium Open Bar", "Sony Hall NYE 2027 Party"
+PACKAGE_RX = re.compile(r"\bopen bar\b|\bbottle service\b|\bchampagne toast\b|\b(?:nye|new year'?s?(?: eve)?)\b.*\bparty$", re.I)
+
+
 def valid_perf(name: str | None, venues: list[str]) -> bool:
-    if not isinstance(name, str) or len(name.strip()) < 2 or len(name) > 70:
+    if not isinstance(name, str) or len(name.strip()) < 2 or len(name) > 70 or PACKAGE_RX.search(name.strip()):
         return False
     if NOT_PERF_RX.search(name.strip()) or ENSEMBLE_RX.match(name.strip()) or BILL_TEXT_RX.search(name):
         return False

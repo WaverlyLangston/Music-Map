@@ -142,3 +142,10 @@ def test_linkcheck_survives_an_empty_part_file(tmp_path, monkeypatch):
     pd.DataFrame([{"canon": "a", "url": "https://a", "host": "a", "shard": 0}]).to_parquet(tmp_path / "link_targets.parquet")
     A.linkcheck("linkcheck@0/6")                 # 'a' was opened before, so nothing is fetched and no empty file is left
     assert not (tmp_path / "link_checks" / "part_00_of_06.parquet").exists()
+
+
+def test_package_wording_is_not_an_act():
+    from musicmap.eventdisplay.build import valid_perf
+    assert not valid_perf("5 Hour Premium Open Bar", [])
+    assert not valid_perf("Sony Hall NYE 2027 Party", [])
+    assert valid_perf("The New Year", []) and valid_perf("Party of the Sun", [])
