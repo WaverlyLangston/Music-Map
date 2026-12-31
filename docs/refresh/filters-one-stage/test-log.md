@@ -36,3 +36,4 @@ Old flow for comparison: the same new listings without the ones the old rules dr
 - 08:48 ET: final linking: 4,759 -> 4,813 shows Dec 31-Feb 28, 60 gained, 13 lost (none a concert). Built `filters-ready`: current main + this branch's code, rules and tests only (no listings). Found there: a rebuild before any new collection would have crashed
   (listings collected before the tags have no tag column); fixed. 38 live shows (Brooklyn Music Kitchen) are missing from the test because eventbrite_api needs two 5 h passes and the test ran one: run the second before these listings go live.
 - 09:58 ET: FINISHED. `filters-ready` rebuilds on main's present listings (20 gained, 0 lost after the DJ Tara fix); with lost-shows added 4,839 shows, 0 lost. Report: test-report.md.
+- 10:40 ET: main moved (lost shows live); `filters-ready` brought up to it and rebuilt in full on the live listings: 4,585 -> 4,597, 0 lost.
