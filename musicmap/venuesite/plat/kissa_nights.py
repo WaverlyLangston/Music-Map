@@ -54,7 +54,7 @@ def items_of(html: str, page_url: str) -> list[dict]:
                         "price_text": cover or None,
                         "price_min": float(pm.group(1)) if pm else None,
                         "price_max": float(pm.group(1)) if pm else None,
-                        "status_raw": "Sold out" if sold else None,
+                        "status_text": "Sold out" if sold else None,
                         "free": True if not pm and re.search(r"\bfree\b|no cover", cover, re.I) else None,
                         "event_url": link["href"] if link else f"{page_url.rstrip('/')}/#{d}",
                         "ticket_url": res["href"] if res else None,

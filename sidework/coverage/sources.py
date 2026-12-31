@@ -404,7 +404,9 @@ def keyedup(ctx: EvCtx):
         if venue_name and KU_OWN_SITE.search(venue_name):
             ctx.bump("skipped_venue_has_own_collector")      # Bar Lunatico: its own site (accepted collector) wins
             continue
-        acts = [{"name": a, "name_basis": "event page (act line or host)"} for a in parts["acts"]]
+        vkey = lambda x: re.sub(r"^the|[^a-z0-9]", "", (x or "").lower().replace("’", "'"))
+        acts = [{"name": a, "name_basis": "event page (act line or host)"} for a in parts["acts"]
+                if vkey(a) not in (vkey(venue_name), vkey(r["venue"]))]
         if not acts:
             acts = ku_performers(title, venue_name)
         ctx.add(ev, acts, venue)
