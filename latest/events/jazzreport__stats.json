@@ -1,0 +1,82 @@
+{
+ "source": "jazzreport",
+ "shard": null,
+ "source_type": "aggregator",
+ "tier": "1",
+ "url": "https://jazz.report/api/shows",
+ "found_how": "coverage research 2026-12-31 (duet)",
+ "method": "api (one GET /api/shows?date=<window>; venue scrapers, jazz-nyc.com copy, residencies)",
+ "robots": {
+  "jazz.report": "allowed"
+ },
+ "key": "",
+ "terms": "none published; API page: free read-only JSON, please be gentle; robots allows all",
+ "status": "done",
+ "runtime_s": 3,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "api_rows": 1721,
+  "api_capped": false,
+  "api_rows_by_source": {
+   "bluenote": 86,
+   "smalls": 430,
+   "one-flight-up": 49,
+   "arthurs-tavern": 1,
+   "residencies": 139,
+   "roxy-bar": 95,
+   "ornithology": 35,
+   "jazz-nyc": 28,
+   "birdland": 130,
+   "close-up": 81,
+   "smoke": 94,
+   "st-mazie": 3,
+   "the-pocket": 56,
+   "jalc": 81,
+   "django": 56,
+   "village-vanguard": 27,
+   "bar-lunatico": 1,
+   "winnies": 16,
+   "zinc-bar": 57,
+   "cafe-carlyle": 21,
+   "bar-bayeux": 29,
+   "birds": 8,
+   "nycjr": 88,
+   "peck-slip-social": 9,
+   "kato-sake-works": 14,
+   "club-room": 18,
+   "ibeam": 5,
+   "lowlands": 2,
+   "flatiron": 2,
+   "downtown-music-gallery": 9,
+   "pangea": 3,
+   "the-stone": 17,
+   "jazz-gallery": 23,
+   "freddys": 6,
+   "soup-and-sound": 2
+  },
+  "skipped_nycjr_copy": 88,
+  "seen": 1633,
+  "kept": 1633,
+  "scope_keep": 1462,
+  "scope_borderline": 171
+ },
+ "fetch": {
+  "fetched": 1,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "local-20261231T073544",
+ "finished_at": "2026-12-31T07:35:47+00:00",
+ "history": [
+  {
+   "run_id": "local-20261231T073544",
+   "status": "done",
+   "runtime_s": 3,
+   "finished_at": "2026-12-31T07:35:47+00:00",
+   "kept": 1633
+  }
+ ]
+}
