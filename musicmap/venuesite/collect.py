@@ -219,7 +219,7 @@ def link_census(ctx) -> dict:
 
 
 NO_SHOW_RX = re.compile(r"^\s*(?:closed\b.*|.*\bclosed\b.*|.*\bprivate (?:event|party)\b.*|.*\bholiday break\b.*|open for\b.*|(?:loco "
-                        r"carnaval:\s*)?tba\b.*|.*\b\d[- ]day (?:ticket|pass)\b.*)$", re.I)   # a closed night or a pass: no event
+                        r"carnaval:\s*)?tba\b.*|.*\b\d[- ]day (?:ticket|pass)\b.*|\s*livestream\b.*)$", re.I)   # a closed night, a pass or an online copy: no event in a place
 
 
 def place_and_tag(items: list[dict], s: dict) -> list[dict]:

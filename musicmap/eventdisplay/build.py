@@ -293,6 +293,16 @@ NICK_IN_RX = re.compile(r"(?<=\w )[\"“”‘’'](\w+)[\"“”‘’'](?= \w)
 NICKNAME_RX = re.compile(r"(?<=\w )[\"“”‘’']\w+[\"“”‘’'](?= \w)")
 
 
+def after_party_name(title: str, have: set) -> str:
+    """'Ear, Nose, & Throat: hazzi, Tagof, bsm' -> 'hazzi, Tagof, bsm': the words before the colon name the party when an act
+    we already have stands after it and none stands before it."""
+    head, sep, tail = title.partition(": ")
+    acts = [k for k in have if len(k) >= 3]
+    if sep and any(k in key(tail) for k in acts) and not any(k in key(head) for k in acts):
+        return tail
+    return title
+
+
 def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], title: str | None,
                       name_index: dict, thr_each: float):
     srcs_listing = set(pf["source"]) if len(pf) else set()
@@ -427,7 +437,8 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
     for p in out:
         p["order"] = (0 if tpos(p["name"]) < 10 ** 6 else 1, tpos(p["name"]), p["order"])
     if title and out:
-        parts = [x.strip(" .!&+") for x in re.split(r"\s*(?:,|//|•|\|| / | w/ | with | & more)\s*", title) if x.strip()]
+        lineup = after_party_name(title, {key(p["name"]) for p in out})
+        parts = [x.strip(" .!&+") for x in re.split(r"\s*(?:,|//|•|\|| / | w/ | with | & more)\s*", lineup) if x.strip()]
         parts = [x for x in parts if 1 <= len(x.split()) <= 5 and valid_perf(x, venues) and not EVENT_WORDS.search(x)
                  and not INSTRUMENT_RX.fullmatch(x.strip())]
         parts = [y for x in parts if (y := TR.clean_billing(re.sub(r"^and\s+(?=[A-ZÀ-Þ])", "", x)))]
@@ -1341,6 +1352,13 @@ def main():
     verd = FL.verdicts(obs, tagl)
     FL.log_frame(obs, tagl, verd).to_parquet(OUT / "filter_log.parquet", index=False)
     music, dj = with_history(obs[[v is None for v in verd]])
+    left = pd.Series([not FL.lends_nothing(v) for v in verd], index=obs.index)
+    FIT.READER_DOUBT.clear()
+    FIT.READER_DOUBT.update(obs.loc[[bool(v) and v["rule"] == "VF" for v in verd], "event_id"])
+    out = ~left & left.groupby(obs["event_id"]).transform("any")            # shows with no other listing keep theirs: they are out anyway
+    print(f"filter stage: {int((~left).sum())} listings set aside, {int(out.sum())} of them beside other listings of the show")
+    gone = set(obs.loc[out, "obs_id"])
+    obs, perf = obs[~out], perf[~perf["obs_id"].isin(gone)]                  # FT10
     FIT.VSTATS_DJ.clear()
     FIT.VSTATS_DJ.update(dj)
     FIT.VSTATS.clear()

@@ -414,6 +414,7 @@ def ruled_out(pf, day) -> str:
     return kinds[0] if kinds and all(kinds) else ""
 
 
+READER_DOUBT: set = set()          # shows whose venue reader set its own listing aside (FT3); filled by build.py
 SOFT_TEXT = {"comedy": ("comedy",), "karaoke": ("karaoke",), "trivia": ("trivia",), "dueling_pianos": ("dueling_pianos",),
              "theatre": ("theatre_play", "broadway_musical"), "drag": ()}
 
@@ -447,6 +448,7 @@ def mentions(g, pf, matched, dfeat, ltags, music_share: float) -> set:
 
 def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     # FT2-FT6: listings that are not music shows are set aside first; the show is judged on the rest
+    reader_doubt = e.event_id in READER_DOUBT
     if len(g):
         keep, why = decide([tags_of(r) for r in g.itertuples()], list(g["source"]))
         if why:
@@ -516,7 +518,7 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     dj_doubts = ("dj_word", "dj_generic", "ra_club", "dj_presumed_alone", "party_word")
     doubt = any(f.get(k) for k in VS_DOUBT if not (f.get("dj_artistic") and k in dj_doubts)) or f.get("grey_rule")
     nsig = sum(1 for k in MUSIC_SIGNALS if f.get(k))
-    doubt = doubt or f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia")
+    doubt = doubt or reader_doubt or f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia")
     if not forced and not guard and not doubt and p < T["likely_fit"]:
         if f.get("venue_music", 0) >= 0.7:                                          # FA: music room, nothing against
             p = T["likely_fit"]

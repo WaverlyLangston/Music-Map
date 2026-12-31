@@ -85,14 +85,14 @@ def classify(title: str, desc: str, tags: dict) -> tuple[str, str, list[str]]:
                                                 "opener", "headliner", "headlining", "piano", "bass", "rap", "dub"}]
     acts = sorted(set(_words(ACT, head_live) + _words(ACT, body)))
     ev = lambda rx: _hits(rx, title) + _hits(rx, desc)       # noqa: E731
-    if ALWAYS_OUT.search(f"{title} {otags} {desc}"):
+    if ALWAYS_OUT.search(f"{title} {otags}"):           # not the description: "karaoke after the set" (FT5)
         return "drop", "M2_karaoke_trivia", ev(ALWAYS_OUT)
     comedy_head = COMEDY.search(head) or re.search(r"\bcomedy\b", sub, re.I)
     if comedy_head:
         return "drop", "M3_comedy", _hits(COMEDY, head) + _hits(COMEDY, desc, 2)
     music_cat = cat.lower() == "music"
     other_head = THEATRE.search(head) or DANCE.search(head) or OTHER.search(head) or \
-        re.search(r"\b(theatre|theater|dance|film|literary|spoken word|circus|class)\b", sub, re.I)
+        re.search(r"\b(theatre|theater|(?<!DJ/)dance|film|literary|spoken word|circus|class)\b", sub, re.I)
     # the event's own text bills live music as the draw: a performance word plus another music word or the Music
     # category; when a DJ or dance party is in the text, genre names don't count (DJs spin genres too)
     dj_any = DJ.search(f"{title} {otags} {desc}")

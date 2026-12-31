@@ -26,6 +26,7 @@ HEAD = {"title", "category"}
 ALWAYS = {"karaoke", "trivia", "dueling_pianos"}
 # "Musical" and "Opera" hold open mics and concerts as well as shows, so those filings alone set nothing aside
 EB_OUT = re.compile(r"^(M2_|M3_comedy$|M4_filed_as_(?!musical|opera)|M4_M6_|by_hand$)")
+VENUE_SAYS_NO = {"exclude_title_all", "exclude_title", "exclude_genres", "exclude_categories", "exclude_presented_by"}
 CATEGORY = {"karaoke": "karaoke", "trivia": "trivia", "dueling_pianos": "dueling pianos", "comedy": "comedy",
             "theatre": "theatre", "drag": "other"}
 
@@ -110,6 +111,11 @@ def decide(tags: list[list[dict]], sources: list[str]) -> tuple[list[bool], dict
     if n and (2 * n >= len(tags) or any(t and s == "venue_site" for t, s in zip(named, sources))):
         return [False] * len(tags), next((t for t, s in zip(named, sources) if t and s == "venue_site"),
                                          next(t for t in named if t))
+    # FT3: the venue's own title or category rule says this night is not music: it outweighs other sites' copies.
+    # Weaker signs (no word from its music list, DICE's tags, a word in the text) only take the listing out and leave a doubt
+    for t in (x for tt in tags for x in tt):
+        if t["rule"] == "VF" and t["tag"] in VENUE_SAYS_NO:
+            return [False] * len(tags), t
     verd = [listing_verdict(t) for t in tags]
     if verd and all(verd):
         return [False] * len(tags), verd[0]
@@ -118,6 +124,12 @@ def decide(tags: list[list[dict]], sources: list[str]) -> tuple[list[bool], dict
     if any(k and not silent(t) for k, t in zip(keep, tags)):                 # FT6b
         keep = [k and not silent(t) for k, t in zip(keep, tags)]
     return keep, None
+
+
+def lends_nothing(verdict: dict | None) -> bool:
+    """FT10: a listing set aside as not music gives a show no name, act, time or price either. A listing that only says
+    nothing about music (FT6b) is still a listing of the same show and keeps lending them."""
+    return bool(verdict) and verdict["rule"] != "FT6b"
 
 
 def untrusted(tags: list[dict]) -> bool:

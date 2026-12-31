@@ -98,3 +98,33 @@ def test_old_rows_without_tags_are_read_from_their_fields():
     r = NS(source="donyc", title="Kate Kortum", subtitle=None, genre_raw=None, tags_raw=None, category_raw=None, filter_tags=None,
            description_excerpt="Kate plays two sets", exclusion_signals='["theatre"]', venue_raw="Birdland")
     assert FL.tags_of(r) == []
+
+
+def test_the_venues_own_no_outweighs_other_sites():
+    vf = [{"rule": "VF", "tag": "exclude_title_all", "where": "venue_reader", "verdict": "drop", "match": "Fashion Week"}]
+    k, why = keep(("songkick", []), ("venue_site", vf))
+    assert why is vf[0] and k == [False, False]
+    weak = [{**vf[0], "tag": "include"}]                       # only "not on its music list": the listing goes, the show is judged
+    k, why = keep(("songkick", []), ("venue_site", weak))
+    assert why is None and k == [True, False]
+    assert FL.lends_nothing(weak[0]) and not FL.lends_nothing({"rule": "FT6b", "tag": "silent_beside_others"})
+
+
+def test_eventbrite_karaoke_in_a_description_is_no_verdict():
+    from musicmap.events.eventbrite_tags import tag
+    d = "The band plays live, a concert of originals. Karaoke after the set."
+    assert tag("Night Owls Live Band", d, "Music / Rock / Concert")[0]["verdict"] == "keep"
+    assert tag("Karaoke Night", d, "Music / Rock / Concert")[0]["tag"].startswith("M2_")
+
+
+def test_online_copies_are_no_event_in_a_place():
+    from musicmap.venuesite.collect import place_and_tag
+    s = {"exclude_title_all": r"\bLIVESTREAM\b"}
+    assert [x["title"] for x in place_and_tag([{"title": "LIVESTREAM | A Singer"}, {"title": "A Singer"}], s)] == ["A Singer"]
+
+
+def test_a_party_name_is_not_an_act():
+    from musicmap.eventdisplay.build import after_party_name, key
+    have = {key("hazzi"), key("Tagof")}
+    assert after_party_name("Ear, Nose, & Throat: hazzi, Tagof, bsm", have) == "hazzi, Tagof, bsm"
+    assert after_party_name("Hazzi: an evening of songs, Tagof", have).startswith("Hazzi")
