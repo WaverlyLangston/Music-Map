@@ -11,3 +11,6 @@ Old flow for comparison: the same new listings without the ones the old rules dr
 - 01:20 ET: merge rehearsal: `main` is an ancestor of `filters-one-stage` (fast-forward). With `refresh-reader-fixes-2026-12-30`: conflicts only in `config/venuesites/v_eb0c184e86fe.yaml`
   and `docs/usage-log.md`. App typecheck, build and 142 unit tests pass with the branch data. Venue sites run 52911399713 and events run 52911394557 going.
   next: when both are done, pull; trigger `run_eventdisplay.sh` (linkcheck shards + descscore) after a local dedupe; then new flow and old flow rebuilds.
+- 01:55 ET: venue sites done (118 venues, all jobs passed; 579 of 3,992 upcoming listings tagged when first read, nearly all rightly). First passes found and fixed: Songkick copies
+  bringing comedians and a fashion week past the venue's own "not music" (FT10), "LIVESTREAM" copies, party names read as acts, DoNYC pages counted as DJ links (FT11), an old
+  slip that hid the "location unknown" note. next: when donyc, dice, ohmyrockness and eventbrite end, run both flows on one snapshot, compare, review every gain and loss.
