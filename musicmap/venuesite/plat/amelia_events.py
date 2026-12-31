@@ -24,19 +24,25 @@ from datetime import date
 
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 3   # v2: route render (browser read); v3: room from the location list, acts from the title
+VERSION = 4   # v4: a no-act title takes the acts its description names after "ft"; v2: route render (browser read); v3: room from the location list, acts from the title
 
 
 FT = re.compile(r"\s+(?:ft\.?|feat\.?|featuring)\s+", re.I)
 BANDISH = re.compile(r"^the\s|\b(?:band|quartet|trio|quintet|players|orchestra|ensemble)$", re.I)
 
 
-def title_acts(name: str, no_act_rx: str | None) -> list[dict]:
+def title_acts(name: str, no_act_rx: str | None, desc: str | None = None) -> list[dict]:
     """Radegast titles name the act ('Lynn Ligammari Quartet'); 'Series ft Act' names the act after 'ft', and a band
     before it is kept too ('The Mooks ft Vic Ruggiero of The Slackers'). Titles matching no_act_rx name none."""
     t = re.sub(r"\s*\([^)]*\)\s*$", "", name).strip()
     if not t or (no_act_rx and re.search(no_act_rx, t, re.I)):
-        return []
+        # 'Radegast NYE' with description 'Double DJ NYE ft Goldkami & JHN SWN': the acts after 'ft' only
+        m = re.search(r"\b(?:ft\.?|feat\.?|featuring)\s+(.{3,80}?)\s*(?:[.!]|$)", desc or "", re.I)
+        if not m:
+            return []
+        names = [x.strip() for x in re.split(r"\s*(?:&|,|\band\b)\s*", m.group(1)) if x.strip()]
+        return [{"name": n, "role": "headliner" if i == 0 else "support", "basis": "description ('ft ...')"}
+                for i, n in enumerate(names[:4])]
     parts = FT.split(t, maxsplit=1)
     if len(parts) == 2:
         names = ([parts[0]] if BANDISH.search(parts[0].strip()) else []) + [parts[1]]
@@ -66,7 +72,7 @@ def items_of(j: dict, base: str, page_url: str, dj_rx: str | None, rooms: dict |
                 continue
             out.append({"title": name, "start": s, "end": en if en and en > s else None,
                         "room": (rooms or {}).get(e.get("locationId")),
-                        "performers": (title_acts(name, no_act_rx) or None) if acts_from_title else None,
+                        "performers": (title_acts(name, no_act_rx, desc) or None) if acts_from_title else None,
                         "description": desc, "status_text": "cancelled" if st.startswith("cancel") else None,
                         "event_url": page_url, "source_event_id": f"{e.get('id')}|{per.get('id')}",
                         "source_url": page_url,

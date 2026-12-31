@@ -16,7 +16,7 @@ import re
 
 from bs4 import BeautifulSoup
 
-VERSION = 3   # v2: guest-selector list; v3: route render (the page adds booked nights by script), $ per person, sold out
+VERSION = 4   # v4: a slot with no link takes its night's own event page and that page's ticket links; v2: guest-selector list; v3: route render (the page adds booked nights by script), $ per person, sold out
 LIVE_RX = re.compile(r"\b(?:the players perform|perform(?:s|ing)? live|live (?:performance|set|music)|in concert)\b", re.I)
 
 
@@ -46,6 +46,8 @@ def items_of(html: str, page_url: str) -> list[dict]:
             time_text = m.group(1) if m else tm
             doors = re.search(r"doors\s+(\d{1,2}(?::\d\d)?\s*[AP]M)", tm, re.I)
             link = sl.select_one('a[href*="/upcoming/"]')
+            if link is None and li.get("id"):     # NYE: the night's banner (#kk-<id>-banner) links its own event page
+                link = soup.select_one(f'#kk-{li["id"]}-banner a[href]')
             res = sl.select_one("a.kk-res[href]")
             live = LIVE_RX.search(" ".join([title, sub, body]))
             out.append({"title": title, "date": d, "time_text": time_text,
@@ -165,6 +167,25 @@ def collect(ctx, cfg: dict) -> list[dict]:
             ctx.stats["selector_dup"] = ctx.stats.get("selector_dup", 0) + 1
             continue
         items.append(it)
+    pages: dict = {}
+    for it in items:      # no reservation link on the card: the night's own page lists one ticket link per seating
+        u2 = it.get("event_url") or ""
+        if it.get("ticket_url") or "#" in u2 or "kissakissa.us" not in u2:
+            continue
+        if u2 not in pages:
+            q = ctx.get(u2)
+            pages[u2] = q.body if q.ok else ""
+        soup = BeautifulSoup(pages[u2], "lxml")
+        words = set(re.findall(r"[a-z]{4,}", it["title"].lower())) - {"year", "years", "with", "kissa"}
+        best = None
+        for a in soup.select('a[href*="toasttab.com"]'):
+            slug = set(re.findall(r"[a-z]{4,}", a["href"].lower()))
+            k = len(words & slug)
+            if k and (best is None or k > best[0]):
+                best = (k, a["href"])
+        if best:
+            it["ticket_url"] = best[1]
+            it["extras"] = {**it["extras"], "ticket_basis": "the night's own event page"}
     for it in items:
         it["fetched_at"] = p.fetched_at
     if not items:
