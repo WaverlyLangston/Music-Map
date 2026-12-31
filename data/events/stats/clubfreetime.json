@@ -12,21 +12,23 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 133,
+ "runtime_s": 48,
  "notes": "",
  "stats": {
-  "requests": 68,
-  "seen": 107,
-  "kept": 106,
-  "scope_borderline": 18,
-  "scope_keep": 88,
-  "dropped_scope": 1,
-  "dropped_scope_always_out_karaoke": 1,
+  "requests": 25,
+  "seen": 127,
+  "kept": 127,
+  "scope_keep": 116,
+  "scope_borderline": 11,
+  "tagged_M4_theatre": 5,
+  "tagged_M5_dj_generic": 5,
+  "tagged_old_dropped_before": 4,
+  "tagged_M2_karaoke": 1,
   "image_ocr": {
-   "queued": 106,
-   "processed": 60,
+   "queued": 127,
+   "processed": 17,
    "with_performers": 0,
-   "skipped_seen": 46,
+   "skipped_seen": 110,
    "errors": 0
   }
  },
@@ -37,8 +39,8 @@
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "52197961021",
- "finished_at": "2026-12-28T00:55:20+00:00",
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T06:03:06+00:00",
  "history": [
   {
    "run_id": "52197961021",
@@ -46,6 +48,13 @@
    "runtime_s": 133,
    "finished_at": "2026-12-28T00:55:20+00:00",
    "kept": 106
+  },
+  {
+   "run_id": "52911394557",
+   "status": "done",
+   "runtime_s": 48,
+   "finished_at": "2026-12-31T06:03:06+00:00",
+   "kept": 127
   }
  ]
 }
