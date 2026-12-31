@@ -1,6 +1,6 @@
 # Unmatched displayable performances — review list (2026-12-30)
 
-130 of 4711 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+131 of 4737 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
@@ -9,7 +9,7 @@
 | one_signal_only | 41 |
 | venue_ineligible | 36 |
 | constraint_conflict | 31 |
-| ambiguous | 11 |
+| ambiguous | 12 |
 | sibling_disagreement | 7 |
 | no_candidate | 4 |
 
@@ -22,28 +22,29 @@
 | Refuge | 7 | constraint_conflict | Refuge | True | name,location,platform |
 | judgy baby | 6 | one_signal_only | Judgy Baby | False | name |
 | big bar | 4 | one_signal_only | BIG BAR | False | name |
+| Paragon | 3 | constraint_conflict | Paragon | True | name,location,platform |
 | Hart Bar | 3 | ambiguous | Union Pool | True | name,location |
 | Jamaica Performing Arts Center | 3 | venue_ineligible | Jamaica Performing Arts Center | False | name,location |
 | Dizzy's Club | 3 | sibling_disagreement | Dizzy's Club | True | name,location,platform |
-| Paragon | 3 | constraint_conflict | Paragon | True | name,location,platform |
-| the stone | 3 | one_signal_only | The Stone | False | name |
 | the laundromat | 3 | one_signal_only | The Laundromat | False | name |
-| Cafe Wha? | 2 | constraint_conflict | Cafe Wha? | True | name,location,platform |
+| the stone | 3 | one_signal_only | The Stone | False | name |
+| Westbeth Community Room | 2 | one_signal_only | Westbeth Community Room | False | name |
 | Christ Church, Cobble Hill | 2 | venue_ineligible | Christ Church | False | name,location |
+| Cafe Wha? | 2 | constraint_conflict | Cafe Wha? | True | name,location,platform |
 | Mezzrow | 2 | sibling_disagreement | Mezzrow | True | name,location,platform |
 | OPERA America's National Opera Center | 2 | venue_ineligible | OPERA America's National Opera Center | False | name,location |
-| Westbeth Community Room | 2 | one_signal_only | Westbeth Community Room | False | name |
 | feedbk | 2 | constraint_conflict | feedbk | False | name,location |
+| Bearsville Theater | 1 | venue_ineligible | Bearsville Theater | False | name,platform |
 | Christ Church Cobble Hill | 1 | venue_ineligible | Christ Church | False | name,location |
 | Aura Cocina | 1 | venue_ineligible | Aura Cocina | False | name,location |
-| Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
 | Amaya NYC | 1 | one_signal_only | Iraq And Afghanistan Veterans Of America | False | location |
-| 1 Hotel Brooklyn Bridge | 1 | one_signal_only | 1 Hotel Brooklyn Bridge | True | name,location,platform |
-| 314 Scholes | 1 | ambiguous | 314 Scholes | True | name,location |
-| Bearsville Theater | 1 | venue_ineligible | Bearsville Theater | False | name,platform |
-| Brooklyn Peace Center | 1 | one_signal_only | Brooklyn Peace Center | True | name |
 | Appel Room at Lincoln Center | 1 | constraint_conflict | Jazz at Lincoln Center | | True | name,location,platform |
+| 314 Scholes | 1 | ambiguous | 314 Scholes | True | name,location |
+| 1 Hotel Brooklyn Bridge | 1 | one_signal_only | 1 Hotel Brooklyn Bridge | True | name,location,platform |
 | 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
+| Brooklyn Peace Center | 1 | one_signal_only | Brooklyn Peace Center | True | name |
+| Arts On Site NYC, Inc. | 1 | ambiguous | Arts On Site | True | name,location |
+| Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
 | El Cartel | 1 | venue_ineligible | EL CARTEL | False | name,location |
 | Church St School For Music and Art | 1 | venue_ineligible | Church Street School for Music and Art | False | name,location |
 | Kaye Playhouse at Hunter College | 1 | one_signal_only | Kaye Playhouse at Hunter College | True | name |
@@ -108,6 +109,7 @@
 | 2027-01-09 | Otay:Onii & HIRS + Fed Ash | Saint Vitus Bar | ambiguous | next v_e13234d876be name,location,platform score 11.5 | TV Eye |
 | 2027-01-14 | With Friends (folk night + early am DJ sets) | Hart Bar | ambiguous | next v_351185187144 name,location score 6.0 | Union Pool |
 | 2027-01-21 | When Ravel Meets Gershwin in Manhattan | Zankel Hall | ambiguous | next v_b819e3111e96 name,location score 6.0 | Zankel Hall |
+| 2027-01-26 | Collaborative Open Mic: Beginnings, Middles, and Endings | Arts On Site NYC, Inc. | ambiguous | next v_f2bdd449863d name,location score 6.0 | Arts On Site |
 | 2027-02-06 | Tara Clerkin Trio | Elsewhere | ambiguous | next v_eb0c184e86fe name,location,platform score 11.5 | Pioneer Works |
 | 2027-02-25 | Concerts in the Heights - Vocal recital with Liz Lang | Lehman College Art Gallery | ambiguous | next v_b08ab0d4848c name,location score 6.0 | Lehman Center for the Performing Arts |
 | 2026-12-27 | feedbk: Outer Orbit | feedbk | constraint_conflict | borough Manhattan vs Brooklyn | feedbk |
