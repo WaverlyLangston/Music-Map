@@ -12,39 +12,41 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 1539,
+ "runtime_s": 744,
  "notes": "",
  "stats": {
-  "requests": 783,
-  "seen": 2590,
-  "kept": 1867,
-  "scope_keep": 1825,
-  "scope_borderline": 42,
-  "pages": 183,
-  "dropped_scope": 57,
-  "dropped_scope_generic_dj_without_live_music": 22,
-  "dup_in_run": 15,
-  "dropped_scope_always_out_karaoke": 25,
-  "dropped_date_outside_window": 651,
-  "dropped_scope_exclusion_signals_without_live_music": 8,
-  "dropped_scope_always_out_dueling_pianos": 2,
+  "requests": 376,
+  "seen": 2359,
+  "kept": 1677,
+  "scope_keep": 1616,
+  "pages": 170,
+  "scope_borderline": 61,
+  "tagged_M4_theatre": 4,
+  "dup_in_run": 16,
+  "tagged_M5_dj_generic": 27,
+  "tagged_old_dropped_before": 52,
+  "dropped_date_outside_window": 666,
+  "tagged_M2_karaoke": 17,
+  "tagged_M3_comedy": 10,
+  "tagged_M2_trivia": 2,
+  "tagged_M2_dueling_pianos": 1,
   "image_ocr": {
-   "queued": 1867,
-   "processed": 519,
-   "with_performers": 158,
-   "skipped_seen": 0,
+   "queued": 1677,
+   "processed": 139,
+   "with_performers": 46,
+   "skipped_seen": 394,
    "errors": 0
   }
  },
  "fetch": {
-  "fetched": 183,
+  "fetched": 170,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "52197961021",
- "finished_at": "2026-12-28T01:21:19+00:00",
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T06:04:47+00:00",
  "history": [
   {
    "run_id": "52197961021",
@@ -52,6 +54,13 @@
    "runtime_s": 1539,
    "finished_at": "2026-12-28T01:21:19+00:00",
    "kept": 1867
+  },
+  {
+   "run_id": "52911394557",
+   "status": "done",
+   "runtime_s": 744,
+   "finished_at": "2026-12-31T06:04:47+00:00",
+   "kept": 1677
   }
  ]
 }
