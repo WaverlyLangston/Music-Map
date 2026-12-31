@@ -20,3 +20,5 @@ Old flow for comparison: the same new listings without the ones the old rules dr
   (eventbrite_api still partial): 5,003 -> 5,074 displayable from Dec 31; 91 gained, 19 "lost" of which none is a concert (HR with Liza Banks x8, NightGowns, Beyond Vaudeville, Come & Sing, Battle of the Badges, John Kiriakou x2, Fashion Week; the rest
   are still shown under another listing). Fixed: party name glued to the first act. 46 gained shows have no link until the link check runs.
   next: linking of both copies; when eventbrite_api ends (~05:35 ET), dedupe, targets, linkcheck x12 + descscore on this branch, final passes, Playwright.
+- 04:34 ET: linking of both copies done. App shows Dec 31-Feb 28: live 4,553; current main's flow on the new listings 4,736; ours 4,792 (63 gained, 14 lost, none a concert). Found in BOTH copies: ~45 shows at TV Eye, Geffen Hall, Jazzcultural lost in
+  linking because the new listings' addresses had no coordinates (the geocode step had not been run). Running `ticketvenue geocode+summary` now, again after eventbrite_api. Also: my copy script had left out the flyer-read performers (*__img); fixed.
