@@ -1,0 +1,66 @@
+# Continued by duet
+
+This is the running "Continued by duet" section for the Project doc `claude/source-research-2026-12-29.md`. That doc
+lives in the older claude.ai project, which this session can't write to, so the section is kept here on
+`research-coverage`. Prompt: `claude/duet-coverage-prompt.md` (Dec 30). Browser here = the cloud browser.
+
+## 2026-12-31, steps 1 to 3
+
+Leads: 24 rows corrected in place (old evidence kept in `notes` as "before:"), 23 rows added, `found_by` = duet.
+Samples in `samples/` (with `_overlap.csv` from `known.py file`), accuracy checks in `checks/`.
+
+### Step 1: pages that need a browser
+| Venue | Dated shows seen in window | New | Notes |
+|---|---|---|---|
+| Radegast Hall | 31 (Jan nearly full, Feb 3 so far) | 31 | radegasthall.com/events-2/live-music/ renders in a browser only. Wed-Fri bands, Sat brass + DJ, Sun bluegrass, no cover |
+| The Green Room 42 | 27 (Dec 31-Jan 17, first page only) | 26 | thegreenroom42.venuetix.com; named acts and prices; est. ~95 in window. 5 rows are its second room, Hudson Local (Ink48) |
+| Barzakh Café | 16 (to Jan 29) | 16 | Plain JSON at viewcy.com/api/o/barzakhcafe/courses; our Viewcy adapter could read it. Viewcy also lists Barbès, Close Up, Red Pavilion, Jalopy, Think Olio, Triad |
+| Café Carlyle | none in Jan; Feb runs (Mizrahi Feb 2-13, Crockett Feb 14-20, Griffin Feb 23-25) | 4 of 7 sampled | est. ~19 nights; site gives date ranges |
+| Basement | 8 (closed Dec 21-Jan 15) | 2 real (known.py said 4) | Lineups only on posters; RA is the better source |
+| Refuge | 18 | 1 | Already covered. Site gives 366 Ten Eyck; our venue row says 55 Meadow St |
+| Tomi Jazz | nightly, 2 sets, no names | 0 named | $10/$15 cover; page current (Christmas 2026 note) |
+| Prohibition | Tue-Sun, opener + headliner, no names | 0 named | Lineup page now redirects to the home page |
+| The Duplex | no show calendar, weekly piano-bar roster | 0 | |
+| Thotyssey (Tockify) | almost all bar hours; 1 DJ item, on Long Island | 0 | Not worth a reader |
+| Skinny Dennis | own domain lands on an unrelated company twice | - | Domain may have lapsed; MATO still the source |
+| Refused or never loaded in the cloud browser | Duane Park, Red Rooster, Freddy's, Café Erzulie, Freehold, Sisters (and Duplex pages) | - | Recorded as `access=blocked`; Ginny's site lists private events only |
+
+Libraries: **Brooklyn PL** filters work and show in the address; "live music" tag gives 22 events in window, 14 music
+shows after dropping chorus sessions and karaoke, 13 new, 10 of them for children; performers named; times shown in
+the browser's UTC clock. **NYPL**: "Performances" type and "Music" topic exist but every search returned "No events
+found" in our browser. **Queens PL**: "Request Rejected" block page on calendar and programs.
+
+### Step 2: public Instagram
+Instagram showed a login wall on every profile opened (3), so nothing could be counted. 12 bars recorded as leads
+(Bay Ridge 6, Sheepshead Bay 4, Brighton Beach 1, Rockaway 1) with where else their shows appear: The Rocks Billiard
+(Rockaway Times column), Brooklyn Firefly and Wicked Monk (some nights on MATO), Sky Wise Lounge (promoter ticket
+sites). Gulf Coast, Bay Ridge, looks closed (School of Rock at the address). No candidates found in Wakefield, Corona,
+Richmond Hill, Gravesend or Bensonhurst. Reading Instagram-only bars needs a signed-in account, which is Waverly's call.
+
+### Step 3: accuracy of the best new lists
+No listing was contradicted by a venue's own page; the one wrong row is the Gowanus Dredgers Wednesday jam in the Folk
+Music Society PDF (runs April to October). Most "could not check" rows are small DJ nights, bar jams and uptown
+restaurant gigs with no second listing online.
+
+| Source | Checked: right / wrong / can't check | In window | New | Origin | Reuse terms |
+|---|---|---|---|---|---|
+| jazz.report | 12 / 0 / 3 | est. ~1,700 | est. ~440 (42 of 160 sampled) | 33 venue scrapers, NYC Jazz Record copy, jazz-nyc.com, 156 "residency" pattern rows | No terms page; API page: free read-only JSON, "please be gentle"; robots allows all |
+| Boletos Express | 2 / 0 / 13 | 138 | 25, mostly DJ | Promoters list their own | Terms forbid robots, data mining and copying |
+| KEYED UP! | 4 / 0 / 11 | 15 counted, est. ~195 | 12 (est. ~178) | First-hand: the program funds the gigs | None found; robots blocks the month view. OffCity runs only the first three Thursdays |
+| Folk Music Society PDF | 4 / 1 / 10 | est. ~202 | est. ~180 | Organizers' notices | Copyright footer only; no January issue posted yet |
+| Ckord | 7 / 0 / 8 | 67 | ~49-58 | Not stated; links to venue sites, DICE, Eventbrite, RA | Terms page failed to load; robots allows all |
+| Hypebot | 7 / 0 / 3 | 49 | ~5 (known.py said 10; 5 are on the map under other names) | Copy of Bandsintown | Bandsintown terms forbid scraping |
+| NY Classical Review | 7 / 0 / 8 | 105 | 54 | Editor-compiled | All rights reserved; crawl-delay 10. 24 rows are staged Met operas, 23 already held |
+| NoMAA | 1 / 0 / 7 | 9 (calendar shows to Jan 2) | 9 | Community submissions | None found; later weeks load by script |
+
+### Ranking after steps 1-3
+1. jazz.report: open API, accurate, about a quarter new (Roxy Bar, Winnie's, Tomi Jazz, Club Room, Café Carlyle). Not an
+   independent second source for NYC Jazz Record rows. Ask before building.
+2. Radegast Hall, Green Room 42, Barzakh Café (Viewcy): own calendars, nearly all new, named acts.
+3. KEYED UP! and Folk Music Society: many weekly nights, accurate where checkable, but projected forward.
+4. NY Classical Review, Ckord: good second sources; reuse terms limit building.
+5. Boletos Express and Hypebot: manual second source only (terms).
+
+### Left
+Steps 4 to 7. Also: Green Room 42 after Jan 17, Radegast Jan 31 on, exact Carlyle nights, Folk Music Society January
+issue, NoMAA later weeks.
