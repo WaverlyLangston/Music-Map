@@ -7,20 +7,20 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 | platform | ids | events | agree | unlinked | disagree | highly certain | conflict |
 |---|---|---|---|---|---|---|---|
 | brooklynpaper_events | 13 | 28 | 0 | 28 | 0 | 2 | 0 |
-| dice | 61 | 536 | 527 | 8 | 1 | 32 | 1 |
-| donyc | 120 | 2023 | 1975 | 2 | 73 | 79 | 6 |
+| dice | 61 | 540 | 531 | 8 | 1 | 32 | 1 |
+| donyc | 120 | 2029 | 1981 | 2 | 73 | 80 | 6 |
 | ebv | 325 | 448 | 27 | 421 | 0 | 15 | 0 |
-| omr | 89 | 901 | 897 | 1 | 3 | 53 | 2 |
+| omr | 89 | 902 | 898 | 1 | 3 | 53 | 2 |
 | ra | 60 | 217 | 76 | 141 | 0 | 16 | 0 |
-| vs | 123 | 5520 | 5520 | 0 | 0 | 99 | 0 |
+| vs | 123 | 5528 | 5528 | 0 | 0 | 99 | 0 |
 
-## Which signals carried this run's 4862 high-confidence matches
+## Which signals carried this run's 4886 high-confidence matches
 
 | signal | share of mapped events |
 |---|---|
 | name | 100.0% |
 | location | 99.9% |
-| platform | 89.6% |
+| platform | 89.5% |
 | website | 69.3% |
 | phone | 19.8% |
 | ledger | 77.8% |

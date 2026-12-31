@@ -16,6 +16,7 @@ Checks (numbers are for the map window unless noted):
   Q6 coverage      accepted venue collectors whose venue shows nothing in the window
   Q7 filters       comedy-guard and DJ-rule hits (spot-check lists)
   Q9 title as act  shows whose performers were read from the title (rule ES12c): count, venues to re-read, ten at random
+  Q10 series       names shown as the performer at two venues on one night, on two nights or more (rule ES21)
   Q8 sample        (with --sample) a blind sample of shown events for the independent accuracy review
 """
 from __future__ import annotations
@@ -221,6 +222,16 @@ def run(sample: int = 0) -> str:
         out += [f"  - {r.venue}: {r.right} of {r.tested} match. Differ: {r.titles_that_differ}" for r in look.itertuples()]
         out += ["- Ten at random (is each one the act?):", ""]
         out += [f"  - {r.venue_name}: {r.title} → {r.performers}" for r in A.rename(columns={"name": "title"}).sample(min(10, len(A)), random_state=int(datetime.now().strftime("%j"))).itertuples()] + [""]
+
+    # Q10 names that may be a series or presenter, not an act (ES21): nobody plays two rooms night after night
+    s1 = wdisp[wdisp.displayable & wdisp.performers.notna()]
+    s1 = s1.assign(act=s1.performers.str.split(" · ")).explode("act")
+    two = s1.groupby(["act", "date"]).venue_name.nunique()
+    n2 = two[two >= 2].groupby("act").size()
+    rooms = s1.groupby("act").venue_name.nunique()
+    cand = [(a, n, rooms[a]) for a, n in n2.items() if n >= 2 and rooms[a] >= 3]
+    out += ["## Q10 Possible series shown as a performer (rule ES21)", "", f"{len(cand)} names billed at two venues on the same night, twice or more:", ""]
+    out += [f"  - {a}: {n} nights, {v} venues" for a, n, v in sorted(cand, key=lambda x: -x[1])[:20]] + [""]
 
     # Q8 sample
     if sample:

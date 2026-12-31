@@ -115,3 +115,18 @@ def test_long_own_titles_are_shortened():
 def test_the_festival_is_not_its_own_performer():
     ed, did = run(ev("a", "parent_festival", "9 pm", "Reggae Fest", name="Reggae Fest"), ev("b", "parent_festival", "4 pm", "Agape Winter Festival · Ben Klock", venue="X"))
     assert list(ed.event_kind) == ["parent_festival", "performance"] and ed.performers[1] == "Ben Klock"
+
+
+def test_each_set_keeps_its_own_time():
+    from musicmap.eventdisplay.single_shows import clock_minutes, trim_set_times
+    assert clock_minutes("6, 8:30 & 10 pm") == [1080, 1230, 1320] and clock_minutes("11 am & 1 pm") == [660, 780]
+    ed = pd.DataFrame([{**ev("a", "performance", "6 pm", "James Carter"), "times_text": "6 & 8 pm"}, {**ev("b", "performance", "8 pm", "James Carter"), "times_text": None}])
+    assert trim_set_times(ed) == 1 and ed.times_text.isna().all()
+    ed = pd.DataFrame([{**ev("a", "performance", "6 pm", "James Carter"), "times_text": "6 & 8 pm"}])
+    assert trim_set_times(ed) == 0
+
+
+def test_act_after_a_series_name():
+    assert T.act_after_series("Winter Jazzfest: Skylar Tang") == "Skylar Tang"
+    for t in ("Winter Jazzfest", "Winter Jazzfest: Next Jazz Legacy", "Winter JazzFest: “Spirits of Coltrane”: Ravi Coltrane", "Something Else: Ann Lee"):
+        assert T.act_after_series(t) is None, t

@@ -19,7 +19,7 @@ from musicmap.eventdisplay import linkinfo as LI
 from musicmap.eventdisplay import runs as RUNS
 from musicmap.eventdisplay import signals as S
 from musicmap.eventdisplay import title_rules as TR
-from musicmap.eventdisplay.single_shows import promote
+from musicmap.eventdisplay.single_shows import promote, trim_set_times
 from musicmap.events import price as PR
 from musicmap.eventdisplay.common import AGGREGATORS, CURATED, MUSIC_ONLY, OUT, REVIEW, SELLERS, VENUE_SITE, WORK, con, trust
 from musicmap.eventdisplay.text import (clean_title, clean_venue, fix_case, is_address, is_generic, key, similar, ENSEMBLE_RX)
@@ -345,7 +345,7 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
         nm0 = re.sub(r"\s*\((w/|with)[^)]*$", "", nm0).strip(" (")
         nm0 = re.sub(r"\s*\((?:(?:album|record|ep|single)? ?release(?: show| party)?|live|solo|dj set|full band|early|late"
                      r"(?: show| set)?)\)$", "", nm0, flags=re.I).strip()
-        nm0 = re.sub(r"\s*\((?:[^()]*\bfest(?:ival)?|\d+ ?h(?:ou)?rs?(?: set)?)\)$", "", nm0, flags=re.I).strip()     # "aja monet (Winter Jazzfest)"
+        nm0 = re.sub(r"\s*\((?:[^()]*fest(?:ival)?|\d+ ?h(?:ou)?rs?(?: set)?)\)$", "", nm0, flags=re.I).strip()     # "aja monet (Winter Jazzfest)"
         for v in venues:
             if isinstance(v, str) and len(v) >= 4 and nm0.lower().endswith(" " + v.lower()):
                 nm0 = nm0[: -len(v)].strip(" -@,")
@@ -427,7 +427,7 @@ def choose_performers(g: pd.DataFrame, pf: pd.DataFrame, venues: list[str], titl
                         ocr=any(b.startswith("image_ocr") for b in d["bases"]), scrap=d["bases"] <= {"title_split", "?"} and (not d["link"] or ":" in nm),
                         order=min(d["order"]), why=", ".join(why)))
     method = "rule"
-    if not out and title and not is_generic(title, venues):
+    if not out and title and not is_generic(title, venues) and not TR.series_of([title]):
         # the title is the act's name: corroborated by a performer identity elsewhere in the dataset
         k = key(title)
         hit = name_index.get(k)
@@ -1281,9 +1281,13 @@ def shown_venue(rec) -> str | None:
 def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
     """ES10-ES12: what stands in for a missing event name or missing performers. Fills rec / shown; returns the basis."""
     basis = {"name": "title" if shown.get("name") else None, "performers": "listed" if shown.get("performers") else None}
+    title = rec["name"]["value"] if rec.get("name") else None
+    series = TR.series_of([title])
+    if series and shown.get("name") and not shown.get("performers") and fr["fit_class"] in ("fit", "likely_fit") \
+            and series["shown_without_names"] == "yes":
+        basis["performers"] = "title only"      # ES21: a showcase series with no lineup given is still a show, under its own name
     if fr["fit_class"] not in ("fit", "likely_fit") or not (shown.get("date") and shown.get("venue_name") and shown.get("start")):
         return basis
-    title = rec["name"]["value"] if rec.get("name") else None
     ans = TR.answer_for([title, *g["title"].dropna()], (rec.get("date") or {}).get("value"))
 
     def put(field, value, text, conf, method, reason):
@@ -1300,7 +1304,11 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
     if shown.get("name") and ans and ans["decision"] == "act" and ans.get("performers"):
         put_acts([x.strip() for x in ans["performers"].split(";") if x.strip()], "reviewed title", "data/curated/title_acts.csv")
     if shown.get("name") and not shown.get("performers"):
-        if not ans:
+        if series and not ans:                  # "Winter Jazzfest: Skylar Tang": the act follows the series name
+            one = TR.act_after_series(title, venues)
+            if one:
+                put_acts([one], "act after the series name", f"{series['series']}: {one}")
+        elif not ans:
             hits = [a for a in TR.title_acts(title, venues)["acts"] if TR.match_known(a)]
             if hits:
                 put_acts(hits, "known performer in title", "; ".join(
@@ -1323,10 +1331,6 @@ def let_through(rec, shown, g, pf, venues, name_index, fr) -> dict:
         return basis
     # ES18 (Waverly 2026-12-20): open mics and recitals stay; whoever plays is not announced, so the title is enough
     if shown.get("name") and not shown.get("performers") and not ans and TR.OPEN_STAGE_RX.search(title or ""):
-        basis["performers"] = "title only"
-        return basis
-    # ES21: a showcase series with no lineup given is still a show; it stands under its own name, with no performers
-    if shown.get("name") and not shown.get("performers") and not ans and (TR.series_of([title]) or {}).get("shown_without_names") == "yes":
         basis["performers"] = "title only"
         return basis
     # ES10: no event name, but the lineup is confident and seen repeatedly -> the performers are the name
@@ -1586,6 +1590,7 @@ def main():
             ed.at[j, "performers"], ed.at[j, "performers_basis"] = ed.at[o, "performers"], "other set"
         ed.at[j, "displayable"], ed.at[j, "not_displayable_reasons"] = True, "[]"
     single = promote(ed)                    # L1b: "festivals" that are one show
+    trim_set_times(ed)
     for eid, other in TR.hold_duplicates(ed[ed.event_kind.eq("performance")]).items():
         j = ed.index[ed.event_id == eid]
         ed.loc[j, "displayable"] = False

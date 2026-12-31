@@ -117,6 +117,14 @@ def series_of(titles) -> dict | None:
     return next((r for t in titles if isinstance(t, str) for k, r in series_names().items() if key(t).startswith(k)), None)
 
 
+def act_after_series(title: str, venues=()) -> str | None:
+    """"Winter Jazzfest: Skylar Tang" -> Skylar Tang; only when what follows is one plain name."""
+    if not series_of([title]) or not re.search(r":\s", title):
+        return None
+    names = bare_title(re.split(r":\s+", title, maxsplit=1)[1], venues)
+    return names[0] if len(names) == 1 else None
+
+
 def is_series_billing(name: str, titles) -> bool:
     """"Breaking Sound NYC at Sanger Hall 01/10", or "Breaking" read off its flyer: the series, not an act. A cut-off piece of
     the name counts only when a title of the same show starts with the series."""

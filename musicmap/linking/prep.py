@@ -136,7 +136,9 @@ def dice_slug(url) -> str | None:
 def build_events(con) -> tuple[pd.DataFrame, pd.DataFrame]:
     ev = con.execute(f"""select * from '{EVD}/event_display.parquet'
                          where displayable and event_kind = 'performance'""").df()
-    links = con.execute(f"select event_obs_id, event_id from '{EDD}/links.parquet' where role = 'member'").df()
+    links = con.execute(f"select event_obs_id, event_id, role from '{EDD}/links.parquet' where role in ('member', 'parent_listing')").df()
+    # a "festival" shown as one show (L1b) has only parent listings: they carry its address. Elsewhere they don't count
+    links = links[links.role.eq("member") | ~links.event_id.isin(set(links[links.role.eq("member")].event_id))].drop(columns="role")
     vo = con.execute(f"select * from read_parquet('{EVO}/*.parquet', union_by_name=true)").df()
     vo = vo.merge(links, on="event_obs_id", how="inner")
     vo = vo[vo.event_id.isin(ev.event_id)].copy()

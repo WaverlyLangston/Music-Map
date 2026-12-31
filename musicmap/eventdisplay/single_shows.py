@@ -94,3 +94,28 @@ def promote(ed: pd.DataFrame) -> pd.DataFrame:
         note("put on the map as one show")
         by_night[r.date] = pd.concat([g, ed.loc[[r.Index]]]) if g is not None else ed.loc[[r.Index]]
     return pd.DataFrame(log, columns=["event_id", "date", "start", "venue", "name", "performers", "did", "other"])
+
+
+def clock_minutes(times_text) -> list[int]:
+    """'6, 8 & 10 pm' -> [1080, 1200, 1320]"""
+    out, ap = [], None
+    for h, m, a in reversed(re.findall(r"(\d{1,2})(?::(\d\d))?\s*([ap]m)?", str(times_text))):
+        ap = a or ap
+        if ap:
+            out.append((int(h) % 12 + (12 if ap == "pm" else 0)) * 60 + int(m or 0))
+    return out[::-1]
+
+
+def trim_set_times(ed: pd.DataFrame) -> int:
+    """One listing gives all of a night's set times and the later sets are shows of their own too: then each keeps its own time."""
+    n, shown = 0, ed[ed.displayable & ed.event_kind.eq("performance")]
+    nights = {d: g for d, g in shown.groupby("date")}
+    for r in shown[shown.times_text.notna()].itertuples():
+        mine = acts(r.performers)
+        own = {minutes(o.start) for o in nights[r.date].itertuples() if o.Index != r.Index and _same_venue(o.venue_name, r.venue_name)
+               and shares(acts(o.performers), mine)}
+        later = [t for t in clock_minutes(r.times_text) if t != minutes(r.start)]
+        if later and all(t in own for t in later):
+            ed.at[r.Index, "times_text"] = None
+            n += 1
+    return n
