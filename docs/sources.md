@@ -22,7 +22,7 @@ Columns per process — **Venues:** obs = observations · venues = venues it is 
 | DoNYC | `donyc` | events,linking,performers,venues | V: name, address+pin, BIN, phone, website, music evidence; E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, genre, description; P: performer names, performer links; L: venue id | 845 · 778 (677/482) · 1,681 | 2,634 ·  () ·  ·  · 15,510 | 9,190 sightings | 120 (79/6) |
 | DoNYC | `donyc_sitemap` | venues | V: name, address+pin, BIN, phone, website, music evidence | 917 · 881 (520/364) · 1,228 |  |  |  |
 | Eventbrite | `eventbrite` | events,linking,performers | E: name, date, venue, start, performers, performer links/ids, venue id, venue address, ticket link, price, description; P: performer names, performer links; L: venue id |  | 1,361 ·  () ·  ·  · 18,002 | 463 sightings | 325 (15/0) |
-| Eventbrite | `eventbrite_api` | events | E: name, date, venue, start, doors, performers, venue id, venue address, ticket link, price, description |  | 2,400 ·  () ·  ·  · 47,901 |  |  |
+| Eventbrite | `eventbrite_api` | events | E: name, date, venue, start, doors, performers, venue id, venue address, ticket link, price, description |  | 3,763 ·  () ·  ·  · 47,901 |  |  |
 | Eventbrite | `eventbrite_search` | venues | V: name, address+pin, BIN, music evidence | 360 · 312 (312/184) · 534 |  |  |  |
 | Humanitix | `humanitix_events` | events | E: name, date, venue, start, performers, venue address, ticket link, price, description |  | 10 ·  () ·  ·  · 48 |  |  |
 | IRS | `irs_eo_bmf` | venues | V: name, address+pin, BIN, music evidence | 4,308 · 3,779 (1,652/0) · 1,543 |  |  |  |
