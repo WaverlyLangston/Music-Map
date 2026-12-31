@@ -231,3 +231,11 @@ def test_an_beal_bocht_and_soho_titles():
     assert re.sub(ab["strip"], "", "Cafe opens at 3pm") == "Cafe opens at 3pm" and re.sub(ab["strip"], "", "Open Mic w/ Eric Sullivan 9pm") == "Open Mic w/ Eric Sullivan"
     so = yaml.safe_load(open("config/venuesites/v_5def65d87e62.yaml"))["title_performers"]
     assert names(title_split("Wacko & Friends", so)) == ["Wacko"]
+
+
+def test_soho_live_act_introduced_in_the_text():
+    from musicmap.venuesite.plat.venuepilot import items_from
+    ev = [{"id": 1, "name": "Corleones House", "date": "2027-01-22", "startTime": "19:30:00", "description": "<p>Lavelle is a rock/r&amp;b artist. Leading the way</p>",
+           "announceArtists": [{"name": "Tyler Miller"}, {"name": "Lolly"}]}]
+    assert names(items_from(ev, {"lineup_bio": True}, "u")[0]["performers"]) == ["Tyler Miller", "Lolly", "Lavelle"]
+    assert len(items_from(ev, {}, "u")[0]["performers"]) == 2

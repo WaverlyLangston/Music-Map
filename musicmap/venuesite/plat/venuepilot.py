@@ -214,6 +214,13 @@ def items_from(coll: list[dict], cfg: dict, source_url: str, fetched_at: str | N
                                          "vp_status": status or None}.items() if v}})
         if cfg.get("lineup_description"):
             out[-1]["performers"] = lineup_in_text(e.get("description"), out[-1]["performers"], cfg.get("place") or "")
+        if cfg.get("lineup_bio") and out[-1]["performers"]:
+            # opt-in (Soho Live): the text opens with one more act's own introduction, 'Lavelle is a rock/r&b artist.'
+            from .squarespace_events import html_lines
+            bio = re.match(r"([A-Z][\w'’.&-]*(?: [A-Z][\w'’.&-]*){0,3}) is an? (?:[\w/&-]+ ){0,4}(?:artist|band|singer|rapper|duo|trio)\b",
+                           " ".join(html_lines(e.get("description") or "")))
+            if bio and _fold(bio.group(1)) not in {_fold(a["name"]) for a in out[-1]["performers"]}:
+                out[-1]["performers"].append({"name": bio.group(1), "name_basis": "lineup_block"})
         if not out[-1]["ticket_url"] and re.match(r"https?://", e.get("websiteUrl") or ""):
             out[-1]["extras"]["website_url"] = e["websiteUrl"]
     return out
