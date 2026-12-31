@@ -1,0 +1,53 @@
+
+===== reset:ohmyrockness =====
+{
+ "reset": "ohmyrockness"
+}
+----- reset:ohmyrockness done in 0s
+[commit] events: reset:ohmyrockness (run 52911394557)
+
+===== ohmyrockness =====
+[commit] events: ohmyrockness partial (225 kept, run 52911394557)
+[commit] events: ohmyrockness partial (455 kept, run 52911394557)
+[commit] events: ohmyrockness partial (601 kept, run 52911394557)
+{
+ "source": "ohmyrockness",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://www.ohmyrockness.com/venues/all",
+ "found_how": "prompt list",
+ "method": "jsonld (every venue page in 'All NYC venues'; MusicEvent per show, lineup = event name)",
+ "robots": {
+  "www.ohmyrockness.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 4639,
+ "notes": "",
+ "stats": {
+  "requests": 2320,
+  "venue_pages": 2319,
+  "seen": 1426,
+  "kept": 716,
+  "scope_keep": 695,
+  "scope_borderline": 21,
+  "tagged_M5_dj_generic": 20,
+  "tagged_old_dropped_before": 20,
+  "dropped_date_outside_window": 690,
+  "dropped_outside_nyc": 20,
+  "tagged_M4_theatre": 1
+ },
+ "fetch": {
+  "fetched": 2320,
+  "cache_hits": 0,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T07:09:36+00:00"
+}
+----- ohmyrockness done in 4639s
+[commit] events: ohmyrockness (run 52911394557)
