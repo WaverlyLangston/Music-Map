@@ -13,23 +13,26 @@
  "key": "",
  "terms": "",
  "status": "done",
- "runtime_s": 111,
+ "runtime_s": 105,
  "notes": "",
  "stats": {
   "urls": 53,
-  "requests": 57,
+  "requests": 54,
   "seen": 52,
   "dropped_date_outside_window": 43,
-  "dropped_scope": 1,
-  "dropped_scope_exclusion_signals_without_music": 1,
-  "dropped_location_unknown": 4,
-  "kept": 4,
-  "scope_borderline": 4,
+  "kept": 9,
+  "scope_borderline": 9,
+  "tagged_M4_theatre": 1,
+  "tagged_M1_no_music_evidence": 8,
+  "tagged_old_dropped_before": 2,
+  "tagged_M7_location_unknown": 5,
+  "tagged_M5_dj_generic": 1,
+  "tagged_M3_comedy": 1,
   "image_ocr": {
    "queued": 4,
-   "processed": 4,
-   "with_performers": 2,
-   "skipped_seen": 0,
+   "processed": 1,
+   "with_performers": 1,
+   "skipped_seen": 3,
    "errors": 0
   }
  },
@@ -40,8 +43,8 @@
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "52233321956",
- "finished_at": "2026-12-28T05:43:10+00:00",
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T06:01:14+00:00",
  "history": [
   {
    "run_id": "52233321956",
@@ -49,6 +52,13 @@
    "runtime_s": 111,
    "finished_at": "2026-12-28T05:43:10+00:00",
    "kept": 4
+  },
+  {
+   "run_id": "52911394557",
+   "status": "done",
+   "runtime_s": 105,
+   "finished_at": "2026-12-31T06:01:14+00:00",
+   "kept": 9
   }
  ]
 }
