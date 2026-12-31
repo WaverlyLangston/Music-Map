@@ -76,7 +76,7 @@ def run(start: date, end: date) -> dict:
 
 def write(r: dict) -> None:
     fields = ["id", "slot_id", "v", "venue_name", "borough", "new_venue", "date", "start", "end", "title", "act",
-              "genre", "kind", "price", "source_url", "last_confirmed", "hidden"]
+              "genre", "kind", "labels", "price", "source_url", "last_confirmed", "hidden"]
     for name, b in r["res"].items():
         with open(OUT / f"nights_{name}.csv", "w", newline="") as f:
             w = csv.DictWriter(f, fields, extrasaction="ignore")
@@ -103,6 +103,7 @@ def summary(r: dict) -> str:
                  f"hidden {len(hidden)} ({Counter(h['hidden'][:3] for h in hidden)}); +{len(kept) / n0:.1%} on {n0}")
         L.append("  by borough: " + ", ".join(f"{k} {v}" for k, v in Counter(n["borough"] or "unknown" for n in kept).most_common()))
         L.append("  by genre: " + ", ".join(f"{k} {v}" for k, v in Counter(n["genre"] for n in kept).most_common()))
+        L.append("  by label: " + ", ".join(f"{k} {v}" for k, v in Counter(n["labels"] for n in kept).most_common()))
         L.append("  by kind: " + ", ".join(f"{k} {v}" for k, v in Counter(n["kind"] for n in kept).most_common()))
         L.append("  top venues: " + ", ".join(f"{k} {v}" for k, v in Counter(n["venue_name"] for n in kept).most_common(12)))
         if hidden:

@@ -23,6 +23,9 @@ The rules, in the order they are applied:
        Django, 2027-01-05). Where our listings are sparse (11th St. Bar, Nublu's 7 pm room) the slot stays.
   RN10 Holidays: no projected night on Dec 24, Dec 25, Dec 31 or Jan 1 (config "holidays"); venues change
        hours and programs then (Roxy Bar and The Club Room calendars, 2026-12-31). Dated listings cover those.
+  RN11 Labels (Waverly 2026-12-31): every night this process lets through carries the label `repeat_night`; piano
+       sing-alongs, open mics, jams and trad sessions also carry `singalong_openmic_jam`, so the app or a filter
+       can show or hide them separately. config "extra_kinds" lets open_mic and singalong through (RN1).
   RN8  DJ nights are marked dj; how they show follows the DJ rule (Venue App project), not this module.
 """
 from __future__ import annotations
@@ -39,6 +42,13 @@ SCHEDULES = ROOT / "data/repeatnights/schedules.csv"
 CONFIG = ROOT / "config/repeatnights.json"
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 PUBLISH_KINDS = {"live", "jam", "session", "dj"}
+PARTICIPATORY = {"jam", "session", "open_mic", "singalong"}
+LABEL_REPEAT = "repeat_night"
+LABEL_PARTICIPATORY = "singalong_openmic_jam"
+
+
+def labels(kind: str) -> list[str]:
+    return [LABEL_REPEAT] + ([LABEL_PARTICIPATORY] if kind in PARTICIPATORY else [])
 ORD = {"1st": 1, "2nd": 2, "3rd": 3, "4th": 4, "5th": 5}
 
 
@@ -143,7 +153,7 @@ def expand(s: Slot, start: date, end: date, cfg: dict, confirmed: date | None = 
                 "venue_name": s.venue_name, "date": d.isoformat(), "start": s.start, "end": s.row.get("end", ""),
                 "title": s.title, "act": s.row.get("act", ""), "genre": s.genre, "kind": s.kind,
                 "price": s.row.get("price", ""), "source_url": s.source_url,
-                "last_confirmed": seen.isoformat(),
+                "last_confirmed": seen.isoformat(), "labels": ";".join(labels(s.kind)),
             })
         d += timedelta(days=1)
     return out
@@ -217,6 +227,7 @@ def to_app_event(n: dict) -> dict:
     return {
         "id": "e_" + n["id"], "v": n["v"], "date": n["date"], "startAt": f"{n['date']}T{n['start']}",
         "performers": [n["act"]] if n["act"] else [], "pids": [None] if n["act"] else [], "soldOut": False,
+        "labels": n["labels"].split(";"),
         "repeat": {"slot": n["slot_id"], "kind": n["kind"], "confirmed": n["last_confirmed"], "source": n["source_url"]},
         "show": {"name": name, "performers": n["act"] or None, "card": name, "cardTime": time, "day": day,
                  "time": time, "when": f"{day} \u00b7 {time}", "price": n["price"] or None,

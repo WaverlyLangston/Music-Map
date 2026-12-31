@@ -52,3 +52,11 @@ def test_calendar_wins_only_when_dense():
     assert kept == [] and {h["hidden"][:3] for h in hidden} == {"RN9"}
     kept, hidden = S.dedupe(n, dense[3:], 120)  # only one listing: sparse, keep the slot
     assert len(kept) == 4
+
+
+def test_labels():
+    n = S.expand(slot(kind="jam"), date(2027, 1, 5), date(2027, 1, 5), CFG)
+    assert n[0]["labels"] == "repeat_night;singalong_openmic_jam"
+    assert S.to_app_event(n[0])["labels"] == ["repeat_night", "singalong_openmic_jam"]
+    assert S.expand(slot(), date(2027, 1, 5), date(2027, 1, 5), CFG)[0]["labels"] == "repeat_night"
+    assert S.check(slot(kind="singalong"), {**CFG, "extra_kinds": ["singalong"]}) == []
