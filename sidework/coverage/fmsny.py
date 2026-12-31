@@ -44,8 +44,9 @@ BOROUGH_HINT = [(re.compile(r"\b(?:bklyn|brooklyn|bay ridge|williamsburg|gowanus
 PLACES = [
     (re.compile(r"seaport", re.I), {"name": "South Street Seaport Museum", "street": "213 Water St", "borough": "Manhattan"}),
     (re.compile(r"park slope brooklyn song", re.I), {"name": "Brooklyn Society for Ethical Culture", "street": "269 4th Ave", "borough": "Brooklyn"}),
-    (re.compile(r"staten island shanty", re.I), {"name": "Noble Maritime Collection, Snug Harbor Cultural Center", "street": "1000 Richmond Terrace", "borough": "Staten Island"}),
+    (re.compile(r"staten island\.?\s+shanty", re.I), {"name": "Noble Maritime Collection, Snug Harbor Cultural Center", "street": "1000 Richmond Terrace", "borough": "Staten Island"}),
     (re.compile(r"st\.? george library song", re.I), {"name": "St. George Library Center", "street": "5 Central Ave", "borough": "Staten Island"}),
+    (re.compile(r"\bwassail\b", re.I), {"name": "Church of St. Paul & St. Andrew", "street": "263 W 86th St", "borough": "Manhattan"}),
     (re.compile(r"sunnyside singers", re.I), {"name": "Woodside Cafe", "street": "60-06 Woodside Ave", "borough": "Queens"}),
     (re.compile(r"peoples'? voice cafe", re.I), {"name": "Peoples' Voice Cafe at Judson Memorial Church", "street": "239 Thompson St", "borough": "Manhattan"}),
     (re.compile(r"cowgirl sea.?horse", re.I), {"name": "Cowgirl Sea-Horse", "street": "259 Front St", "borough": "Manhattan"}),
@@ -122,6 +123,8 @@ def split_listing(text: str) -> tuple[str, dict]:
     title = re.sub(r"\s+at\s+\d{1,2}(?::\d\d)?\s*[ap]\.?m\.?\b.*$", "", title, flags=re.I)
     segs = [s.strip(" .") for s in re.split(r"\s*[;,]\s*", rest) if s.strip(" .")]
     for s in segs:
+        if re.match(r"^(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\.?\s*\d", s) or re.search(r"\b(?:\d(?:st|nd|rd|th)|first|third|fourth|last)\s+(?:sun|mon|tue|wed|thu|fri|sat)", s, re.I):
+            continue
         if TIME_ANY.search(s) or re.match(r"^\d", s) or re.search(r"www\.|https?:|@|\.(?:com|org|net)\b|\d{3}-\d{3}-\d{4}", s, re.I):
             continue
         if re.match(r"^(?:led by|hosted by|host|info|tix|free|hybrid|bet\.?|between|just north)\b", s, re.I):
@@ -263,11 +266,85 @@ def dated_items(text: str, issue_year: int, issue_month: int) -> list[dict]:
     return out
 
 
+MON3 = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11,
+        "dec": 12}
+NOT_NYC = re.compile(r"\bLITMA\b|\bLI\b|Smithtown|Long Island|Voorheesville|Zoom", re.I)
+
+
+def society_items(text: str, issue_year: int, issue_month: int) -> list[dict]:
+    """'Listing of Society Events and Supported Events' (the society's own page): concerts with a leading date
+    ('Sat, Jan, 9 FMSNY Wassail ...') and sings with their dates spelled out ('(Dec. 6, Jan. 3, Feb. 7, etc)')."""
+    t = _norm(text)
+    i = t.find("Listing of Society Events")
+    j = t.find("Business Meetings", i)
+    if i < 0:
+        return []
+    lines, out = [], []
+    for raw in t[i:j if j > 0 else None].split("\n")[2:]:
+        ln = raw.strip()
+        if not ln or ln in ("Concerts, Workshops & etc.", "Sings and Informal Jams", "Co-listed Contra Dances"):
+            continue
+        if lines and lines[-1].count("(") > lines[-1].count(")"):
+            lines[-1] += " " + ln
+        else:
+            lines.append(ln)
+    for ln in lines:
+        if NOT_NYC.search(ln) or re.search(r"\btba\b", ln, re.I):
+            continue
+        ds = []
+        lead = re.match(r"^(?:Mon|Tue|Tues|Wed|Thur|Thu|Fri|Sat|Sun)\w*,\s*([A-Z][a-z]{2}),?\s*(\d{1,2})\b:?\s*", ln)
+        body = ln[lead.end():] if lead else ln
+        if lead:
+            ds.append((lead.group(1), lead.group(2)))
+        for par in re.findall(r"\(([^)]*)\)", ln):
+            ds += re.findall(r"\b([A-Z][a-z]{2})\.?,?\s*(\d{1,2})\b", par)
+        dates = []
+        for mo, dd in ds:
+            m = MON3.get(mo.lower())
+            if not m:
+                continue
+            y = issue_year + (1 if m < issue_month else 0)
+            try:
+                dates.append(date(y, m, int(dd)))
+            except ValueError:
+                pass
+        if dates:
+            out.append({"dates": sorted(set(dates)), "text": re.sub(r"\s+", " ", body).strip(" †")})
+    return out
+
+
 def fmsny_rows(text: str, pdf_url: str, a: date, b: date, repeating: bool = True, stats: dict | None = None):
     stats = stats if stats is not None else {}
     im = re.search(r"FMS(\d{4})-(\d{2})", pdf_url)
     iy, imo = int(im.group(1)), int(im.group(2))
     issue = f"{iy}-{imo:02d}"
+    seen: set = set()
+
+    def _key(d, venue, title):
+        return (d, (venue.get("name") or re.sub(r"\W+", "", title.lower())[:18]).lower())
+
+    for it in society_items(text, iy, imo):
+        title, venue = split_listing(it["text"])
+        pl = place_of(it["text"])
+        if pl:
+            venue = {**venue, **{k: v for k, v in pl.items() if k != "basis"}, "place_basis": pl["basis"]}
+        s, e, ttxt = times_of(it["text"])
+        for dd in it["dates"]:
+            if not (a <= dd <= b):
+                continue
+            d = dd.isoformat()
+            k = _key(d, venue, title)
+            if k in seen:
+                continue
+            seen.add(k)
+            ev = {"source_event_id": f"fmsny|{issue}|soc|{d}|{title}"[:200], "source_url": pdf_url, "fetch_method": "pdf",
+                  "title": title, "date": d, "start": f"{d}T{s}:00" if s else None,
+                  "end": f"{d}T{e}:00" if e and s and e > s else None, "description": it["text"],
+                  "category": "folk society listing",
+                  "extras": {"issue": issue, "listing_text": it["text"], "time_text": ttxt,
+                             "place_basis": venue.get("place_basis"), "dates_basis": "dates printed in the listing",
+                             "via": "folkmusicny.org newsletter"}}
+            yield ev, [], {**{k2: v for k2, v in venue.items() if k2 != "place_basis"}, "city": "New York"}
     for it in dated_items(text, iy, imo):
         if not (a <= it["date"] <= b):
             continue
@@ -277,6 +354,10 @@ def fmsny_rows(text: str, pdf_url: str, a: date, b: date, repeating: bool = True
             venue = {**venue, **{k: v for k, v in pl.items() if k != "basis"}, "place_basis": pl["basis"]}
         s, e, ttxt = times_of(it["text"])
         d = it["date"].isoformat()
+        k = _key(d, venue, title)
+        if k in seen:
+            continue
+        seen.add(k)
         ev = {"source_event_id": f"fmsny|{issue}|{d}|{title}"[:200], "source_url": pdf_url, "fetch_method": "pdf",
               "title": title, "date": d, "start": f"{d}T{s}:00" if s else None,
               "end": f"{d}T{e}:00" if e and s and e > s else None, "description": it["text"],
@@ -299,6 +380,10 @@ def fmsny_rows(text: str, pdf_url: str, a: date, b: date, repeating: bool = True
                 stats["seasonal_dropped"] = stats.get("seasonal_dropped", 0) + 1
                 continue
             d = dd.isoformat()
+            k = _key(d, venue, title)
+            if k in seen:
+                continue
+            seen.add(k)
             ev = {"source_event_id": f"fmsny|rep|{it['weekday']}|{it['ord_text'] or 'every'}|{title}|{d}"[:200],
                   "source_url": pdf_url, "fetch_method": "pdf", "title": title, "date": d,
                   "start": f"{d}T{s}:00" if s else None, "end": f"{d}T{e}:00" if e and s and e > s else None,

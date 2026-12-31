@@ -45,6 +45,9 @@ def night_of(start_utc: str | None) -> tuple[str | None, str | None]:
 
 
 def _hhmm(t: str | None) -> tuple[int, str] | None:
+    m24 = re.fullmatch(r"\s*([01]?\d|2[0-3]):([0-5]\d)\s*", t or "")
+    if m24:                                     # Squarespace's 24-hour time element ('21:00')
+        return int(m24.group(1)), m24.group(2)
     m = re.match(r"\s*(\d{1,2})(?::(\d\d))?\s*([ap])", (t or "").replace(".", ""), re.I)
     if not m:
         return None
