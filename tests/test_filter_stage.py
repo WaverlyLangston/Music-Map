@@ -130,3 +130,15 @@ def test_a_party_name_is_not_an_act():
     assert after_party_name("Hazzi: an evening of songs, Tagof", have).startswith("Hazzi")
     assert after_party_name("NYD: Ritual: Hazzi, Tagof", have) == "Hazzi, Tagof"
     assert after_party_name('NYE: "Fabulous Apocalypse" ft. Hazzi, Tagof', have) == "Hazzi, Tagof"
+
+
+def test_linkcheck_survives_an_empty_part_file(tmp_path, monkeypatch):
+    import pandas as pd
+    from musicmap.eventdisplay import actions as A
+    monkeypatch.setattr(A, "OUT", tmp_path); monkeypatch.setattr(A, "LC_DIR", tmp_path / "link_checks")
+    (tmp_path / "link_checks").mkdir()
+    pd.DataFrame([]).to_parquet(tmp_path / "link_checks" / "part_13_of_14.parquet")
+    pd.DataFrame([{"canon": "a", "outcome": "live"}]).to_parquet(tmp_path / "link_checks" / "part_01_of_12.parquet")
+    pd.DataFrame([{"canon": "a", "url": "https://a", "host": "a", "shard": 0}]).to_parquet(tmp_path / "link_targets.parquet")
+    A.linkcheck("linkcheck@0/6")                 # 'a' was opened before, so nothing is fetched and no empty file is left
+    assert not (tmp_path / "link_checks" / "part_00_of_06.parquet").exists()
