@@ -198,13 +198,15 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
     # performers
     if len(pf):
         f["perf_any"] = 1
-        lk = 0
+        lk = dl = 0
         for r in pf.itertuples():
             ev = r.link_evidence
             evs = list(ev) if ev is not None and not isinstance(ev, str) else []
             if (isinstance(r.purl, str) and PLATFORM_RX.search(r.purl)) or any(PLATFORM_RX.search(x) for x in evs):
                 lk += 1
+                dl += any(PLATFORM_RX.search(x) and "donyc.com" not in x for x in evs + ([r.purl] if isinstance(r.purl, str) else []))
         f["perf_link"] = min(3, lk)
+        f["dj_link"] = min(3, dl)         # for the DJ rule: DoNYC makes a page for every name it lists, so that one says nothing
         if lk:
             sig.append({"signal": f"{lk} performer(s) with music-platform link", "source": "performers",
                         "direction": "+"})
@@ -478,7 +480,7 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     # an RA listing with no billed act counts only at a room that mostly hosts DJ nights (2026-12-27: an antiques fair
     # at the Park Avenue Armory came in as an act-less RA listing)
     _named = f.get("perf_any") or f.get("perf_link") or f.get("venue_dj", 0) >= 0.5
-    if djish and (f.get("ra_club") or f.get("perf_link")) and _named and not THEME_PARTY_RX.search(_titles) \
+    if djish and (f.get("ra_club") or f.get("dj_link")) and _named and not THEME_PARTY_RX.search(_titles) \
             and not any(v in _vn for v in PARTY_PROMO_VENUES):
         f["dj_artistic"] = 1
     forced = None
@@ -487,7 +489,7 @@ def score_event(e, g, pf, matched, dfeat, rec) -> dict:
     if f.get("excl_karaoke") or f.get("excl_dueling") or f.get("excl_trivia"):
         p = min(p, T["likely_fit"] - 0.001)
         sig.insert(0, {"signal": "karaoke / dueling pianos / trivia named in the description", "source": "rule", "direction": "-"})
-    if (f.get("dj_presumed_alone") or f.get("dj_generic_alone")) and not (f.get("perf_link") or f.get("ld_music")
+    if (f.get("dj_presumed_alone") or f.get("dj_generic_alone")) and not (f.get("dj_link") or f.get("ld_music")
                                                                           or f.get("dj_artistic")):  # M5
         p, forced = min(p, 0.04), "out"
         sig.insert(0, {"signal": "DJ event without vinyl, composer or live evidence (out)", "source": "rule",
