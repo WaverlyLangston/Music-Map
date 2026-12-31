@@ -1,0 +1,71 @@
+{
+ "run_id": "52898803440",
+ "venue_id": "v_351185187144",
+ "name": "Hart Bar",
+ "window": [
+  "2026-12-27",
+  "2027-02-28"
+ ],
+ "last_date": "2027-02-28",
+ "offline": false,
+ "finished_at": "2026-12-31T04:11:43.211609+00:00",
+ "robots_disallowed_requests": 1,
+ "link_census": {
+  "pages": 1,
+  "pages_with_act_links": 1,
+  "act_link_kinds": {
+   "instagram.com": 521,
+   "spotify.com": 54,
+   "facebook.com": 42,
+   "linktr.ee": 22,
+   "soundcloud.com": 16,
+   "music.apple.com": 5,
+   "youtube.com": 5,
+   "youtu.be": 2
+  },
+  "flyer_like_images": 0,
+  "flyer_examples": []
+ },
+ "notes": null,
+ "robots_disallowed_obs_in_window": 57,
+ "robots_disallowed_urls": [
+  "https://calendar.google.com/calendar/ical/qhsrkjv5s7mb4vidjem575jvt4%40group.calendar.google.com/public/basic.ics"
+ ],
+ "observations": 2053,
+ "in_window": 57,
+ "per_source": [
+  {
+   "adapter": "ical",
+   "items": 2053,
+   "obs": 2053,
+   "in_window": 57,
+   "error": null
+  }
+ ],
+ "fill": {
+  "start_local": 0.825,
+  "doors_local": 0.719,
+  "price_min": 0.807,
+  "performers": 0.86,
+  "ticket_url": 0.333,
+  "event_url": 0.0,
+  "title": 1.0,
+  "description_len": 1.0,
+  "age_restriction": 0.018
+ },
+ "fingerprint": [
+  "eventbrite_widget",
+  "seetickets_widget",
+  "ticketweb_widget"
+ ],
+ "requests": 1,
+ "bytes": 1230616,
+ "seconds": 6.4,
+ "cache_hits": 0,
+ "robots_blocked": 0,
+ "statuses": {
+  "200": 1
+ },
+ "errors": [],
+ "health_flags": []
+}

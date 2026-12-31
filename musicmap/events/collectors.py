@@ -317,19 +317,48 @@ def songkick(ctx: EvCtx):
 
 
 # ---------------------------------------------------------------- JamBase --
-@source("jambase", "listing", url="https://www.jambase.com/concerts/us/new-york", tier="1",
-        method="jsonld (state concert list; NYC kept by address)")
+JAMBASE_LISTS = ["concerts-in-new-york-city-area"]     # five boroughs plus nearby towns, dropped later by address
+JAMBASE_MAX_PAGES = 90      # safety stop; the list had 77 pages in December 2026
+
+
+@source("jambase", "listing", url="https://www.jambase.com/concerts/us/new-york/concerts-in-new-york-city-area", tier="1",
+        method="jsonld (New York City area list, every page up to the window's end: /page/N; NYC kept by address)")
 def jambase(ctx: EvCtx):
+    """The list runs in date order, 40 shows a page. Later pages are /page/N (?page=N answers 404). A refusal (403,
+    429) ends the run there: what was read is kept and nothing else on the site is tried."""
     ctx.loc_required = True
-    for u in ("https://www.jambase.com/concerts/us/new-york/concerts-in-new-york-city-area",
-              "https://www.jambase.com/concerts/us/new-york"):
-        p = ctx.get(u, max_age_h=12)
-        for n in ld.events_in(p.body):
-            ev, perfs, venue = ld.to_ev(n, u)
-            ev["source_event_id"] = ev["source_url"]
-            ev["extras"]["list_page"] = u
-            ctx.add(ev, perfs, venue)
-    ctx.notes.append("only the first page of each list is served (?page=2 -> 404): NYC-area + NY-state lists, 40 shows each")
+    end = str(schema.WINDOW[1])
+    for slug in JAMBASE_LISTS:
+        base = f"https://www.jambase.com/concerts/us/new-york/{slug}"
+        prev, why = None, "page limit"
+        n_pages = 0
+        for page in range(1, JAMBASE_MAX_PAGES + 1):
+            if ctx.out_of_time():
+                why = "out of time"
+                break
+            u = base if page == 1 else f"{base}/page/{page}"
+            p = ctx.get(u, max_age_h=12, raise_blocked=(page == 1))
+            if not p.ok:
+                why = f"page {page} -> {p.status}"
+                ctx.status = "partial" if p.status in (401, 403, 429) else ctx.status
+                break
+            nodes = ld.events_in(p.body)
+            keys = {ld._t(n.get("url")) or str(n.get("name")) for n in nodes}
+            if not nodes or keys == prev:       # past the last page: nothing, or the last page again
+                why = "last page"
+                break
+            prev = keys
+            n_pages = page
+            for n in nodes:
+                ev, perfs, venue = ld.to_ev(n, u)
+                ev["source_event_id"] = ev["source_url"]
+                ev["extras"]["list_page"] = u
+                ctx.add(ev, perfs, venue)
+            days = [str(ld._t(n.get("startDate")) or "")[:10] for n in nodes]
+            if min((d for d in days if d), default="") > end:      # every show on this page is after the window
+                why = "window end"
+                break
+        ctx.notes.append(f"{slug}: {n_pages} pages, stopped at {why}")
 
 
 # ---------------------------------------------------------------- Club Free Time --

@@ -1,8 +1,8 @@
 # Bar LunAtico: /calendar is a JS calendar (API disallowed); /music has the event summary blocks (upcoming only)
 venue_id: v_f2e9032588bb
 name: Bar LunAtico
-config_version: 3
-status: built
+config_version: 4
+status: accepted
 min_interval: 2
 sources:
   - adapter: squarespace_events
@@ -14,4 +14,12 @@ sources:
     sets_from: [body]
     lineup_from: [body]
     price_from: [body]
+    lineup_comma: true      # "Hermon Mehari, trumpet" lines (2026-12-30)
+    sets_words: true        # "TWO SHOWS" / "TWO SEPARATE PERFORMANCES" nights
+    drop_performers: ^IYKYK$
 note: "v2: every December item from /api/open/GetItemsByMonth (robots-disallowed; flagged), event pages as before. Summary blocks list only the next ~15 nights, so past December nights survive only from earlier runs. Event pages (older template) give date/time via Event JSON-LD; TWO SETS 9PM & 10:15PM gives two rows; lineup from 'Name ~ Instrument' lines; price is the suggested-donation line. Event URL paths carry the creation date, not the show date."
+
+title_performers:      # only used when the page gives no lineup
+  sep: \s*\|\s*
+  patterns:
+  - ^(?P<headliner>[^|:]+?)\s+(?:Trio|Quartet|Quintet|Sextet)\s+ft\.\s+(?P<support>.+)$
