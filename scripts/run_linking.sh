@@ -12,3 +12,4 @@ python -m musicmap.genre assign    # performer, venue and event genres over ever
 python -m musicmap.core              # data/core/: the high-confidence venues, events, performers, rooms/aliases
 python -m musicmap.sources           # master source list with this run's per-process metrics
 python scripts/export_app_data.py   # app/public/data/app/app.json: everything the app shows (docs/app/data-contract.md)
+python scripts/compare_map.py       # PB1: live shows this rebuild takes away, with the reason; read before publishing
