@@ -206,6 +206,8 @@ def features(e, g, pf, matched, dfeat) -> tuple[dict, list[dict]]:
                 lk += 1
                 dl += any(PLATFORM_RX.search(x) and "donyc.com" not in x for x in evs + ([r.purl] if isinstance(r.purl, str) else []))
         f["perf_link"] = min(3, lk)
+        if lk and not dl and len(g) and "ticket_url" in g and g["ticket_url"].notna().any():
+            dl = 1                        # a named act on sale somewhere: a booking (YDG at SILO), not the bar's own DJ
         f["dj_link"] = min(3, dl)         # for the DJ rule: DoNYC makes a page for every name it lists, so that one says nothing
         if lk:
             sig.append({"signal": f"{lk} performer(s) with music-platform link", "source": "performers",

@@ -23,6 +23,7 @@ from musicmap.events.eventbrite_tags import ACT, of_category
 from musicmap.eventscope import text_tags
 
 HEAD = {"title", "category"}
+MUSIC_CALENDARS = {"songkick", "ohmyrockness", "nycnoise", "nycjazzrecord", "jambase"}
 ALWAYS = {"karaoke", "trivia", "dueling_pianos"}
 # "Musical" and "Opera" hold open mics and concerts as well as shows, so those filings alone set nothing aside
 EB_OUT = re.compile(r"^(M2_|M3_comedy$|M4_filed_as_(?!musical|opera)|M4_M6_|by_hand$)")
@@ -94,10 +95,10 @@ def listing_verdict(tags: list[dict]) -> dict | None:
     return None
 
 
-def silent(tags: list[dict]) -> bool:
+def silent(tags: list[dict], sure: bool = False) -> bool:
     """No live-music word, and a comedy mention or a bare DJ mention: this listing alone says nothing for or against a
     show that other listings describe."""
-    if any(t["tag"] == "theme_party" for t in tags):
+    if not sure and any(t["tag"] == "theme_party" for t in tags):
         return False
     return any(not t.get("live", True) and (t["tag"] == "dj_generic" or (t["tag"] == "comedy" and t.get("where") == "description"))
                for t in tags)
@@ -121,8 +122,10 @@ def decide(tags: list[list[dict]], sources: list[str]) -> tuple[list[bool], dict
         return [False] * len(tags), verd[0]
     # FT4: Eventbrite's filing decides only for shows no other site lists; beside others it stays as evidence
     keep = [v is None or (v["rule"] == "EB" and s != "venue_site") for v, s in zip(verd, sources)]
-    if any(k and not silent(t) for k, t in zip(keep, tags)):                 # FT6b
-        keep = [k and not silent(t) for k, t in zip(keep, tags)]
+    # two music calendars list the act: one seller's "open bar" title is a package around a concert (The Knocks)
+    sure = len({s for s, k in zip(sources, keep) if k and s in MUSIC_CALENDARS}) >= 2
+    if any(k and not silent(t, sure) for k, t in zip(keep, tags)):           # FT6b
+        keep = [k and not silent(t, sure) for k, t in zip(keep, tags)]
     return keep, None
 
 

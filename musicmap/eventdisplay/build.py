@@ -1351,7 +1351,9 @@ def main():
     tagl = [FL.tags_of(r) for r in obs.itertuples()]
     verd = FL.verdicts(obs, tagl)
     FL.log_frame(obs, tagl, verd).to_parquet(OUT / "filter_log.parquet", index=False)
-    music, dj = with_history(obs[[v is None for v in verd]])
+    # bare DJ mentions are left out too, as they were before they were collected: a room's share of music listings keeps
+    # its meaning and its 0.7 / 0.9 limits
+    music, dj = with_history(obs[[v is None and not FL.silent(t) for v, t in zip(verd, tagl)]])
     left = pd.Series([not FL.lends_nothing(v) for v in verd], index=obs.index)
     FIT.READER_DOUBT.clear()
     FIT.READER_DOUBT.update(obs.loc[[bool(v) and v["rule"] == "VF" for v in verd], "event_id"])
