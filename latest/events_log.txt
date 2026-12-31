@@ -1,56 +1,3 @@
-===== jazzreport =====
-{
- "status": "done",
- "runtime_s": 2,
- "notes": "",
- "stats": {
-  "requests": 1,
-  "api_rows": 1721,
-  "api_capped": false,
-  "api_rows_by_source": {
-   "bluenote": 86,
-   "smalls": 430,
-   "one-flight-up": 49,
-   "arthurs-tavern": 1,
-   "residencies": 139,
-   "roxy-bar": 95,
-   "ornithology": 35,
-   "jazz-nyc": 28,
-   "birdland": 130,
-   "close-up": 81,
-   "smoke": 94,
-   "st-mazie": 3,
-   "the-pocket": 56,
-   "jalc": 81,
-   "django": 56,
-   "village-vanguard": 27,
-   "bar-lunatico": 1,
-   "winnies": 16,
-   "zinc-bar": 57,
-   "cafe-carlyle": 21,
-   "bar-bayeux": 29,
-   "birds": 8,
-   "nycjr": 88,
-   "peck-slip-social": 9,
-   "kato-sake-works": 14,
-   "club-room": 18,
-   "ibeam": 5,
-   "lowlands": 2,
-   "flatiron": 2,
-   "downtown-music-gallery": 9,
-   "pangea": 3,
-   "the-stone": 17,
-   "jazz-gallery": 23,
-   "freddys": 6,
-   "soup-and-sound": 2
-  },
-  "skipped_nycjr_copy": 88,
-  "seen": 1630,
-  "kept": 1630,
-  "scope_keep": 1459,
-  "scope_borderline": 171
- }
-}
 ===== keyedup =====
 {
  "status": "done",
@@ -447,15 +394,68 @@ Got invalid hex string: Odd-length string (b'1DF29')
 Got invalid hex string: Odd-length string (b'1DF2A')
 {
  "status": "done",
- "runtime_s": 1,
+ "runtime_s": 2,
  "notes": "",
  "stats": {
   "requests": 1,
   "issues": [
    "https://folkmusicny.org/wp-content/uploads/2026/12/FMS2026-12.pdf"
   ],
-  "seen": 208,
-  "kept": 208,
-  "scope_keep": 208
+  "seen": 215,
+  "kept": 215,
+  "scope_keep": 215
+ }
+}
+===== jazzreport =====
+{
+ "status": "done",
+ "runtime_s": 4,
+ "notes": "",
+ "stats": {
+  "requests": 1,
+  "api_rows": 1721,
+  "api_capped": false,
+  "api_rows_by_source": {
+   "bluenote": 86,
+   "smalls": 430,
+   "one-flight-up": 49,
+   "arthurs-tavern": 1,
+   "residencies": 139,
+   "roxy-bar": 95,
+   "ornithology": 35,
+   "jazz-nyc": 28,
+   "birdland": 130,
+   "close-up": 81,
+   "smoke": 94,
+   "st-mazie": 3,
+   "the-pocket": 56,
+   "jalc": 81,
+   "django": 56,
+   "village-vanguard": 27,
+   "bar-lunatico": 1,
+   "winnies": 16,
+   "zinc-bar": 57,
+   "cafe-carlyle": 21,
+   "bar-bayeux": 29,
+   "birds": 8,
+   "nycjr": 88,
+   "peck-slip-social": 9,
+   "kato-sake-works": 14,
+   "club-room": 18,
+   "ibeam": 5,
+   "lowlands": 2,
+   "flatiron": 2,
+   "downtown-music-gallery": 9,
+   "pangea": 3,
+   "the-stone": 17,
+   "jazz-gallery": 23,
+   "freddys": 6,
+   "soup-and-sound": 2
+  },
+  "skipped_nycjr_copy": 88,
+  "seen": 1630,
+  "kept": 1630,
+  "scope_keep": 1459,
+  "scope_borderline": 171
  }
 }
