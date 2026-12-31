@@ -37,3 +37,8 @@ Old flow for comparison: the same new listings without the ones the old rules dr
   (listings collected before the tags have no tag column); fixed. 38 live shows (Brooklyn Music Kitchen) are missing from the test because eventbrite_api needs two 5 h passes and the test ran one: run the second before these listings go live.
 - 09:58 ET: FINISHED. `filters-ready` rebuilds on main's present listings (20 gained, 0 lost after the DJ Tara fix); with lost-shows added 4,839 shows, 0 lost. Report: test-report.md.
 - 10:40 ET: main moved (lost shows live); `filters-ready` brought up to it and rebuilt in full on the live listings: 4,585 -> 4,597, 0 lost.
+
+## Step 2: the overnight listings (Waverly said yes, 2026-12-31 17:25 ET)
+- 17:33 ET: code live on main (e9659c93, 4,597 shows). This branch = main + the overnight listings. eventbrite_api continuing from its checkpoint (442 of 1,010 organizers done): run 53048286517, ends about 23:15 ET at the latest.
+  next: if organizers are left in data/events/checkpoints/eventbrite_api.json, run `scripts/run_events.sh eventbrite_api` again; then `geocode+summary`; targets of unopened links, linkcheck, descscore; take lock-rebuild; emit, eventdedupe_all.sh 4,
+  eventdisplay_all.sh, run_linking.sh; python scripts/compare_map.py origin/main (PB1), read every loss and gain; app tests. Push only to this branch. Show Waverly the comparison; nothing goes live without her yes.
