@@ -65,6 +65,21 @@ def own_calendar_silent(P: pd.DataFrame, n_src: dict) -> set:
     return {r.event_id for r in x.itertuples() if n_src.get(r.event_id, 1) == 1 and own.at[r.venue_id, "min"] <= r.date <= own.at[r.venue_id, "max"]}
 
 
+def off_by_an_hour(P: pd.DataFrame) -> set:
+    """VS8c: a listing no venue-site observation backs, up to an hour from the venue's own listing that night and with an act in
+    common, is the same show with doors or a rounded time given as the start. The venue's own listing stays."""
+    from ..eventdisplay.single_shows import acts, minutes, shares
+    own: dict[tuple, list] = {}
+    for r in P[P._vs & P.start.notna()].itertuples():
+        own.setdefault((r.venue_id, r.date), []).append((minutes(r.start), acts(r.performers)))
+    out = set()
+    for r in P[~P._vs & P.start.notna()].itertuples():
+        t, a = minutes(r.start), acts(r.performers)
+        if t is not None and any(m is not None and abs(m - t) <= 60 and shares(a, b) for m, b in own.get((r.venue_id, r.date), [])):
+            out.add(r.event_id)
+    return out
+
+
 def build(t=None):
     t = t or M.thresholds()
     ev = pd.read_parquet(WORK / "events.parquet")
@@ -116,6 +131,9 @@ def build(t=None):
     slot = P[P._vs].groupby(["venue_id", "date", "start"]).size()
     sup = P[~P._vs & P.set_index(["venue_id", "date", "start"]).index.isin(slot.index)
             & P.start.notna()]
+    off = off_by_an_hour(P)
+    print(f"VS8c: {len(off)} listings within an hour of the venue's own listing of the same act")
+    sup = pd.concat([sup, P[P.event_id.isin(off - set(sup.event_id))]])
     untimed = own_calendar_silent(P, dict(eo.assign(s=eo.source.str.replace("_dir$", "", regex=True)).groupby("event_id").s.nunique()))
     print(f"VS8b: {len(untimed)} untimed single-source listings at venues whose own calendar covers that night without them")
     sup = pd.concat([sup, P[P.event_id.isin(untimed)]])

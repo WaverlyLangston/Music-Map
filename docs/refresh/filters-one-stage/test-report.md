@@ -1,6 +1,6 @@
 # One filter stage: overnight test on a real collection (2026-12-31)
 
-**Not live.** 13 event sources and 118 venue sites were collected again with the new code on `refresh-filters-test`. JamBase and TicketWeb kept their old rows. Addresses, links and
+**The code went live on 2026-12-31 (Waverly); the listings collected overnight are not live.** 13 event sources and 118 venue sites were collected again with the new code on `refresh-filters-test`. JamBase and TicketWeb kept their old rows. Addresses, links and
 descriptions were then checked as in a normal refresh. Current `main`'s code ("old") and the new code were run on the same listings; "old" was given only what its rules would have kept.
 
 | Dec 31 to Feb 28 | Old code | New code |
