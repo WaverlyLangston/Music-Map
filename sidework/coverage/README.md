@@ -30,8 +30,9 @@ in `checks/*_overlap.csv`. Time agreement = for shows we already hold, the draft
 | Barzakh Café | existing `viewcy` | 16 | 16 | 16/16 research rows found; two runs identical |
 
 ### Open points for Waverly
-- jazz.report publishes no reuse terms (API page: "Free, read-only JSON ... Please be gentle"). The `nycjr` rows (a
-  copy of the NYC Jazz Record, which we read directly) are skipped so they don't count as a second source.
+- jazz.report publishes no reuse terms (API page: "Free, read-only JSON ... Please be gentle"). Waverly 2026-12-31:
+  reuse its listings. Keep it to one request a run. The `nycjr` rows (a copy of the NYC Jazz Record, which we read
+  directly) are skipped so they don't count as a second source.
 - Green Room 42 and Radegast: browser reads, Waverly 2026-12-31. VenueTix's copied-Origin route stays off.
 - jazz.report's generic nightly rows (its `residencies` source: Bemelmans, Tomi Jazz, Five Spot, Cellar Dog, Bill's
   Place; 139 to 143 rows a day) are left out of this draft since 2026-12-31 and go to the repeat-nights system
