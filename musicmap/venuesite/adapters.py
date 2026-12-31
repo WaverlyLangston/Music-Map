@@ -26,7 +26,7 @@ from ..events import ld
 from ..fetch import Fetcher
 from .settings import PRIVATE, WINDOW_END, WINDOW_START
 
-ADAPTER_VERSIONS = {"tw_wp": 2, "jsonld": 2, "tribe": 1, "squarespace": 1, "ical": 1, "html": 1}
+ADAPTER_VERSIONS = {"tw_wp": 2, "jsonld": 2, "tribe": 1, "squarespace": 1, "ical": 2, "html": 1}
 
 
 VERIFY_RX = re.compile(r"being verified|one moment, please|checking your browser|verify(?:ing)? (?:that )?you are (?:a )?human|"
@@ -422,6 +422,21 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
                         r"no cover|\$", pl, re.I) else pl
                     if re.search(r"\bno cover\b", pl, re.I) and not re.search(r"\$\s?\d", pl):
                         it["free"] = True
+        if cfg.get("lineup_slots"):       # opt-in (2026-12-30, Hart Bar): acts with their set times in the description
+            from .plat.slots import bill, timed_lineup
+            from .plat.squarespace_events import html_lines
+            for it in got:
+                acts, first, doors = timed_lineup(html_lines(re.sub(r"\n", "<br>", it.get("description") or "")))
+                st = it.get("start") or ""
+                if acts:
+                    it["performers"], it["billing_rule"] = bill(acts, it.get("title")), False
+                    # the event's own time is the doors; the first act's time is the start (within 3 h after it)
+                    if "T" in st:
+                        h0 = int(st[11:13]) * 60 + int(st[14:16])
+                        gap = (int(first[:2]) * 60 + int(first[3:]) - h0) % 1440
+                        if 0 < gap <= 180:
+                            it["doors"], it["start"] = st, st[:11] + first + ":00"
+                            it["extras"] = {**(it.get("extras") or {}), "calendar_start": st[11:16]}
         items += got
     return items
 

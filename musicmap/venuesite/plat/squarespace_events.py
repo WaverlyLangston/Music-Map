@@ -32,7 +32,7 @@ from bs4 import BeautifulSoup, NavigableString
 from ..extract import parse_start, times_in
 from ..settings import WINDOW_END, WINDOW_START
 
-VERSION = 18
+VERSION = 19   # v19 (2026-12-30): opt-in lineup_comma, sets_words (Bar LunAtico)
 
 TICKET_HOSTS = {"ovationtix": "ovationtix", "eventbrite": "eventbrite", "dice.fm": "dice", "tixr": "tixr",
                 "ticketweb": "ticketweb", "etix": "etix", "seetickets": "seetickets", "ticketmaster": "ticketmaster",
@@ -323,6 +323,37 @@ def label_lineup(lines: list[str]) -> list[dict]:
     return out
 
 
+def comma_lineup(lines: list[str]) -> list[dict]:
+    """Config lineup_comma (Bar LunAtico): a block of 'Name, instrument' lines, at least 3 in a row counting
+    placeholders ('TBD, saxophone'), which are left out. Else []."""
+    best, run = [], []
+    for ln in [*lines, ""]:
+        m = re.match(r"^([^,]{2,48}),\s*([^,]{2,30}(?:,\s*[^,]{2,30})?)$", ln.strip().strip("*").strip())
+        n = _clean_name(m.group(1)) if m else ""
+        if m and re.fullmatch(rf"(?:{INSTR}|\s|&|,|and|/)+", m.group(2).strip(), re.I) and (_is_name(n) or PLACEHOLDER_RX.match(n)):
+            run.append((n, m.group(2).strip()))
+        else:
+            best, run = (run if len(run) > len(best) else best), []
+    return [{"name": n, "instrument": i} for n, i in best if not PLACEHOLDER_RX.match(n)] if len(best) >= 3 else []
+
+
+def find_shows(lines: list[str]) -> tuple[list[str], str | None]:
+    """Config sets_words (Bar LunAtico): 'TWO SHOWS' / 'TWO SEPARATE PERFORMANCES' and its times on the same or the
+    next line. A doors line ('7PM & 10PM DOORS') is never read as set times."""
+    L = [x.strip(" *") for x in lines if x.strip(" *")]
+    for i, ln in enumerate(L):
+        if re.search(r"\btwo\s+(?:separate\s+)?(?:shows?|performances?|sets?)\b", ln, re.I):
+            for t in (ln, L[i + 1] if i + 1 < len(L) else ""):
+                if re.search(r"\bdoors?\b", t, re.I):
+                    t = re.split(r"[(,;]\s*(?=[^(,;]*\bdoors?\b)", t, flags=re.I)[0]
+                    if re.search(r"\bdoors?\b", t, re.I):
+                        continue
+                got = find_sets([t], need_word=False)
+                if got[0]:
+                    return got
+    return [], None
+
+
 def handle_lineup(lines: list[str]) -> list[dict]:
     """v12 (config lineup_handles): a lineup written as lines of 'Band Name @handle' (Starr Bar). Each name is
     Title Case and directly followed by its @handle; a line may hold several. At least 3 names, else []."""
@@ -544,6 +575,8 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
         sets, sets_raw = find_sets(src.get(f, []), need_word=(f != "title"))
         if sets:
             break
+    if not sets and cfg.get("sets_words"):
+        sets, sets_raw = find_shows(body_lines or ex_lines)
     start = _to_time(ev["times"][0]) if ev.get("times") else None
     end = _to_time(ev["times"][-1]) if len(ev.get("times") or []) > 1 else None
     perfs = []
@@ -553,6 +586,8 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
             break
     if not perfs and cfg.get("lineup_handles"):
         perfs = handle_lineup(body_lines or ex_lines)
+    if not perfs and cfg.get("lineup_comma"):
+        perfs = comma_lineup(body_lines or ex_lines)
     labeled = False
     if not perfs and cfg.get("lineup_labels"):
         perfs = label_lineup(body_lines or ex_lines)

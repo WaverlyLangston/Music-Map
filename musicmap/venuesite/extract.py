@@ -154,6 +154,8 @@ def title_split(title: str | None, spec: dict | None) -> list[dict]:
     if not m:
         return []
     sep = spec.get("sep", r"\s*(?:,|&|\band\b|\+)\s*")
+    if spec.get("slash_wins") and "/" in title:      # 'A / Thank You, B / C + The D': only the slashes separate acts
+        sep = r"\s*/\s*"
     out = []
     for role in ("host", "headliner", "support"):
         g = m.groupdict().get(role)
