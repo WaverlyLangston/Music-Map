@@ -36,7 +36,7 @@ def hhmm(mins: int) -> str:
 
 def timed_lineup(lines: list[str]) -> tuple[list[dict], str | None, str | None]:
     """-> (acts in the listed order, first act's 'HH:MM', doors 'HH:MM')."""
-    acts, first, doors = [], None, None
+    acts, first, doors, prev = [], None, None, None
     for ln in lines:
         ln = re.sub(r"[\s\xa0]+", " ", ln).strip()
         if DOORS_RX.search(ln):
@@ -49,6 +49,9 @@ def timed_lineup(lines: list[str]) -> tuple[list[dict], str | None, str | None]:
         if not m:
             continue
         mins, act = minutes(m.group("t")), m.group("act").strip()
+        if mins is not None and prev is not None and mins < min(prev, 360) and not re.search(r"[ap]\.?m", m.group("t"), re.I):
+            mins += 720                       # a bare '1:15' after '11:15' is past midnight
+        prev = mins if mins is not None else prev
         h = HANDLE_RX.search(act)
         name = act[:h.start()] if h else act
         name = re.sub(r"\((?:[^)]*)\)?\s*$", "", name).strip(" -–—:;,.*(")
