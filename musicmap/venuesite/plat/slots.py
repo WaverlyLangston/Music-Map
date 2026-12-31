@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import re
 
-T = r"\d{1,2}(?::?\d{2})?\s*(?:[ap]\.?m\.?)?"
+T = r"\d{1,2}(?::?\d{2})?(?!\d)\s*(?:[ap]\.?m\.?)?"
 SLOT_RX = re.compile(rf"^\s*(?P<t>{T})(?:\s*[-–—]\s*(?P<t2>{T})(?=\s*[-–—:]|\s+\D))?\s*(?:[-–—:]+\s*)?(?P<act>\D.*)$", re.I)
 DOORS_RX = re.compile(r"\bdoors?\b", re.I)
 NOT_ACT = re.compile(r"\b(?:doors?|pending|tb[ad]|tba|will update|closing|intermission|change ?over|soundcheck|music starts?|"
@@ -40,6 +40,7 @@ def timed_lineup(lines: list[str]) -> tuple[list[dict], str | None, str | None]:
     for ln in lines:
         ln = re.sub(r"[\s\xa0]+", " ", ln).strip()
         if DOORS_RX.search(ln):
+            ln = re.sub(r"\bmidnight\b", "12am", ln, flags=re.I)
             m = re.search(T, ln, re.I)
             if m and doors is None and not re.search(r"\$", ln[:m.start()]):
                 d = minutes(m.group(0))
@@ -64,8 +65,64 @@ def timed_lineup(lines: list[str]) -> tuple[list[dict], str | None, str | None]:
         acts.append({"name": name, "name_basis": "running_order",
                      **({"links": {"instagram": "https://www.instagram.com/" + (h.group(1) or h.group(2)).strip(".") + "/"}} if h else {})})
     if len(acts) < 2:
-        return [], None, doors
+        return [], (hhmm(first) if first is not None else None), doors
     return acts, hhmm(first), doors
+
+
+def named_block(lines: list[str], title: str | None) -> list[dict]:
+    """Acts listed one a line without times: after 'Sounds by:' / 'Music by:' / 'Live Music Featuring:'; or lines that
+    carry an @handle ('Paint Horse: @paint.horse', 'Golder @golder_nyc') with any bare name between them; or a block that
+    repeats the title's act and goes on ('Old Table', 'Hoca', 'Christ Devil'). At least two, else nothing."""
+    L = [re.sub(r"[\s\xa0]+", " ", x).strip() for x in lines]
+    L = [x for x in L if x]
+
+    def act(x):
+        h = HANDLE_RX.search(x)
+        n = re.sub(r"\([^)]*\)?\s*$", "", x[:h.start()] if h else x).strip(" -–—:;,.*(!")
+        if not n or len(n) > 40 or len(n.split()) > 6 or re.search(r"\d{1,2}\s*(?::\d\d|[ap]m)|\$|https?:|[?]|\.\s", x) or NOT_ACT.search(n) or not re.search(r"\w", n):
+            return None
+        return {"name": n, "name_basis": "lineup_block",
+                **({"links": {"instagram": "https://www.instagram.com/" + (h.group(1) or h.group(2)).strip(".") + "/"}} if h else {})}
+
+    def block(start):
+        out = []
+        for x in L[start:]:
+            a = act(x)
+            if not a:
+                break
+            if a["name"].lower() not in [o["name"].lower() for o in out]:
+                out.append(a)
+        return out if len(out) >= 2 else []
+    for i, x in enumerate(L):
+        if re.fullmatch(r"(?:sounds|music)\s+by\s*:?|(?:live music\s+)?featuring\s*:?", x, re.I):
+            got = block(i + 1)
+            if got:
+                return got
+    hs = [i for i, x in enumerate(L) if HANDLE_RX.search(x) and act(x)]
+    if len(hs) >= 2:
+        got = [act(x) for x in L[hs[0]:hs[-1] + 1]]
+        if all(got):
+            return got
+    t = (title or "").strip().lower()
+    for i, x in enumerate(L):
+        if i and t and x.lower() == t:
+            got = block(i)
+            if len(got) >= 3:
+                return got
+    return []
+
+
+def text_price(lines: list[str]) -> str | None:
+    """Prices written without a dollar sign ('10 presale / 15 at the door', '10 dollars') or as 'Donation'."""
+    for ln in lines:
+        ln = ln.strip()
+        if re.fullmatch(r"(?:suggested\s+)?donation", ln, re.I):
+            return ln
+        if re.fullmatch(r"\d{1,3}\s*dollars?", ln, re.I):
+            return "$" + re.match(r"\d+", ln).group(0)
+        if re.fullmatch(r"\d{1,3}\s*(?:presale|adv(?:ance)?)\s*/?\s*\d{1,3}\s*(?:at\s+(?:the\s+)?)?doors?", ln, re.I):
+            return re.sub(r"\d+", lambda m: "$" + m.group(0), ln)
+    return None
 
 
 def bill(acts: list[dict], title: str | None) -> list[dict]:

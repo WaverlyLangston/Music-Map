@@ -116,5 +116,54 @@ def test_review_of_the_first_run():
     assert split("v_351185187144", "Celebrating 30 Years of Elliott Smith's Either/Or") == []
     e = "v_eb0c184e86fe"
     assert [x[0] for x in split(e, "Talon (EP Release Party), Stupid Lucky, Mareko and the Slore")] == ["Talon", "Stupid Lucky", "Mareko and the Slore"]
-    assert split(e, 'hellotones "El Hijo de PueblaYork" - Gio Sandz, Marvelito') == [] and split(e, "Marian Hill ACT TWO: THE TOUR, Terror Jr") == []
-    assert [x[0] for x in split("v_f2e9032588bb", "Seth Trachy Quartet ft. Gabriel Guerrero | Jay Sawyer | Tim Norton")] == ["Seth Trachy Quartet", "Gabriel Guerrero", "Jay Sawyer", "Tim Norton"]
+    assert [x[0] for x in split(e, 'hellotones "El Hijo de PueblaYork" - Gio Sandz, Marvelito')] == ["hellotones", "Gio Sandz", "Marvelito"]
+    assert split(e, "Marian Hill ACT TWO: THE TOUR, Terror Jr") == []
+    assert [x[0] for x in split("v_f2e9032588bb", "Seth Trachy Quartet ft. Gabriel Guerrero | Jay Sawyer | Tim Norton")] == ["Seth Trachy", "Gabriel Guerrero", "Jay Sawyer", "Tim Norton"]
+
+
+def _ical(title, desc, start="20270108T003000Z"):
+    from types import SimpleNamespace as NS
+    ics = f"BEGIN:VCALENDAR\nBEGIN:VEVENT\nDTSTART:{start}\nUID:x\nSUMMARY:{title}\nDESCRIPTION:{desc}\nEND:VEVENT\nEND:VCALENDAR"
+    return AD.ical(NS(get=lambda u: NS(ok=True, body=ics, url=u, fetched_at=None)), {"urls": ["https://x/basic.ics"], "lineup_slots": True, "price_from_description": True})[0]
+
+
+def test_checker_findings_hart_bar():
+    it = _ical("Big Rip", "$10<br>doors 730pm<br>Music by:<br>Big Rip @ bigripnyc<br>Billygoat @ billygoatsounds<br>Hit<br>Hortense Lite @ hortense_nyc")
+    assert it["start"] is None and it["date"] == "2027-01-07" and it["doors"] == "2027-01-07T19:30:00"          # doors only: no start claimed
+    assert names(it["performers"]) == ["Big Rip", "Billygoat", "Hit", "Hortense Lite"]
+    it = _ical("Paint Horse tape release show", "$12<br>730pm DOORS<br>Paint Horse: @paint.horse<br>Druga Duga: @drugaduga<br>The Pixies 2: @braincologne")
+    assert names(it["performers"]) == ["Paint Horse", "Druga Duga", "The Pixies 2"]
+    it = _ical("Old Table", "Old Table<br>10 dollars<br>Old Table<br>Hoca<br>Christ Devil<br>No Flowerama")
+    assert names(it["performers"]) == ["Old Table", "Hoca", "Christ Devil", "No Flowerama"] and it["price_text"] == "$10"
+    it = _ical("We're All Weird Here", "$13<br>Doors at 7:30PM<br>8pm Dope Clara<br>9 Sasha Paris Carter", "20270126T233000Z")
+    assert it["doors"] == "2027-01-26T19:30:00" and it["start"] == "2027-01-26T20:00:00"                        # the text beats the calendar's 6:30
+    it = _ical("Jayla", "10 presale / 15 at the door<br>6pm doors<br>Sounds by:<br>Jayla<br>Cece Keating<br>& MORE TBA!<br>https://www.eventbrite.com/e/jayla-tickets-2007756542867", "20270103T230000Z")
+    assert it["price_text"] == "$10 presale / $15 at the door" and it["ticket_platform"] == "eventbrite" and names(it["performers"]) == ["Jayla", "Cece Keating"]
+    assert _ical("Next To You", "10-3AM in the Upstairs cabin bar area", "20270117T033000Z")["start"] == "2027-01-16T22:00:00"
+    assert _ical("Farewell", "Suggested donation $10<br>7pm DOORS<br>7:30 pm - A Band<br>8:30 pm - B Band", "20270111T000000Z")["price_text"] == "Suggested donation $10"
+    assert "performers" not in _ical("Warm Leatherette", "My Darx, its the roll call for Warm Leatherette! No requests until you brought us a shot.")
+
+
+def test_checker_findings_lunatico():
+    got = comma_lineup(["Xiomara Laugart-Vocals", "Axel Tosca -Musical Director & Pianist", "Felipe Fournier-Drums", "Panagiotis Andreou -Bass"])
+    assert {"Xiomara Laugart", "Felipe Fournier", "Panagiotis Andreou"} <= set(names(got))
+    assert names(comma_lineup(["“Moist” Paula Henderson ~ Baritone Sax", "Brian Richburg Jr. ~ Drums", "Steven Bernstein - slide trumpet"])) == ["“Moist” Paula Henderson", "Brian Richburg Jr.", "Steven Bernstein"]
+    assert find_shows(["NEW YEAR'S EVE", "8PM SHOW (7PM DOORS)", "11PM SHOW (10PM DOORS)"])[0] == ["20:00", "23:00"]
+
+
+def test_checker_findings_elsewhere():
+    e = "v_eb0c184e86fe"
+    n = lambda t: [x[0] for x in split(e, t)]  # noqa: E731
+    assert n("4 Year Anniversary BIAS: CAM GIRL, KA WAI, NARI, OOMFCON") == ["CAM GIRL", "KA WAI", "NARI", "OOMFCON"]
+    assert n("Elsewhere New Year's Eve: San Pacho, Ben Miller, MARTA, Soraya + more") == ["San Pacho", "Ben Miller", "MARTA", "Soraya"]
+    assert n("Armana Khan & Friends w/ Amarji King, SRI, 444 + Spiral Sisters") == ["Armana Khan", "Amarji King", "SRI", "444", "Spiral Sisters"]
+    assert n("Conrad Taylor, Flash Gea, BKG: SANGARANG, DIANTORO, JAXX B2B MILES GREY") == ["Conrad Taylor", "Flash Gea", "SANGARANG", "DIANTORO", "JAXX B2B MILES GREY"]
+    assert n("Club Paraíso: Rave Del Mundo") == []
+
+
+def test_all_ages_in_a_bio_is_not_an_age_policy():
+    from musicmap.venuesite.extract import build
+    kw = dict(venue_id="v", run_id="r", fetched_at="", tier=2, adapter="a", adapter_version=1, config_version=1, url_role="venue_calendar")
+    it = {"title": "Quartet", "start": "2027-01-25T21:00:00", "source_url": "u"}
+    assert not build([{**it, "description": "They teach students of all ages."}], **kw)[0][0]["age_restriction"]
+    assert build([{**it, "description": "All ages welcome."}], **kw)[0][0]["age_restriction"]

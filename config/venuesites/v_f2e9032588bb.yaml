@@ -22,4 +22,4 @@ note: "v2: every December item from /api/open/GetItemsByMonth (robots-disallowed
 title_performers:      # only used when the page gives no lineup
   sep: \s*\|\s*
   patterns:
-  - ^(?P<headliner>[^|:]+?\b(?:Trio|Quartet|Quintet|Sextet))\s+ft\.\s+(?P<support>.+)$
+  - ^(?P<headliner>[^|:]+?)\s+(?:Trio|Quartet|Quintet|Sextet)\s+ft\.\s+(?P<support>.+)$

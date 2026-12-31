@@ -418,7 +418,7 @@ def build(items: list[dict], *, venue_id: str, run_id: str, fetched_at: str, tie
         status, status_raw = norm_status(it.get("status_text"), it.get("title") if re.search(
             r"\b(cancel+ed|postponed|sold out)\b", it.get("title") or "", re.I) else None)
         age_raw = it.get("age_text")
-        m = AGE_RX.search(age_raw or "") or AGE_RX.search(desc or "")
+        m = AGE_RX.search(age_raw or "") or AGE_RX.search(re.sub(r"\b(?:of|for|to)\s+all\s+ages\b", " ", desc or "", flags=re.I))
         room = it.get("room")
         vid = (rooms or {}).get(room, venue_id) if room else venue_id
         # reservation links (Resy, OpenTable, Tock, SevenRooms) are not ticket links: kept in extras (contract v1.1)

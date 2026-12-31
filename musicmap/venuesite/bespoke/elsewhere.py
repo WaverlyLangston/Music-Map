@@ -52,6 +52,20 @@ def items_from(events: list[dict], page_url: str, fetched_at: str | None = None)
     return out
 
 
+def find_key(d, key):
+    """First non-empty list under `key` anywhere in the page data."""
+    if isinstance(d, dict):
+        if isinstance(d.get(key), list) and d[key]:
+            return d[key]
+        d = list(d.values())
+    if isinstance(d, list):
+        for x in d:
+            got = find_key(x, key)
+            if got:
+                return got
+    return None
+
+
 def collect(ctx, cfg: dict) -> list[dict]:
     items = []
     for page in range(1, MAX_PAGES + 1):
@@ -63,4 +77,12 @@ def collect(ctx, cfg: dict) -> list[dict]:
         items += items_from(evs, p.url, p.fetched_at)
         if not evs or not more or min(e.get("start_date") or "" for e in evs)[:10] > WINDOW_END.isoformat():
             break
+    for it in items:                       # event pages: ticket tiers with their prices
+        if it["date"] > WINDOW_END.isoformat():
+            continue
+        p = ctx.get(it["event_url"])
+        m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', p.body or "", re.S) if p.ok else None
+        tk = find_key(json.loads(m.group(1)), "tickets") if m else None
+        if tk:
+            it["extras"]["tickets"] = json.dumps(tk)[:900]
     return items

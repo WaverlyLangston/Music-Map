@@ -423,21 +423,46 @@ def ical(ctx: Ctx, cfg: dict) -> list[dict]:
                     if re.search(r"\bno cover\b", pl, re.I) and not re.search(r"\$\s?\d", pl):
                         it["free"] = True
         if cfg.get("lineup_slots"):       # opt-in (2026-12-30, Hart Bar): acts with their set times in the description
-            from .plat.slots import bill, timed_lineup
-            from .plat.squarespace_events import html_lines
+            from .plat.slots import bill, named_block, text_price, timed_lineup
+            from .plat.squarespace_events import TICKET_HOSTS, html_lines
             for it in got:
-                acts, first, doors = timed_lineup(html_lines(re.sub(r"\n", "<br>", it.get("description") or "")))
-                st = it.get("start") or ""
+                html = re.sub(r"\n", "<br>", it.get("description") or "")
+                lines = html_lines(html)
+                acts, first, doors = timed_lineup(lines)
+                acts = acts or named_block(lines, it.get("title"))
                 if acts:
                     it["performers"], it["billing_rule"] = bill(acts, it.get("title")), False
-                    # the event's own time is the doors; the first act's time is the start (within 3 h after it)
-                    if "T" in st:
-                        h0 = int(st[11:13]) * 60 + int(st[14:16])
-                        gap = (int(first[:2]) * 60 + int(first[3:]) - h0) % 1440
-                        if 0 < gap <= 180:
+                st = it.get("start") or ""
+                if "T" in st:
+                    cal = datetime.fromisoformat(st)
+
+                    def near(t, lo=-90, hi=240):      # 'HH:MM' -> the moment closest to the calendar's time
+                        gap = (int(t[:2]) * 60 + int(t[3:]) - cal.hour * 60 - cal.minute + 720) % 1440 - 720
+                        return (cal + timedelta(minutes=gap)).strftime("%Y-%m-%dT%H:%M:%S") if lo <= gap <= hi else None
+                    span = next((m for m in (re.match(r"(\d{1,2})\s*[-–]\s*\d{1,2}\s*am\b", x, re.I) for x in lines) if m), None)
+                    d, f = near(doors) if doors else None, near(first) if first else None
+                    if d:
+                        it["doors"] = d
+                    if f:                              # the first act's time is the start; without a doors line the
+                        it["start"] = f                # calendar's own earlier time is the doors
+                        if not d and f > st:
                             it["doors"] = st
-                            it["start"] = (datetime.fromisoformat(st) + timedelta(minutes=gap)).strftime("%Y-%m-%dT%H:%M:%S")
-                            it["extras"] = {**(it.get("extras") or {}), "calendar_start": st[11:16]}
+                    elif d:                            # only the doors are known: no start is claimed
+                        night = (datetime.fromisoformat(d) - timedelta(hours=6)).date().isoformat()
+                        it["start"], it["date"] = None, night
+                    elif span and int(span.group(1)) >= 8 and near(f"{int(span.group(1)) + 12:02d}:00" if int(span.group(1)) < 12 else "00:00"):
+                        it["start"] = near(f"{int(span.group(1)) + 12:02d}:00" if int(span.group(1)) < 12 else "00:00")
+                    it["extras"] = {**(it.get("extras") or {}), "calendar_start": st[11:16]}
+                if not it.get("price_text"):
+                    it["price_text"] = text_price(lines)
+                elif re.search(r"suggested donation", " ".join(lines), re.I) and "donation" not in it["price_text"].lower():
+                    it["price_text"] = "Suggested donation " + it["price_text"]
+                for u in re.findall(r"https?://[^\s\"'<>]+", html):
+                    plat = next((v for k, v in TICKET_HOSTS.items() if k in u), None) or ("partiful" if "partiful.com" in u else None) or (
+                        "dice" if "link.dice.fm" in u else None)
+                    if plat:
+                        it["ticket_url"], it["ticket_platform"] = u.rstrip(").,"), plat
+                        break
         items += got
     return items
 

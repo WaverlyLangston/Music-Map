@@ -18,11 +18,12 @@ note: 'Squarespace site whose /shows page embeds a public Google Calendar; read 
 title_performers:
   slash_wins: true
   patterns:
+  - ^nye with (?P<headliner>.+)$
   - ^(?:tealeaf presents|collective scream presents|friendship quest presents|a punk island benefit|resonance nyd):\s*(?P<headliner>[^/]+?)\s*/\s*(?P<support>.+)$
   - ^the well presents\s+-\s+(?P<headliner>[^,]+?),\s*(?P<support>.+)$
   - ^(?P<headliner>[^,+/]+?)(?:\s+show)?\s+w/\s+(?P<support>.+)$
   - ^(?P<headliner>[^,+/:]+?)\s+/\s*(?P<support>[^:]+)$
   - ^(?!.*\b(?:presents|night|party|bash|anniversary|revenge)\b)(?P<headliner>[^,+/(]+?)(?:\s*\([^)]*\))?\s*,\s*(?P<support>.+)$
   - ^(?P<headliner>[^,+/:&]+?)\s*\+\s*more!?$
-  sep: \s*(?:,\s*(?:and\s+)?|\+|/|\s+x\s+)\s*
+  sep: \s*(?:,\s*(?:and\s+)?|\+|/|\s+x\s+|\s+and\s+)\s*
   drop: \btbd\b|\([^)]*\)|\+?\s*\bmore\b!*\s*$

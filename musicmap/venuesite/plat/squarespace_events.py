@@ -323,18 +323,28 @@ def label_lineup(lines: list[str]) -> list[dict]:
     return out
 
 
+LOOSE_WORDS = rf"(?:{INSTR}|slide|lead|electric|acoustic|upright|double|hammond|backing|musical|band ?leader|leader|\s|&|,|and|/|\||\.)+"
+
+
 def comma_lineup(lines: list[str]) -> list[dict]:
-    """Config lineup_comma (Bar LunAtico): a block of 'Name, instrument' lines, at least 3 in a row counting
-    placeholders ('TBD, saxophone'), which are left out. Else []."""
-    best, run = [], []
-    for ln in [*lines, ""]:
-        m = re.match(r"^([^,]{2,48}),\s*([^,]{2,30}(?:,\s*[^,]{2,30})?)$", ln.strip().strip("*").strip())
-        n = _clean_name(m.group(1)) if m else ""
-        if m and re.fullmatch(rf"(?:{INSTR}|\s|&|,|and|/)+", m.group(2).strip(), re.I) and (_is_name(n) or PLACEHOLDER_RX.match(n)):
-            run.append((n, m.group(2).strip()))
-        else:
-            best, run = (run if len(run) > len(best) else best), []
-    return [{"name": n, "instrument": i} for n, i in best if not PLACEHOLDER_RX.match(n)] if len(best) >= 3 else []
+    """Config lineup_comma (Bar LunAtico): lines of a name and nothing but instruments after any separator — 'Hermon
+    Mehari, trumpet', 'Xiomara Laugart-Vocals', 'Brian Richburg Jr. - drums', '“Moist” Paula Henderson ~ baritone sax'.
+    At least 3 such lines counting placeholders ('TBD, saxophone'), which are left out. Else []."""
+    got = []
+    for ln in lines:
+        ln = re.sub(r"\s+", " ", ln).strip(" *•")
+        for m in re.finditer(r"\s*(?:[~–—:,(]|-)\s*", ln):          # the first separator with only instruments after it
+            n, inst = ln[:m.start()].strip(), ln[m.end():].strip(" )")
+            if inst and INSTR_RX.search(inst) and re.fullmatch(LOOSE_WORDS, inst, re.I):
+                if PLACEHOLDER_RX.match(n) or (2 <= len(n) <= 45 and 1 < len(n.split()) <= 5 and not re.search(r"\d|[?!$]", n)
+                                               and all(w[0].isupper() or w[0] in "“\"'" or w in ("de", "da", "del", "van", "von", "la", "le", "dos", "y") for w in n.split())):
+                    got.append((n, inst))
+                break
+    out = []
+    for n, i in got:
+        if not PLACEHOLDER_RX.match(n) and n.lower() not in [x["name"].lower() for x in out]:
+            out.append({"name": n, "instrument": i})
+    return out if len(got) >= 3 else []
 
 
 def find_shows(lines: list[str]) -> tuple[list[str], str | None]:
@@ -351,7 +361,9 @@ def find_shows(lines: list[str]) -> tuple[list[str], str | None]:
                 got = find_sets([t], need_word=False)
                 if got[0]:
                     return got
-    return [], None
+    own = [m.group(1) for m in (re.search(r"\b(\d{1,2}(?::\d\d)?\s*pm)\s+show\b", x, re.I) for x in L) if m]      # '8PM SHOW (7PM DOORS)'
+    ts = sorted({t for x in own for t in times_in(x)})
+    return (ts, " & ".join(own)) if len(ts) == 2 else ([], None)
 
 
 def handle_lineup(lines: list[str]) -> list[dict]:
@@ -586,8 +598,9 @@ def expand(ev: dict, cfg: dict, fetched_at: str | None) -> list[dict]:
             break
     if not perfs and cfg.get("lineup_handles"):
         perfs = handle_lineup(body_lines or ex_lines)
-    if not perfs and cfg.get("lineup_comma"):
-        perfs = comma_lineup(body_lines or ex_lines)
+    if cfg.get("lineup_comma"):
+        loose = comma_lineup(body_lines or ex_lines)
+        perfs = loose if len(loose) > len(perfs) else perfs
     labeled = False
     if not perfs and cfg.get("lineup_labels"):
         perfs = label_lineup(body_lines or ex_lines)
