@@ -1,0 +1,67 @@
+
+===== reset:donyc =====
+{
+ "reset": "donyc"
+}
+----- reset:donyc done in 0s
+[commit] events: reset:donyc (run 52911394557)
+
+===== donyc =====
+[commit] events: donyc partial (513 kept, run 52911394557)
+[commit] events: donyc partial (1045 kept, run 52911394557)
+[commit] events: donyc partial (1576 kept, run 52911394557)
+[commit] events: donyc partial (2111 kept, run 52911394557)
+[commit] events: donyc partial (2614 kept, run 52911394557)
+{
+ "source": "donyc",
+ "shard": null,
+ "source_type": "listing",
+ "tier": "1",
+ "url": "https://donyc.com/events/music",
+ "found_how": "prompt list",
+ "method": "html (daily music listing cards) + event detail pages (jsonld)",
+ "robots": {
+  "donyc.com": "allowed"
+ },
+ "key": "",
+ "terms": "",
+ "status": "done",
+ "runtime_s": 6262,
+ "notes": "",
+ "stats": {
+  "requests": 3130,
+  "listing_cards": 2898,
+  "detail_ok": 2872,
+  "seen": 2872,
+  "dropped_date_outside_window": 3,
+  "kept": 2634,
+  "scope_keep": 2509,
+  "dropped_outside_nyc": 235,
+  "scope_borderline": 125,
+  "tagged_M5_dj_generic": 66,
+  "tagged_old_dropped_before": 85,
+  "tagged_M2_trivia": 1,
+  "tagged_M8_drag": 7,
+  "tagged_M3_comedy": 26,
+  "tagged_M2_karaoke": 17,
+  "tagged_M4_theatre": 8,
+  "image_ocr": {
+   "queued": 112,
+   "processed": 11,
+   "with_performers": 3,
+   "skipped_seen": 93,
+   "errors": 0
+  }
+ },
+ "fetch": {
+  "fetched": 3110,
+  "cache_hits": 1,
+  "robots_blocked": 0,
+  "robots_disallowed": 0,
+  "errors": 0
+ },
+ "run_id": "52911394557",
+ "finished_at": "2026-12-31T07:36:41+00:00"
+}
+----- donyc done in 6262s
+[commit] events: donyc (run 52911394557)
