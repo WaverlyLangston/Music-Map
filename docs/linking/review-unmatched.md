@@ -1,106 +1,103 @@
-# Unmatched displayable performances — review list (2026-12-31)
+# Unmatched displayable performances — review list (2027-01-01)
 
-153 of 5065 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
+157 of 5321 displayable performances have no map point. Data: `data/linking/review_unmatched.parquet` (top 3 candidates per event in `candidates`).
 
 ## By reason
 
 | reason | events |
 |---|---|
-| one_signal_only | 50 |
-| venue_ineligible | 42 |
-| constraint_conflict | 37 |
-| ambiguous | 12 |
-| sibling_disagreement | 7 |
-| no_candidate | 5 |
+| one_signal_only | 55 |
+| venue_ineligible | 40 |
+| constraint_conflict | 38 |
+| ambiguous | 15 |
+| no_candidate | 6 |
+| sibling_disagreement | 3 |
 
 ## Recurring event-side venues (likely missing from or weak in the venue dataset)
 
 | event-side venue | events | reason(s) | top candidate | eligible | candidate signals |
 |---|---|---|---|---|---|
 | The Roxy Lounge at Roxy Hotel | 13 | constraint_conflict | The Django | True | name,directory |
-| Refuge | 11 | constraint_conflict | Refuge | True | name,location |
+| Refuge | 10 | constraint_conflict | Refuge | True | name,location |
 | Chamber Music Society of Lincoln Center | 10 | venue_ineligible | Chamber Music Society of Lincoln Center | False | name,location,platform |
-| judgy baby | 6 | one_signal_only | Judgy Baby | False | name |
+| JazzCultural | 6 | ambiguous, constraint_conflict | JazzCultural | True | name,location,platform,website |
 | downtown music gallery | 6 | one_signal_only | Downtown Music Gallery | False | name |
+| judgy baby | 5 | one_signal_only | Judgy Baby | False | name |
+| ANIMAL NYC | 4 | one_signal_only | Heroes & Paws | False | location |
 | big bar | 4 | one_signal_only | BIG BAR | False | name |
 | Paragon | 3 | constraint_conflict | Paragon | True | name,location,platform |
 | Signal | 3 | ambiguous | Signal | True | name,location,platform |
-| Jamaica Performing Arts Center | 3 | venue_ineligible | Jamaica Performing Arts Center | False | name,location |
-| Dizzy's Club | 3 | sibling_disagreement | Dizzy's Club | True | name,location,platform |
-| the stone | 3 | one_signal_only | The Stone | False | name |
+| Club Rawhide | 3 | venue_ineligible | RAWHIDE | False | name,location |
 | the laundromat | 3 | one_signal_only | The Laundromat | False | name |
-| Cafe Wha? | 2 | constraint_conflict | Cafe Wha? | True | name,location,platform |
-| feedbk | 2 | constraint_conflict | feedbk | False | name,location |
+| the stone | 3 | one_signal_only | The Stone | False | name |
+| bossa nova civic club | 3 | one_signal_only | Bossa Nova Civic Club | True | name |
 | Westbeth Community Room | 2 | one_signal_only | Westbeth Community Room | False | name |
-| The Church-in-the-Gardens | 2 | venue_ineligible | The Church-in-the-Gardens | False | name,location |
-| OPERA America's National Opera Center | 2 | venue_ineligible | OPERA America's National Opera Center | False | name,location |
+| feedbk | 2 | constraint_conflict | feedbk | False | name,location |
 | Mezzrow | 2 | sibling_disagreement | Mezzrow | True | name,location,platform |
+| Jamaica Performing Arts Center | 2 | venue_ineligible | Jamaica Performing Arts Center | False | name,location |
+| Nublu | 2 | ambiguous | Nublu Classic | True | name,location,platform |
+| BASEMENT | 2 | one_signal_only | Basement NY | True | location |
 | Christ Church, Cobble Hill | 2 | venue_ineligible | Christ Church | False | name,location |
-| Bearsville Theater | 1 | venue_ineligible | Bearsville Theater | False | name,platform |
-| Amaya NYC | 1 | one_signal_only | Iraq And Afghanistan Veterans Of America | False | location |
-| Appel Room at Lincoln Center | 1 | constraint_conflict | Jazz at Lincoln Center | | True | name,location,platform |
-| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
-| Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
-| 1 Hotel Brooklyn Bridge | 1 | one_signal_only | 1 Hotel Brooklyn Bridge | True | name,location,platform |
-| 314 Scholes | 1 | ambiguous | 314 Scholes | True | name,location |
-| Eve Ultra Lounge | 1 | venue_ineligible | Eve Ultra Lounge | False | name,location,website |
-| Elsewhere | 1 | ambiguous | Pioneer Works | True | name,location,platform,phone |
-| El Cartel | 1 | venue_ineligible | EL CARTEL | False | name,location |
+| The Church-in-the-Gardens | 2 | venue_ineligible | The Church-in-the-Gardens | False | name,location |
+| 297 Bond St | 1 | venue_ineligible | Bond Street Guitars | False | name,location |
 | David Geffen Hall | 1 | constraint_conflict | David Geffen Hall | True | name,location,platform,website |
-| D'Antigua | 1 | venue_ineligible | D'Antigua | False | name,location |
 | DIMES | 1 | venue_ineligible | Dimes | False | name,location,platform |
-| Club Rawhide | 1 | venue_ineligible | RAWHIDE | False | name,location |
-| Club 47 LIC | 1 | one_signal_only | USCIS Queens Field Office | False | location |
-| Brooklyn Peace Center | 1 | one_signal_only | Brooklyn Peace Center | True | name |
+| D'Antigua | 1 | venue_ineligible | D'Antigua | False | name,location |
 | Church St School For Music and Art | 1 | venue_ineligible | Church Street School for Music and Art | False | name,location |
 | Christ Church Cobble Hill | 1 | venue_ineligible | Christ Church | False | name,location |
-| Berimbau Brazilian Table - 36th Street | 1 | one_signal_only | IPANEMA RESTAURANT | False | location |
-| Arts On Site NYC, Inc. | 1 | ambiguous | Arts On Site | True | name,location |
+| Church In the Gardens | 1 | venue_ineligible | The Church-in-the-Gardens | False | name,location |
+| Brooklyn Pacha | 1 | constraint_conflict | Pacha New York | True | name,location,platform,website,phone |
+| Brooklyn Peace Center | 1 | one_signal_only | Brooklyn Peace Center | True | name |
 | Aura Cocina | 1 | venue_ineligible | Aura Cocina | False | name,location |
 | Bar Bedford at Moxy Williamsburg | 1 | one_signal_only | SIZZLE PIE | False | location |
-| Jazz at Lincoln Center | 1 | sibling_disagreement | Jazz at Lincoln Center | | True | name,location |
-| National Opera Center Rehearsal Room | 1 | constraint_conflict | OPERA America | True | name,directory |
-| New York Philharmonic | 1 | venue_ineligible | New York Philharmonic | False | name,platform |
+| Berimbau Brazilian Table - 36th Street | 1 | one_signal_only | IPANEMA RESTAURANT | False | location |
+| Bearsville Theater | 1 | venue_ineligible | Bearsville Theater | False | name,platform |
+| 314 Scholes | 1 | ambiguous | 314 Scholes | True | name,location |
+| 440 Gallery | 1 | one_signal_only | 440 Gallery | True | directory |
+| Aaron Davis Hall, Marian Anderson Theater, The City College of New York | 1 | one_signal_only | Aaron Davis Hall | False | location |
+| Arts On Site NYC, Inc. | 1 | ambiguous | Arts On Site | True | name,location |
+| 1 Hotel Brooklyn Bridge | 1 | one_signal_only | 1 Hotel Brooklyn Bridge | True | name,location,platform |
+| One Hanson | 1 | constraint_conflict | Skylight One Hanson | True | name,location,platform |
+| One Hanson Place | 1 | ambiguous | One Hanson Place | False | name,location |
+| Rebecca's | 1 | venue_ineligible | Rebecca's | False | name,location |
 | Recirculation | 1 | one_signal_only | Recirculation | False | name |
-| Radio City Music Hall | 1 | constraint_conflict | Radio City Music Hall | True | name,location,platform |
-| Recital Hall at Saint Michael's Church | 1 | venue_ineligible | Recital Hall at Saint Michael's Church | False | name,location |
 | Refuge - Scholes | 1 | one_signal_only | Refuge - Scholes | False | name,location |
-| Ressona | 1 | venue_ineligible | Ressona | False | name,location |
-| Fama New York | 1 | venue_ineligible | FAMA NEW YORK | False | name,location |
-| Klein Memorial Auditorium | 1 | venue_ineligible | The Klein Memorial Auditorium | False | name,platform |
-| Kaye Playhouse at Hunter College | 1 | one_signal_only | Kaye Playhouse at Hunter College | True | name |
-| JazzCultural | 1 | ambiguous | Smalls Jazz Club | True | name,location,platform,phone |
-| Lehman College Art Gallery | 1 | ambiguous | Lehman Center for the Performing Arts | True | name,location |
-| Manhattan Concert Productions | 1 | venue_ineligible | Manhattan Concert Productions | False | name,platform |
-| Madison Square Garden | 1 | ambiguous | Madison Square Garden | True | name,location |
-| Hart Bar | 1 | ambiguous | Union Pool | True | name,location |
+| OPERA America's National Opera Center | 1 | venue_ineligible | OPERA America's National Opera Center | False | name,location |
 | Industry City | 1 | venue_ineligible | Industry City | False | name,location,platform |
-| Smalls | 1 | sibling_disagreement | Smalls Jazz Club | True | name,location,platform,phone |
+| Lehman College Art Gallery | 1 | ambiguous | Lehman Center for the Performing Arts | True | name,location |
+| Klein Memorial Auditorium | 1 | venue_ineligible | The Klein Memorial Auditorium | False | name,platform |
+| National Opera Center Rehearsal Room | 1 | constraint_conflict | OPERA America | True | name,directory |
+| ML Lounge | 1 | one_signal_only | NATURE'S SOUL ORGANIC CAFE, INC. | False | location |
+| New York Philharmonic | 1 | venue_ineligible | New York Philharmonic | False | name,platform |
+| Eve Ultra Lounge | 1 | venue_ineligible | Eve Ultra Lounge | False | name,location,website |
+| El Cartel | 1 | venue_ineligible | EL CARTEL | False | name,location |
+| Elsewhere | 1 | ambiguous | Pioneer Works | True | name,location,platform,phone |
 | Sela V Hotel | 1 | one_signal_only | Sela V Hotel | False | name,location,platform |
 | Sculpturecenter | 1 | venue_ineligible | SculptureCenter | False | name,location |
-| Scales | 1 | one_signal_only | SCALES | False | name |
-| Saint Vitus Bar | 1 | ambiguous | TV Eye | True | name,location,platform |
 | Salute to Vienna | 1 | venue_ineligible | Salute to Vienna | False | name,platform |
+| Saint Vitus Bar | 1 | ambiguous | TV Eye | True | name,location,platform |
 | SPACS | 1 | one_signal_only | Spacs | False | name |
+| STATEN ISLAND HALL 172 LYNHURST AVE, STATEN ISLAND, NY, 10305 | 1 | venue_ineligible | STATEN ISLAND HALL INC. | False | name,location |
+| SPACE | 1 | no_candidate | Space Club NYC | False |  |
 | Roof Terrace BK | 1 | constraint_conflict | Roof Terrace BK | False | name,location |
-| Rebecca's | 1 | venue_ineligible | Rebecca's | False | name,location |
-| Town & Village Synagogue | 1 | venue_ineligible | Town & Village Synagogue | False | name,location |
+| Radio City Music Hall | 1 | constraint_conflict | Radio City Music Hall | True | name,location,platform |
+| Ressona | 1 | venue_ineligible | Ressona | False | name,location |
+| Various Locations | 1 | no_candidate | — | None | nan |
 | The Sultan Room | 1 | constraint_conflict | The Sultan Room | True | name,location,platform,website |
 | The BLANC | 1 | one_signal_only | TheBlanc | True | name |
-| The Exley | 1 | venue_ineligible | THE EXLEY | False | name,location |
 | The Green Room 42 | 1 | venue_ineligible | The Green Room 42 | False | name,directory |
-| The Rutherford | 1 | one_signal_only | The Rutherford | False | name |
 | Stern Auditorium, Carnegie Hall | 1 | one_signal_only | Carnegie Hall | True | name |
+| Smalls | 1 | sibling_disagreement | Smalls Jazz Club | True | name,location,platform,phone |
+| bellcave | 1 | no_candidate | — | None | nan |
 | barzakh café | 1 | one_signal_only | Barzakh•Café | False | name |
 | Zankel Hall | 1 | ambiguous | Zankel Hall | True | name,location |
 | Washington Irving Auditorium | 1 | venue_ineligible | Washington Irving Auditorium | False | name,location,platform |
-| WSA | 1 | one_signal_only | Water Street Cafe; Associate Services | False | location |
-| Various Locations | 1 | no_candidate | — | None | nan |
 | Vinyl + Thread | 1 | one_signal_only | Baci | True | location |
+| W83 Auditorium | 1 | one_signal_only | The Cecilia Chorus Of New York | False | location |
 | close up jazz | 1 | one_signal_only | Close Up | True | name |
 | brooklyn music school | 1 | one_signal_only | Brooklyn Music School | True | name |
+| light & sound design | 1 | one_signal_only | Light & Sound Design | False | name |
 | fringe records | 1 | one_signal_only | Fringe Records | True | name |
-| bellcave | 1 | no_candidate | — | None | nan |
 | loove annex | 1 | one_signal_only | Loove Labs Annex | True | name |
 | movement research at judson | 1 | no_candidate | — | None | nan |
 | the kitchen at westbeth | 1 | no_candidate | — | None | nan |
@@ -112,30 +109,35 @@
 
 | date | event | event-side venue | reason | detail | top candidate |
 |---|---|---|---|---|---|
-| 2026-12-27 | Vocal Open Mic with Noa Chait | JazzCultural | ambiguous | next v_6f7aaaaff6e6 name,location,platform,website score 14.0 | Smalls Jazz Club |
-| 2026-12-27 | Rent Is Due | Hart Bar | ambiguous | next v_351185187144 name,location score 6.0 | Union Pool |
-| 2026-12-30 | Phish | Madison Square Garden | ambiguous | next v_c9cfc6b42392 name,location score 5.0 | Madison Square Garden |
+| 2026-12-30 | Jam in the Cafe | JazzCultural | ambiguous | next v_6f7aaaaff6e6 name,location,platform,website score 14.0 | Smalls Jazz Club |
+| 2026-12-30 | In the Cafe with Steve Nelson | JazzCultural | ambiguous | next v_6f7aaaaff6e6 name,location,platform,website score 14.0 | Smalls Jazz Club |
+| 2026-12-31 | Jam in the Cafe with Richie Clements | JazzCultural | ambiguous | next v_6f7aaaaff6e6 name,location,platform,website score 14.0 | Smalls Jazz Club |
+| 2027-01-01 | New Years Day Savings Bank ft. Vandelux (DJ Set) | One Hanson Place | ambiguous | next v_161121b58a4c name,location score 6.0 | One Hanson Place |
 | 2027-01-03 | The Carry Nation: They Went On Forever | 314 Scholes | ambiguous | next v_1fe938d5dfe8 name,location score 5.0 | 314 Scholes |
 | 2027-01-09 | Eli Escobar | Signal | ambiguous | next v_05c0aa6befdf name,location,platform score 10.0 | Signal |
 | 2027-01-09 | Otay:Onii & HIRS + Fed Ash | Saint Vitus Bar | ambiguous | next v_e13234d876be name,location,platform score 11.5 | TV Eye |
+| 2027-01-13 | Wendy Eisenberg, Gabby Fluke-Mogul, Shahzad Ismaily, Tcheser | Nublu | ambiguous | next v_bc61688e089f name,location,platform score 10.0 | Nublu Classic |
+| 2027-01-14 | Shabaka, Colossus, Craig Taborn, Tim Berne, Seb Rochford, Da | Nublu | ambiguous | next v_bc61688e089f name,location,platform score 10.0 | Nublu Classic |
 | 2027-01-21 | When Ravel Meets Gershwin in Manhattan | Zankel Hall | ambiguous | next v_b819e3111e96 name,location score 6.0 | Zankel Hall |
 | 2027-01-22 | Night & Day: Marcellus Pittman, Henry Chow, Z.I.P.P.O., Lych | Signal | ambiguous | next v_e94e1b74efa9 name,location score 6.0 | Signal |
 | 2027-01-26 | Collaborative Open Mic: Beginnings, Middles, and Endings | Arts On Site NYC, Inc. | ambiguous | next v_f2bdd449863d name,location score 6.0 | Arts On Site |
 | 2027-01-29 | Night & Day: Drumcell, Julia Govor, Truncate, Umfang, .VRIL  | Signal | ambiguous | next v_e94e1b74efa9 name,location score 6.0 | Signal |
-| 2027-02-06 | Tara Clerkin Trio | Elsewhere | ambiguous | next v_eb0c184e86fe name,location,platform score 11.5 | Pioneer Works |
+| 2027-02-06 | Tara Clerkin Trio | Elsewhere | ambiguous | next v_eb0c184e86fe name,location,platform score 12.5 | Pioneer Works |
 | 2027-02-25 | Concerts in the Heights - Vocal recital with Liz Lang | Lehman College Art Gallery | ambiguous | next v_b08ab0d4848c name,location score 6.0 | Lehman Center for the Performing Arts |
-| 2026-12-27 | feedbk: Outer Orbit | feedbk | constraint_conflict | borough Manhattan vs Brooklyn | feedbk |
-| 2026-12-28 | The Cafe Wha? House Band | Cafe Wha? | constraint_conflict | sources name two venues: v_e4dbe1c630bb (name,location) also matches by its shown name | Cafe Wha? |
-| 2026-12-28 | The Cafe Wha? House Band | Cafe Wha? | constraint_conflict | sources name two venues: v_e4dbe1c630bb (name,location) also matches by its shown name | Cafe Wha? |
-| 2027-01-01 | ETERNIA New Year’s First Night: Danny Tenaglia | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; eventbrite:Refuge @ 366 Ten Eyck, Brookl | Refuge |
-| 2027-01-02 | ETERNIA Closing: Sasha, DJ Vibe, Clive Henry, Analog Soul | Refuge | constraint_conflict | event sources disagree on venue: eventbrite:Refuge @ 366 Ten Eyck, Brooklyn, NY 11206, Brooklyn, NY; eventbrite_api:Refu | Refuge |
-| 2027-01-02 | Tamed x Pregame x Rawphonics x Martín y Corazón | Roof Terrace BK | constraint_conflict | borough Manhattan vs Brooklyn | Roof Terrace BK |
-| 2027-01-02 | ETERNIA Afterglow: Lee Burridge, Pan-Pot, Niki Sadeki, Antho | Refuge | constraint_conflict | event sources disagree on venue: eventbrite:Refuge @ 366 Ten Eyck, Brooklyn, NY 11206, Brooklyn, NY; eventbrite_api:Refu | Refuge |
-| 2027-01-03 | ETERNIA Carry On: Deep Dish | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; eventbrite:Refuge @ 366 Ten Eyck, Brookl | Refuge |
+| 2026-12-30 | Jerry Weldon Quintet | JazzCultural | constraint_conflict | event sources disagree on venue: donyc:Smalls Jazz Club @ 183 West 10th Street, New York, NY 10014 / ticketweb_events:Ja | JazzCultural |
+| 2026-12-31 | New Year's Eve Concert - Ashley Pezzotti Quintet | JazzCultural | constraint_conflict | event sources disagree on venue: donyc:Smalls Jazz Club @ 183 West 10th Street, New York, NY 10014 / donyc:Jazzcultural  | JazzCultural |
+| 2026-12-31 | New Years Eve Savings Bank ft. Chromeo (DJ Set) | One Hanson | constraint_conflict | another source names a different venue: allevents:The Williamsburgh Savings Bank Building | Skylight One Hanson |
+| 2026-12-31 | Jimi Jules | Brooklyn Pacha | constraint_conflict | event sources disagree on venue: allevents:Pacha New York @ 618 W 46th St, New York, NY; songkick:Pacha NYC @ 618 W. 46t | Pacha New York |
+| 2026-12-31 | New Year's Eve Countdown w. Johnny O'Neal Trio | JazzCultural | constraint_conflict | event sources disagree on venue: donyc:Smalls Jazz Club @ 183 West 10th Street, New York, NY 10014 / songkick:Jazzcultur | JazzCultural |
+| 2027-01-01 | ETERNIA New Year’s First Night: Danny Tenaglia | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck Brooklyn, NY 11206, Brooklyn, NY / songkick:Refuge - Sc | Refuge |
+| 2027-01-01 | ETERNIA New Year's Day: Victor Calderone, DJ Three | Refuge | constraint_conflict | event sources disagree on venue: eventbrite:Refuge @ 366 Ten Eyck, Brooklyn, NY 11206, Brooklyn, NY; eventbrite_api:Refu | Refuge |
+| 2027-01-02 | Tamed x Pregame x Raw Phonics x Misbehave | Roof Terrace BK | constraint_conflict | borough Manhattan vs Brooklyn | Roof Terrace BK |
+| 2027-01-02 | ETERNIA Afterglow: Lee Burridge, Pan-Pot, Niki Sadeki, Antho | Refuge | constraint_conflict | event sources disagree on venue: eventbrite_api:Refuge @ 366 Ten Eyck, Brooklyn, NY 11206; resident_advisor:Refuge @ 366 | Refuge |
+| 2027-01-03 | feedbk's first secret Sunday with Burchan and a special gues | feedbk | constraint_conflict | borough Manhattan vs Brooklyn | feedbk |
 | 2027-01-03 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2027-01-04 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2027-01-07 | Jon Regen Quartet | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
-| 2027-01-08 | Refuge Friday: Tim Green, Roy Rosenfeld | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; eventbrite:Refuge @ 366 Ten Eyck, Brookl | Refuge |
+| 2027-01-08 | Refuge Friday: Tim Green, Roy Rosenfeld | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; eventbrite_api:Refuge @ 366 Ten Eyck, Br | Refuge |
 | 2027-01-09 | PIT//STOP Paragon TAKEOVER | Paragon | constraint_conflict | borough Manhattan vs Brooklyn | Paragon |
 | 2027-01-10 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2027-01-10 | Composers Concordance presents “Man v. Machine”: Eunmi Ko, A | National Opera Center Rehearsal Room | constraint_conflict | event venue name differs from venue's shown name (sim 0.556); matched via alias with name,directory | OPERA America |
@@ -150,35 +152,38 @@
 | 2027-01-22 | Refuge Friday: Doc Martin & Mark Farina | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; eventbrite_api:Refuge @ 366 Ten Eyck, Br | Refuge |
 | 2027-01-23 | Refuge Saturday: David Morales & Shorty | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY / songkick:Refuge - Ten Eyck @ 360 Ten Ey | Refuge |
 | 2027-01-24 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
-| 2027-01-24 | Sunday Selectors: Kervyn Mark, Kevin Hedge (Blaze) & Jellybe | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; resident_advisor:Refuge @ 366 Ten Eyck S | Refuge |
+| 2027-01-24 | Sunday Selectors: Kervyn Mark, Kevin Hedge (Blaze) & Jellybe | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; eventbrite_api:Refuge @ 366 Ten Eyck, Br | Refuge |
 | 2027-01-25 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2027-01-28 | Jon Regen Quartet | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
 | 2027-01-29 | Refuge Friday: Simon Doty & Andrew Azara | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY; eventbrite_api:Refuge @ 366 Ten Eyck, Br | Refuge |
 | 2027-01-29 | Introspekt, Dee Diggs, Lezzie + Katie Rex & CSILLA | Paragon | constraint_conflict | borough Manhattan vs Brooklyn | Paragon |
 | 2027-01-31 | Jon Regen | The Roxy Lounge at Roxy Hotel | constraint_conflict | event venue name differs from venue's shown name (sim 0.18); matched via alias with name,directory | The Django |
-| 2027-02-11 | Pablo Alboran | Radio City Music Hall | constraint_conflict | event sources disagree on venue: allevents:Radio City Music Hall - New York, NY @ 2 Penn Plz, New York, NY 10121-0001, U | Radio City Music Hall |
+| 2027-02-11 | Pablo Alboran | Radio City Music Hall | constraint_conflict | event sources disagree on venue: allevents:Radio City Music Hall @ 1260 Avenue of the Americas, New York, NY; songkick:R | Radio City Music Hall |
 | 2027-02-13 | feedbk x Honey Trap 3rd Anniversary | feedbk | constraint_conflict | borough Manhattan vs Brooklyn | feedbk |
 | 2027-02-20 | Refuge Saturday: Dubfire | Refuge | constraint_conflict | event sources disagree on venue: allevents:Refuge @ 366 Ten Eyck, Brooklyn, NY / songkick:Refuge NYC @ 315 Ten Eyck St., | Refuge |
 | 2027-02-25 | Dame Atlas | The Sultan Room | constraint_conflict | sources name two venues: v_90013d986e92 (name,location,platform) also matches by its shown name | The Sultan Room |
-| 2027-02-26 | Emmet Cohen | Appel Room at Lincoln Center | constraint_conflict | event sources disagree on venue: allevents:Appel Room at Lincoln Center @ 10 Lincoln Center Plaza, New York, NY / donyc: | Jazz at Lincoln Center | |
 | 2027-01-02 | Perfect Nails, Noise Nomads, Charmaine Lee | p.i.t. (property is theft) | no_candidate | no venue shares a key or sits nearby | nan |
+| 2027-01-05 | HIRS + Fed Ash with otay:onii | SPACE | no_candidate | no venue shares a key or sits nearby | Space Club NYC |
 | 2027-01-13 | Aaron Pond, Nick Dunston, Sunjay Jayaram & Jeremiah Cossa | bellcave | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-01-15 | Winter Jazzfest Manhattan Marathon | Various Locations | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-01-25 | Martita Abril, Megan Mazarick, Zhana Pencheva, Tina Valentan | movement research at judson | no_candidate | no venue shares a key or sits nearby | nan |
 | 2027-02-13 | Charles Curtis performs Éliane Radigue's 'Naldjorlak' | the kitchen at westbeth | no_candidate | no venue shares a key or sits nearby | nan |
 | 2026-12-27 | Ben Sherman, Night #2/2 | close up jazz | one_signal_only | best has name only | Close Up |
+| 2026-12-27 | Christian Tokyo, Downloadable Content, KYRUH, Plushie | bossa nova civic club | one_signal_only | best has name only | Bossa Nova Civic Club |
 | 2026-12-27 | Arturo O’Farrill + Adam O’Farrill:') | judgy baby | one_signal_only | best has name only | Judgy Baby |
-| 2026-12-27 | Popcaan Need Love Too / Popcaan Concert Afterparty | Scales | one_signal_only | best has name only | SCALES |
+| 2026-12-28 | BASSBEAR!!, Leonce, Kimosabe | bossa nova civic club | one_signal_only | best has name only | Bossa Nova Civic Club |
+| 2026-12-29 | Mina Mills, Saintclair, Nymphostar, Shane Steel, Stress | bossa nova civic club | one_signal_only | best has name only | Bossa Nova Civic Club |
 | 2026-12-29 | DMG Free Tues (🌀 free) | downtown music gallery | one_signal_only | best has name only | Downtown Music Gallery |
+| 2026-12-30 | Tom of England, Catsilk, Uma DJ | light & sound design | one_signal_only | best has name only | Light & Sound Design |
 | 2026-12-30 | Hypertrophy (50th Birthday), Scathing, Mouths Agape, Saunder | fringe records | one_signal_only | best has name only | Fringe Records |
+| 2026-12-30 | ANIMAL Wednesday Community Hole w/ Subcultures, Brutal Twink | ANIMAL NYC | one_signal_only | best has location only | Heroes & Paws |
 | 2026-12-31 | SSAJ Big Band, Amulet, Half Decayed, Ellie Shannon (solo), o | the laundromat | one_signal_only | best has name only | The Laundromat |
-| 2027-01-01 | He's The Best: A Surprise Phish Afterparty for Judd | The Rutherford | one_signal_only | best has name only | The Rutherford |
-| 2027-01-02 | Los Angeles Rams V Seattle Seahawks Live Stream TV Channel | WSA | one_signal_only | best has location only | Water Street Cafe; Associate Services |
-| 2027-01-02 | Rams V Seahawks Live Stream TV Channel | Amaya NYC | one_signal_only | best has location only | Iraq And Afghanistan Veterans Of America |
-| 2027-01-02 | Iihf World Junior Championship Live Streaming TV Channel | Club 47 LIC | one_signal_only | best has location only; borough Manhattan vs Queens | USCIS Queens Field Office |
+| 2027-01-01 | ANIMAL New Year’s Day w/ ThoughtKnot, PDG and Stiletto | ANIMAL NYC | one_signal_only | best has location only | Heroes & Paws |
+| 2027-01-02 | ANIMAL Saturday w/ PlayPlay, Headphones Girl and DJ Shannon | ANIMAL NYC | one_signal_only | best has location only | Heroes & Paws |
+| 2027-01-02 | stream Cotton Bowl on HBO Max | ML Lounge | one_signal_only | best has location only | NATURE'S SOUL ORGANIC CAFE, INC. |
 | 2027-01-03 | Matthew Shipp + Daniel Carter | judgy baby | one_signal_only | best has name only | Judgy Baby |
+| 2027-01-03 | ANIMAL Sunday Tea w/ Jools Palmer, Mandy Graves and microfos | ANIMAL NYC | one_signal_only | best has location only | Heroes & Paws |
 | 2027-01-03 | Eyal Maoz Band | big bar | one_signal_only | best has name only | BIG BAR |
-| 2027-01-06 | ONEWE 6th Live Concert 'O! NEW E!volution VI' IN USA Live in | Kaye Playhouse at Hunter College | one_signal_only | best has name only; zip 10021 vs 10065 | Kaye Playhouse at Hunter College |
 | 2027-01-06 | Law Noise, Kwami Winfield, Stone English, medium., Jacob Win | the living gallery | one_signal_only | best has name only | Living Gallery |
 | 2027-01-08 | Veronica Parrales solo | Westbeth Community Room | one_signal_only | best has name only | Westbeth Community Room |
 | 2027-01-08 | Jason Mathena Percussion Ensemble | Westbeth Community Room | one_signal_only | best has name only | Westbeth Community Room |
@@ -200,15 +205,17 @@
 | 2027-01-26 | DMG Free Tues (🌀 free) | downtown music gallery | one_signal_only | best has name only | Downtown Music Gallery |
 | 2027-01-29 | Daddy Rabbit Presents Jackie Ribas and Band | Berimbau Brazilian Table - 36th Street | one_signal_only | best has location only | IPANEMA RESTAURANT |
 | 2027-01-29 | Breaking Sound NYC Bar Bedford | Bar Bedford at Moxy Williamsburg | one_signal_only | best has location only | SIZZLE PIE |
+| 2027-01-30 | Cleric / Polygonia / jay york / Roi Perez / Masha Mar / Lore | BASEMENT | one_signal_only | best has location only | Basement NY |
 | 2027-01-30 | DUO (Ned Rothenberg & Alec Goldfarb) | the stone | one_signal_only | best has name only | The Stone |
 | 2027-01-30 | Refuge Saturday: O.bee, Desyn, Burchan & Kiyoshi | Refuge - Scholes | one_signal_only | best has name,location only | Refuge - Scholes |
-| 2027-01-31 | Dan Tepfer + Kevin Sun | judgy baby | one_signal_only | best has name only | Judgy Baby |
 | 2027-01-31 | Eli Wallace, Evan Palmer, Michael TA Thompson | Brooklyn Peace Center | one_signal_only | best has name only | Brooklyn Peace Center |
 | 2027-02-02 | DMG Free Tues (🌀 free) | downtown music gallery | one_signal_only | best has name only | Downtown Music Gallery |
 | 2027-02-05 | Marc Edwards & Slipstream Time Travel, Dylan DelGiudice, Aar | the laundromat | one_signal_only | best has name only | The Laundromat |
+| 2027-02-06 | SMUT: Stef Mendesidis live / AgainstMe / LYDO / THC / Gabrie | BASEMENT | one_signal_only | best has location only | Basement NY |
 | 2027-02-07 | James Carney + Michaël Attias | judgy baby | one_signal_only | best has name only | Judgy Baby |
 | 2027-02-07 | Peter Evans, Aaron Dugan Trio (w/ Reid Taylor, Mike Pride) | big bar | one_signal_only | best has name only | BIG BAR |
 | 2027-02-09 | DMG Free Tues (🌀 free) | downtown music gallery | one_signal_only | best has name only | Downtown Music Gallery |
+| 2027-02-13 | Elgar & Beethoven | W83 Auditorium | one_signal_only | best has location only | The Cecilia Chorus Of New York |
 | 2027-02-14 | Amy + Ella - A Live Jazz Tribute to Amy Winehouse and Ella F | Vinyl + Thread | one_signal_only | best has location only | Baci |
 | 2027-02-16 | DMG Free Tues (🌀 free) | downtown music gallery | one_signal_only | best has name only | Downtown Music Gallery |
 | 2027-02-23 | DMG Free Tues (🌀 free) | downtown music gallery | one_signal_only | best has name only | Downtown Music Gallery |
@@ -216,19 +223,15 @@
 | 2027-02-26 | Living Sound Lab (Album Release) | brooklyn music school | one_signal_only | best has name only | Brooklyn Music School |
 | 2027-02-26 | WEEKEND OF WONDER: Bedouin, Mira, Acid Pauli +++ | Sela V Hotel | one_signal_only | best has name,location,platform only | Sela V Hotel |
 | 2027-02-27 | 1 Hotel NYC Apres Ski: JOEZI | 1 Hotel Brooklyn Bridge | one_signal_only | best has name,location,platform only | 1 Hotel Brooklyn Bridge |
-| 2026-12-27 | Carlos Henriquez Nonet | Jazz at Lincoln Center | sibling_disagreement | siblings point to v_f58690b5041b | Jazz at Lincoln Center | |
-| 2026-12-28 | Carlos Henriquez Nonet | Dizzy's Club | sibling_disagreement | siblings point to v_1998562feca1 | Dizzy's Club |
-| 2026-12-29 | Carlos Henriquez Nonet | Dizzy's Club | sibling_disagreement | siblings point to v_1998562feca1 | Dizzy's Club |
-| 2026-12-30 | Carlos Henriquez Nonet | Dizzy's Club | sibling_disagreement | siblings point to v_1998562feca1 | Dizzy's Club |
 | 2027-01-28 | Jam Session Hosted By Matt Snow | Smalls | sibling_disagreement | siblings point to v_1e5d1aaec4a2 | Smalls Jazz Club |
 | 2027-01-28 | Harvie S Trio | Mezzrow | sibling_disagreement | siblings point to v_d4aa008dacfb | Mezzrow |
 | 2027-01-28 | Harvie S Trio | Mezzrow | sibling_disagreement | siblings point to v_d4aa008dacfb | Mezzrow |
-| 2026-12-27 | The Exley Sunday w/ Heidy P | The Exley | venue_ineligible | venue_ineligible: not_music_candidate | THE EXLEY |
-| 2026-12-27 | FAMA Sundays Last Sunday of: Camilo, PrinceOne, Delio, Senci | Fama New York | venue_ineligible | venue_ineligible: not_music_candidate | FAMA NEW YORK |
-| 2026-12-27 | LOVE SENSATION SUNDAYS 12.27.26 w/ Dat Kat (Analog Soul), Ma | Club Rawhide | venue_ineligible | venue_ineligible: not_music_candidate | RAWHIDE |
-| 2026-12-30 | 15th Annual Adrienne Cooper Dreaming in Yiddish Concert | Town & Village Synagogue | venue_ineligible | venue_ineligible: name_not_shown | Town & Village Synagogue |
+| 2026-12-31 | Dueto Los Armadillos | STATEN ISLAND HALL 172 LYNHURST AVE, STATEN ISLAND, NY, 10305 | venue_ineligible | venue_ineligible: not_music_candidate | STATEN ISLAND HALL INC. |
 | 2026-12-31 | T3nye (The Bronx) | El Cartel | venue_ineligible | venue_ineligible: not_music_candidate | EL CARTEL |
 | 2027-01-01 | Salute to Vienna New Year's Concert | Salute to Vienna | venue_ineligible | venue_ineligible: name_not_shown | Salute to Vienna |
+| 2027-01-01 | CHELSEA CLASSICS New Year's Day w/ W. Jeremy, Corey Craig, B | Club Rawhide | venue_ineligible | venue_ineligible: not_music_candidate | RAWHIDE |
+| 2027-01-02 | RawBEEF 01.02.27 w/ DICAP, Will Jack, LOFTUS | Club Rawhide | venue_ineligible | venue_ineligible: not_music_candidate | RAWHIDE |
+| 2027-01-03 | LOVE SENSATION SUNDAYS 01.03.27 w/ DROPO, Lady Bunny | Club Rawhide | venue_ineligible | venue_ineligible: not_music_candidate | RAWHIDE |
 | 2027-01-06 | Albert Newberry: Original Compositions & Single Release | Ressona | venue_ineligible | venue_ineligible: name_not_shown | Ressona |
 | 2027-01-08 | Shoulders | Rebecca's | venue_ineligible | venue_ineligible: not_music_candidate | Rebecca's |
 | 2027-01-08 | This is a REGGAE Party | Aura Cocina | venue_ineligible | venue_ineligible: name_not_shown | Aura Cocina |
@@ -240,6 +243,8 @@
 | 2027-01-16 | Young People's Concert: The Adventures of The Firebird | New York Philharmonic | venue_ineligible | venue_ineligible: address_not_shown | New York Philharmonic |
 | 2027-01-20 | First Day Back, Rainer Maria | Bearsville Theater | venue_ineligible | venue_ineligible: name_not_shown | Bearsville Theater |
 | 2027-01-22 | Tributo a Enanitos Verdes por Los Marcianos en Vivo | D'Antigua | venue_ineligible | venue_ineligible: address_not_shown | D'Antigua |
+| 2027-01-23 | Gabriel Mayers | 297 Bond St | venue_ineligible | venue_ineligible: not_music_candidate | Bond Street Guitars |
+| 2027-01-23 | Marimba Poetica - Virtuoso marimbist Makoto Nakura in concer | Church In the Gardens | venue_ineligible | venue_ineligible: address_not_shown | The Church-in-the-Gardens |
 | 2027-01-23 | The BKCGS Presents: Celil Refik Kaya, solo guitar recital | Christ Church, Cobble Hill | venue_ineligible | venue_ineligible: address_not_shown | Christ Church |
 | 2027-01-23 | Marvelous Marimba - An Interactive Concert for Kids | The Church-in-the-Gardens | venue_ineligible | venue_ineligible: address_not_shown | The Church-in-the-Gardens |
 | 2027-01-26 | Beethoven Piano Sonatas V | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
@@ -249,12 +254,9 @@
 | 2027-01-30 | Juilliard String Quartet | Washington Irving Auditorium | venue_ineligible | venue_ineligible: name_not_shown | Washington Irving Auditorium |
 | 2027-02-03 | Grieg's Quartet in G minor for Strings, Op. 27 | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-02-06 | Fairfield County Children's Choir | Klein Memorial Auditorium | venue_ineligible | venue_ineligible: address_not_shown | The Klein Memorial Auditorium |
-| 2027-02-07 | CHIAROSCURO: Finding Light in Darkness | Recital Hall at Saint Michael's Church | venue_ineligible | venue_ineligible: name_not_shown | Recital Hall at Saint Michael's Church |
-| 2027-02-08 | 21st Century Piano | OPERA America's National Opera Center | venue_ineligible | venue_ineligible: name_not_shown | OPERA America's National Opera Center |
 | 2027-02-10 | Mozart's Quartet in D minor for Strings, K. 421 | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-02-11 | Thursday Night Jazz Presents: Vanisha Gould | Jamaica Performing Arts Center | venue_ineligible | venue_ineligible: not_music_candidate | Jamaica Performing Arts Center |
 | 2027-02-13 | Ground Loop Hum | Sculpturecenter | venue_ineligible | venue_ineligible: address_not_shown | SculptureCenter |
-| 2027-02-15 | Manhattan Concert Productions Presents The Prince of Egypt i | Manhattan Concert Productions | venue_ineligible | venue_ineligible: address_not_shown | Manhattan Concert Productions |
 | 2027-02-17 | ANTICIPATIONS: Janáček, Schoenberg, Boykan, Seeger | OPERA America's National Opera Center | venue_ineligible | venue_ineligible: name_not_shown | OPERA America's National Opera Center |
 | 2027-02-17 | Mozart's Quintet in E-flat major for Horn, Violin, Two Viola | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-02-19 | Ägapē Winter Festival | Industry City | venue_ineligible | venue_ineligible: address_not_shown | Industry City |
@@ -262,6 +264,5 @@
 | 2027-02-20 | Welsey Park - Solo Classical Guitar Recital in Brooklyn | Christ Church Cobble Hill | venue_ineligible | venue_ineligible: address_not_shown | Christ Church |
 | 2027-02-20 | All In the String Family - An Interactive Concert for Kids | The Church-in-the-Gardens | venue_ineligible | venue_ineligible: address_not_shown | The Church-in-the-Gardens |
 | 2027-02-23 | Mozart and the Piano | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
-| 2027-02-24 | Riddim Section Presents: William Cepeda | Jamaica Performing Arts Center | venue_ineligible | venue_ineligible: not_music_candidate | Jamaica Performing Arts Center |
 | 2027-02-24 | Mozart's Fantasia in C minor for Piano, K. 475 | Chamber Music Society of Lincoln Center | venue_ineligible | venue_ineligible: address_not_shown | Chamber Music Society of Lincoln Center |
 | 2027-02-27 | Brooklyn Classical Guitar Studio Winter Recital | Christ Church, Cobble Hill | venue_ineligible | venue_ineligible: address_not_shown | Christ Church |
