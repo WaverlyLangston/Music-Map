@@ -85,6 +85,12 @@ def run_source(token: str) -> dict:
             ctx.stats["image_ocr"] = enrich(ctx, ctx.image_queue)
         except Exception as e:  # noqa: BLE001
             ctx.notes.append(f"image OCR failed: {type(e).__name__}: {e}"[:300])
+    if (schema.OBS / "image_extract").exists():   # FL1: flyers read in an earlier run
+        from .images import carry_over
+        try:
+            ctx.stats["image_carried"] = carry_over(name)["listings"]
+        except Exception as e:  # noqa: BLE001
+            ctx.notes.append(f"flyer acts not carried over: {type(e).__name__}: {e}"[:300])
     if ctx.status == "done" and not ctx.stats.get("kept"):
         ctx.status = "empty" if not ctx.stats.get("seen") else "done"
     st = {"source": name, "shard": shard, "source_type": S.source_type, "tier": S.tier, "url": ctx.url or S.url,

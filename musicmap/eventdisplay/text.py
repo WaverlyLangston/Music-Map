@@ -101,6 +101,7 @@ def clean_title(t: str | None, venues: list[str] | None = None) -> str | None:
     s = html.unescape(t).replace(" ", " ")
     s = re.sub(r"\s+", " ", s).strip()
     s = JAMBASE_RX.sub("", s)
+    s = re.sub(r"\s*\|\s*TicketWeb\b.*$", "", re.sub(r"^(?:buy )?tickets for\s+(?=\S)", "", s, flags=re.I))    # TicketWeb's page titles
     s = SPAM_RX.sub(" ", s)
     # "@ Venue" / "at Venue" / "| Venue" / "- Venue" tails when the tail is the venue (or anything after " @ ")
     vkeys = [key(v) for v in (venues or []) if v]

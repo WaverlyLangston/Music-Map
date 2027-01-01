@@ -1405,7 +1405,7 @@ def main():
     music, dj = with_history(obs[[v is None and not FL.silent(t) for v, t in zip(verd, tagl)]])
     left = pd.Series([not FL.lends_nothing(v) for v in verd], index=obs.index)
     FIT.READER_DOUBT.clear()
-    FIT.READER_DOUBT.update(obs.loc[[bool(v) and v["rule"] == "VF" for v in verd], "event_id"])
+    FIT.READER_DOUBT.update(obs.loc[[bool(v) and v["rule"] == "VF" and not FL.online_copy(v) for v in verd], "event_id"])
     out = ~left & left.groupby(obs["event_id"]).transform("any")            # shows with no other listing keep theirs: they are out anyway
     print(f"filter stage: {int((~left).sum())} listings set aside, {int(out.sum())} of them beside other listings of the show")
     gone = set(obs.loc[out, "obs_id"])

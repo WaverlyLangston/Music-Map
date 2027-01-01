@@ -77,6 +77,11 @@ def tags_of(r) -> list[dict]:
     return tags
 
 
+def online_copy(t: dict | None) -> bool:
+    """The venue's listing of the online stream of a show in its room ("LIVESTREAM | A Singer"): it goes, the show stays."""
+    return bool(t) and t["rule"] == "VF" and bool(re.match(r"live\s?stream", _s(t.get("match")), re.I))
+
+
 def listing_verdict(tags: list[dict]) -> dict | None:
     """The tag that sets this listing aside, or None."""
     for t in tags:
@@ -115,7 +120,7 @@ def decide(tags: list[list[dict]], sources: list[str]) -> tuple[list[bool], dict
     # FT3: the venue's own title or category rule says this night is not music: it outweighs other sites' copies.
     # Weaker signs (no word from its music list, DICE's tags, a word in the text) only take the listing out and leave a doubt
     for t in (x for tt in tags for x in tt):
-        if t["rule"] == "VF" and t["tag"] in VENUE_SAYS_NO:
+        if t["rule"] == "VF" and t["tag"] in VENUE_SAYS_NO and not online_copy(t):
             return [False] * len(tags), t
     verd = [listing_verdict(t) for t in tags]
     if verd and all(verd):

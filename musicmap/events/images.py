@@ -295,6 +295,41 @@ def backfill(source: str, ctx) -> dict:
     return enrich(ctx, items)
 
 
+def carry_over(source: str) -> dict:
+    """FL1: a listing collected again keeps the acts read from its flyer. The image itself is not read twice (`_done_images`)
+    and a listing's id changes with every run, so the acts would stay behind with the old id. Only the very same listing
+    counts (its id of the earlier run, worked out again) with the very same image; nothing is fetched."""
+    files = sorted((schema.OBS / "image_extract").glob(f"{source}*.parquet"))
+    evs = sorted((schema.OBS / "events").glob(f"{source}.parquet")) + sorted((schema.OBS / "events").glob(f"{source}__*.parquet"))
+    if not files or not evs:
+        return {"source": source, "listings": 0, "performer_rows": 0}
+    x = pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
+    x = x[(x["source"] == source) & x["performers"].notna()]
+    reads = {(r.event_obs_id, r.image_url): r for r in x.itertuples(index=False)}
+    runs = sorted(set(x["run_id"].dropna()))
+    ev = pd.concat([pd.read_parquet(f) for f in evs], ignore_index=True)
+    has_p = set(schema.read_table("performers")["event_obs_id"])
+    rows = []
+    for e in ev.itertuples(index=False):
+        if e.event_obs_id in has_p:
+            continue
+        url = image_url_of({"extras": json.loads(e.extras) if isinstance(e.extras, str) else {}})
+        r = next((reads[k] for k in ((schema.h(source, e.source_event_id, n), url) for n in runs) if k in reads), None)
+        if r is None:
+            continue
+        title = re.sub(r"[^a-z0-9 ]", " ", _fold(e.title if isinstance(e.title, str) else ""))
+        cands = json.loads(r.performers)
+        for c in cands:
+            c["in_title"] = bool(re.search(r"\b" + re.escape(re.sub(r"[^a-z0-9 ]", " ", _fold(c["name"])).strip()) + r"\b", title))
+        for i, c in enumerate(accept(cands, e.title if isinstance(e.title, str) else None), 1):
+            rows.append({"perf_obs_id": schema.h(e.event_obs_id, "img", i, c["name"]), "event_obs_id": e.event_obs_id,
+                         "source": source, "run_id": r.run_id, "name_raw": c["name"],
+                         "name_basis": "image_ocr_title_confirmed" if c["in_title"] else "image_ocr",
+                         "billing_order": i, "role": "unknown", "role_basis": "image_ocr"})
+    schema.write_table("performers", schema.PERF_COLS, "perf_obs_id", rows, source, "img")
+    return {"source": source, "listings": len({r["event_obs_id"] for r in rows}), "performer_rows": len(rows)}
+
+
 def regate(source: str) -> dict:
     """Re-apply the candidate gate to stored OCR candidates (image_extract) and rewrite the source's image performer
     rows, without refetching or re-OCRing any image. Use after changing `accept` / the dictionary rule."""

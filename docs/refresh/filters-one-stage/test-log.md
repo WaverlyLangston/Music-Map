@@ -46,3 +46,6 @@ Old flow for comparison: the same new listings without the ones the old rules dr
   next: geocode+summary, then as listed above.
 - 2027-01-01 00:03 ET: eventbrite_api complete (run 53088453714, status done, 992 organizers listed this pass, 0 errors). Running geocode+summary.
 - 00:10 ET: geocode+summary done (run 53091880420). `main` has not moved. 1,051 upcoming links never opened, all Eventbrite; link check (one job) and descscore started. next: lock, rebuild.
+- 02:10 ET (2027-01-01): links opened (1,051, all live), descscore done, lock-rebuild taken, first rebuild done: 4,542 live -> 4,825 new from Jan 1, 64 live shows gone, 344 gained. All 64 traced. Three faults in our data/code, fixed with tests
+  (`tests/test_recollected_listings.py`): acts read from flyers stayed behind with the old listing ids (FL1, `images.carry_over`); six 54 Below concerts taken off by their "LIVESTREAM" copies (`filters.online_copy`);
+  TicketWeb page titles ("Tickets for X | TicketWeb - ...") competing with the show's own name. Second rebuild running.
