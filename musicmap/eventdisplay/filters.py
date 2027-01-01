@@ -28,6 +28,8 @@ ALWAYS = {"karaoke", "trivia", "dueling_pianos"}
 # "Musical" and "Opera" hold open mics and concerts as well as shows, so those filings alone set nothing aside
 EB_OUT = re.compile(r"^(M2_|M3_comedy$|M4_filed_as_(?!musical|opera)|M4_M6_|by_hand$)")
 VENUE_SAYS_NO = {"exclude_title_all", "exclude_title", "exclude_genres", "exclude_categories", "exclude_presented_by"}
+# improvised music, not improv comedy; "Improv Spaces" presents concerts (Rock City Falls Trio at DiMenna Center)
+IMPROV_MUSIC = re.compile(r"\b(?:jazz|free) improv\b|\bimprov spaces\b", re.I)
 CATEGORY = {"karaoke": "karaoke", "trivia": "trivia", "dueling_pianos": "dueling pianos", "comedy": "comedy",
             "theatre": "theatre", "drag": "other"}
 
@@ -42,6 +44,8 @@ def tags_of(r) -> list[dict]:
     raw = getattr(r, "filter_tags", None)
     if isinstance(raw, str) and raw:
         tags = json.loads(raw)
+        if IMPROV_MUSIC.search(_s(getattr(r, "subtitle", None)) + " " + _s(getattr(r, "description_excerpt", None))):
+            tags = [t for t in tags if not (t["tag"] == "comedy" and t.get("where") == "description" and _s(t.get("match")).lower() == "improv")]
         if any(t["tag"] == "dj_generic" for t in tags):
             from musicmap.eventdisplay.fit import THEME_PARTY_RX
             m = THEME_PARTY_RX.search(_s(r.title))
@@ -61,7 +65,7 @@ def tags_of(r) -> list[dict]:
             # "plays" used to count as theatre: when it is the only trace, it is a musician playing
             if x == "theatre" and re.search(r"\bplays?\b", _s(r.title) + " " + desc, re.I):
                 continue
-            if x == "comedy" and re.search(r"\b(?:jazz|free) improv\b", desc, re.I):
+            if x == "comedy" and IMPROV_MUSIC.search(desc):
                 continue
             tags.append({"rule": {"comedy": "M3", "theatre": "M4", "drag": "M8"}.get(x, "M2"), "tag": x,
                          "where": "description", "match": None})

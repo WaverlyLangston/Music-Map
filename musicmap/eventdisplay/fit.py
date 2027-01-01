@@ -92,7 +92,7 @@ def model():
     return W0, {"fit": 0.9, "likely_fit": 0.7, "borderline": 0.4, "unlikely_fit": 0.15}
 
 
-COMIC_RX = re.compile(r"\b(?:comedian\w*|comic\w*|stand[- ]?up|(?<!jazz )(?<!free )improv|comedy (?:show|night|hour|club|special|tour|central)|"
+COMIC_RX = re.compile(r"\b(?:comedian\w*|comic\w*|stand[- ]?up|(?<!jazz )(?<!free )improv(?! spaces)|comedy (?:show|night|hour|club|special|tour|central)|"
                       r"sketch|roast)\b", re.I)
 
 

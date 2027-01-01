@@ -40,3 +40,13 @@ def test_an_online_copy_does_not_take_the_show_off():
 def test_ticketweb_page_titles_read_as_the_show():
     assert clean_title("Tickets for Live Bluegrass Jam | TicketWeb - Lucinda's in New York, US") == "Live Bluegrass Jam"
     assert clean_title("Tickets for Chris Botti") == "Chris Botti"
+
+
+def test_improv_spaces_presents_music():
+    from types import SimpleNamespace as NS
+    tag = json.dumps([{"rule": "M3", "tag": "comedy", "where": "description", "match": "improv", "live": True}])
+    r = dict(source="eventbrite_api", title="Rock City Falls Trio", subtitle=None, category_raw="Music / Jazz / Concert or Performance", filter_tags=tag)
+    assert FL.tags_of(NS(**r, description_excerpt="Improv Spaces and Continuum Culture & Arts present the trio")) == []
+    assert FL.tags_of(NS(**r, description_excerpt="an improv show with a house team"))[0]["tag"] == "comedy"
+    from musicmap.eventdisplay.fit import COMIC_RX
+    assert not COMIC_RX.search("Improv Spaces present the trio") and COMIC_RX.search("an improv team")
