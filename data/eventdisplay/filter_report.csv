@@ -1,13 +1,13 @@
 rule,tag,where,source,listings,set_aside,dropped_before,shows,judged_music,on_map
 EB,M1_live_music,listing,eventbrite,80,0,0,78,75,39
-EB,M1_live_music,listing,eventbrite_api,617,1,7,614,479,335
+EB,M1_live_music,listing,eventbrite_api,617,1,7,614,480,336
 EB,M1_live_music_in_mixed_listing,listing,eventbrite,2,0,0,2,1,0
 EB,M1_live_music_in_mixed_listing,listing,eventbrite_api,34,0,0,33,10,6
 EB,M2_karaoke_trivia,listing,eventbrite,22,19,22,22,0,0
 EB,M2_karaoke_trivia,listing,eventbrite_api,97,92,97,95,0,0
 EB,M3_comedy,listing,eventbrite,45,43,40,45,0,0
 EB,M3_comedy,listing,eventbrite_api,497,461,12,497,0,0
-EB,M3_comedy_in_description,listing,eventbrite,22,13,17,22,0,0
+EB,M3_comedy_in_description,listing,eventbrite,22,13,17,22,1,1
 EB,M3_comedy_in_description,listing,eventbrite_api,331,6,17,314,1,1
 EB,M4_M6_not_music,listing,eventbrite,145,136,14,144,4,4
 EB,M4_M6_not_music,listing,eventbrite_api,1364,1277,167,1357,39,24
@@ -65,8 +65,8 @@ M3,comedy,category,eventbrite_api,109,79,1,109,0,0
 M3,comedy,description,amny_events,1,0,0,1,0,0
 M3,comedy,description,brooklynpaper_events,4,3,4,4,0,0
 M3,comedy,description,dice,11,3,3,11,3,3
-M3,comedy,description,eventbrite,19,14,17,19,0,0
-M3,comedy,description,eventbrite_api,493,165,43,476,2,2
+M3,comedy,description,eventbrite,18,14,17,18,0,0
+M3,comedy,description,eventbrite_api,492,165,43,475,2,2
 M3,comedy,description,partiful,1,0,0,1,0,0
 M3,comedy,description,resident_advisor,5,4,4,5,4,4
 M3,comedy,description,songkick,1,1,1,1,0,0
