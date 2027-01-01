@@ -10,3 +10,6 @@ Waverly: "Fix and recheck" (the two that missed by one field in round 2).
   (run 13) with an HTML-entity bug, fixed after. On runs 12, 14 and 15 the venue's page answered the browser read with
   a check page or no calendar; the reader stopped as designed, nothing was solved, and it was not retried further.
   Round 2 stands: performers 26/27, everything else passing.
+
+- **Radegast, Jan 1 retry (run 16, the single attempt Waverly asked for):** the page again answered with a check page
+  or no calendar; the reader stopped, nothing was solved, not retried. Four of the last five runs stopped this way.
