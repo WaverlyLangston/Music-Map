@@ -45,3 +45,4 @@ Old flow for comparison: the same new listings without the ones the old rules dr
 - 23:30 ET: a scheduled session took over these steps (Waverly's one-time task). Run 53048286517 ended by itself (status partial): 918 of 1,010 organizers done. Started the one further eventbrite_api pass for the other 92.
   next: geocode+summary, then as listed above.
 - 2027-01-01 00:03 ET: eventbrite_api complete (run 53088453714, status done, 992 organizers listed this pass, 0 errors). Running geocode+summary.
+- 00:10 ET: geocode+summary done (run 53091880420). `main` has not moved. 1,051 upcoming links never opened, all Eventbrite; link check (one job) and descscore started. next: lock, rebuild.
