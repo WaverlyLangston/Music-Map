@@ -37,3 +37,45 @@ All were read. Doubtful: Konpa En Rose (HK Hall), Gbedu Galore (LilliStar), NYE 
 ## Before these listings go live
 - `eventbrite_api` needs its second pass (about 5 h, free). A normal refresh does two; the test did one. Without it 38 live shows at Brooklyn Music Kitchen would go.
 - Then geocode, link check, rebuild, and the lost-shows comparison (PB1) with the live map.
+
+# Step 2: the overnight listings, completed (2027-01-01). NOT live
+Eventbrite's second and third pass finished (all organizers read, 0 errors); coordinates, 1,051 unopened links and descriptions checked; rebuilt on `refresh-filters-test` and compared with `main` (rule PB1).
+
+| From January 1 to February 28 | Live | New |
+|---|---|---|
+| Shows | 4,542 | 4,848 |
+| Gained / lost | | 343 / 38 |
+| Venues with a show | 247 | 255 |
+| Brooklyn Music Kitchen | 57 | 57 |
+
+Gained and lost count venue, night and start time, so a show that moved counts in both.
+
+## Lost (38), all traced; list in `docs/quality/lost-shows.csv`
+- **Not music (14):** Liza Banks and Rachel Coster at Baby's All Right (8), Sasha Velour's NightGowns, Beyond Vaudeville, Battle of the Badges, New York Fashion Week, Come & Sing, Scaries (live karaoke).
+- **Cancelled (1):** Ninajirachi, Terminal 5, January 18.
+- **Moved or listed twice (7):** On Your Radar (now February 16), Jacob & Joe (January 29), William Hill III (sets now 5 and 7), Wendy Eisenberg (now Nublu, 8 pm), Nappy Roots and Irreversible Entanglements (one copy left each),
+  Jessie's Girl (now February 12 at Brooklyn Bowl, **not shown there yet**: our stored page readings still have the old date).
+- **No longer on the venue's calendar (4):** The Sonic Bullet (2 sets), Abe Fogle's late set, The Bodega Cats (DoNYC still lists it).
+- **Concerts still listed but held back (4):** Composed in New York and 100 Years of Tom Jobim (Bloomingdale School of Music, January 22 and February 26), 21st Century Piano (St. John's in the Village, February 19): only Eventbrite's API
+  returned them this time, without performers. Regina Belle (Harbor NYC, February 12): three spellings of the venue, none sure enough.
+- **DJ and club nights still listed but held back (8):** House of Yes anniversary (January 16; two spellings of the title), TYLERFROMWHERE (renamed), Machine Thirst (new lineup), SAUNA (lineup withdrawn), DC's NYFW (RA now says venue TBA), Dune at ArtSpace
+  (Eventbrite page not found again), Futch, Safaera (party wording).
+
+## Gained (343), all read: music, mostly jazz
+St. Mazie (53, a venue the live map lacks), Bar Bayeux (20, mostly second sets now listed on their own), Sunny's (19), The Django (17), Gabriela, Barbès, Jupiter Disco (11 each).
+- **Not music:** Mutts Gone Nuts and The Color Purple (St. George Theatre, February 20 and 25), an exhibition opening (The Jazz Gallery, January 8). **Unclear:** Hot Girls Take Over the Music Industry (Berlin, February 17).
+- **Wrong morning times from the venues' own pages:** Crazy and the Brains (Berlin, February 20, 7:00 AM; doors are 6:30 PM), ICU (The Broadway, January 10, 10:30 AM; three other sources say 7 PM).
+- **Probably listed twice:** WayV (Madison Square Garden, February 11, 7:30 and 8:00).
+
+## Faults found and fixed on this branch (tests: `tests/test_recollected_listings.py`)
+- Acts read from flyers stayed behind when a listing was collected again (500 listings).
+- "LIVESTREAM" copies took six 54 Below concerts off the map; listings set aside still lent their name and time (**also on `main`**).
+- TicketWeb's page titles ("Tickets for ... | TicketWeb - ...") made the show's own name look doubtful (BrownstoneJAZZ second sets, Lucinda's bluegrass jam).
+- "Improv Spaces", a concert presenter, read as comedy.
+
+## Open
+- About 400 listings with named performers are held back only because their title is uncertain, on the live map as well (for example Shelley Hirsch Trio, The Stone, January 7). Worth its own look.
+- `compare_map.py` counts a show as kept when its id survives, even if its time changed; the 9 such shows left were listed by hand: 6 have another
+  start time, 2 gained one, 1 went from 7:00 AM to 7:00 PM. No late set was lost. The new times were not checked against the venues' pages.
+
+Checks: 485 pipeline tests, app typecheck, unit tests and build pass. Playwright was not run again.
