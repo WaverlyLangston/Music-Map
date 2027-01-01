@@ -1392,7 +1392,6 @@ def main():
         lnk = r.link_basis == "link"
         if cur is None or (lnk and not cur["link"]):
             name_index[k] = {"key": r.performer_key, "link": lnk}
-    obs_g = {k: v for k, v in obs.groupby("event_id")}
     # venue music / DJ shares for map fit, this window plus earlier ones
     from musicmap.eventdisplay.venue_history import with_history
     # the filter stage's record: every listing's tags and verdict (rule FT1); set-aside listings don't count for a room
@@ -1403,13 +1402,9 @@ def main():
     # bare DJ mentions are left out too, as they were before they were collected: a room's share of music listings keeps
     # its meaning and its 0.7 / 0.9 limits
     music, dj = with_history(obs[[v is None and not FL.silent(t) for v, t in zip(verd, tagl)]])
-    left = pd.Series([not FL.lends_nothing(v) for v in verd], index=obs.index)
     FIT.READER_DOUBT.clear()
     FIT.READER_DOUBT.update(obs.loc[[bool(v) and v["rule"] == "VF" and not FL.online_copy(v) for v in verd], "event_id"])
-    out = ~left & left.groupby(obs["event_id"]).transform("any")            # shows with no other listing keep theirs: they are out anyway
-    print(f"filter stage: {int((~left).sum())} listings set aside, {int(out.sum())} of them beside other listings of the show")
-    gone = set(obs.loc[out, "obs_id"])
-    obs, perf = obs[~out], perf[~perf["obs_id"].isin(gone)]                  # FT12
+    obs, perf, obs_g = FL.drop_set_aside(obs, perf, verd)                    # FT12
     FIT.VSTATS_DJ.clear()
     FIT.VSTATS_DJ.update(dj)
     FIT.VSTATS.clear()

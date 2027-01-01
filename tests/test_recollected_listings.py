@@ -50,3 +50,12 @@ def test_improv_spaces_presents_music():
     assert FL.tags_of(NS(**r, description_excerpt="an improv show with a house team"))[0]["tag"] == "comedy"
     from musicmap.eventdisplay.fit import COMIC_RX
     assert not COMIC_RX.search("Improv Spaces present the trio") and COMIC_RX.search("an improv team")
+
+
+def test_a_listing_set_aside_lends_no_name_or_time():
+    obs = pd.DataFrame({"obs_id": ["a", "b", "c"], "event_id": ["e", "e", "f"], "title": ["A Singer", "LIVESTREAM | A Singer", "Alone"]})
+    perf = pd.DataFrame({"obs_id": ["a", "b", "c"], "name_raw": ["A Singer", "Livestream", "Alone"]})
+    vf = {"rule": "VF", "tag": "exclude_title_all", "match": "LIVESTREAM"}
+    o, p, groups = FL.drop_set_aside(obs, perf, [None, vf, vf])
+    assert list(o.obs_id) == ["a", "c"] and list(p.obs_id) == ["a", "c"]
+    assert list(groups["e"].title) == ["A Singer"] and "f" in groups

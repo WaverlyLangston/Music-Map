@@ -187,6 +187,17 @@ def verdicts(obs: pd.DataFrame, tagl: list) -> list[dict | None]:
     return out
 
 
+def drop_set_aside(obs: pd.DataFrame, perf: pd.DataFrame, verd: list) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """FT12: listings, acts and listings per show without the listings that lend nothing. The groups are made after the
+    removal: before 2027-01-01 they were made first, and an online copy still lent its name and start time."""
+    left = pd.Series([not lends_nothing(v) for v in verd], index=obs.index, dtype=bool)
+    out = ~left & left.groupby(obs["event_id"]).transform("any")            # shows with no other listing keep theirs: they are out anyway
+    print(f"filter stage: {int((~left).sum())} listings set aside, {int(out.sum())} of them beside other listings of the show")
+    gone = set(obs.loc[out, "obs_id"])
+    obs = obs[~out]
+    return obs, perf[~perf["obs_id"].isin(gone)], {k: v for k, v in obs.groupby("event_id")}
+
+
 def log_frame(obs: pd.DataFrame, tags: pd.Series, verdicts: pd.Series) -> pd.DataFrame:
     return pd.DataFrame({"obs_id": obs.obs_id.values, "event_id": obs.event_id.values, "source": obs.source.values,
                          "date": obs.date.values, "title": obs.title.values, "venue": obs.venue_raw.values,
