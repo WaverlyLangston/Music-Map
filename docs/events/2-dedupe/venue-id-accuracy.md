@@ -12,18 +12,18 @@ Built only from high-confidence matches (mapped events). `agree`: the venue data
 | ebv | 397 | 528 | 34 | 494 | 0 | 15 | 0 |
 | omr | 91 | 938 | 934 | 1 | 3 | 54 | 2 |
 | ra | 70 | 316 | 149 | 167 | 0 | 22 | 0 |
-| vs | 123 | 5925 | 5925 | 0 | 0 | 102 | 0 |
+| vs | 123 | 5932 | 5932 | 0 | 0 | 102 | 0 |
 
-## Which signals carried this run's 5164 high-confidence matches
+## Which signals carried this run's 5192 high-confidence matches
 
 | signal | share of mapped events |
 |---|---|
 | name | 100.0% |
 | location | 99.9% |
-| platform | 91.3% |
-| website | 69.2% |
-| phone | 18.5% |
-| ledger | 81.8% |
+| platform | 91.1% |
+| website | 69.0% |
+| phone | 18.4% |
+| ledger | 85.0% |
 
 ## Conflict ids (never used as a signal)
 
