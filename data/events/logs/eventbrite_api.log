@@ -1,14 +1,16 @@
 
 ===== eventbrite_api =====
-[commit] events: eventbrite_api partial (400 kept, run 52210467030)
-[commit] events: eventbrite_api partial (800 kept, run 52210467030)
-[commit] events: eventbrite_api partial (1000 kept, run 52210467030)
-[commit] events: eventbrite_api partial (1200 kept, run 52210467030)
-[commit] events: eventbrite_api partial (1400 kept, run 52210467030)
-[commit] events: eventbrite_api partial (1800 kept, run 52210467030)
-[commit] events: eventbrite_api partial (2200 kept, run 52210467030)
-[commit] events: eventbrite_api partial (2600 kept, run 52210467030)
-[commit] events: eventbrite_api partial (3000 kept, run 52210467030)
+[commit] events: eventbrite_api partial (400 kept, run 53048286517)
+[commit] events: eventbrite_api partial (800 kept, run 53048286517)
+[commit] events: eventbrite_api partial (1200 kept, run 53048286517)
+[commit] events: eventbrite_api partial (1600 kept, run 53048286517)
+[commit] events: eventbrite_api partial (2000 kept, run 53048286517)
+[commit] events: eventbrite_api partial (2400 kept, run 53048286517)
+[commit] events: eventbrite_api partial (2800 kept, run 53048286517)
+[commit] events: eventbrite_api partial (3200 kept, run 53048286517)
+[commit] events: eventbrite_api partial (3600 kept, run 53048286517)
+[commit] events: eventbrite_api partial (4000 kept, run 53048286517)
+[commit] events: eventbrite_api partial (4400 kept, run 53048286517)
 {
  "source": "eventbrite_api",
  "shard": null,
@@ -23,34 +25,50 @@
  "key": "EVENTBRITE_TOKEN",
  "terms": "Eventbrite API terms: free private OAuth token; organizer/venue-scoped endpoints only (no public search); 2,000 calls/hour; attribution and link back to the Eventbrite event page",
  "status": "partial",
- "runtime_s": 19509,
+ "runtime_s": 19685,
  "notes": "",
  "stats": {
-  "organizers": 320,
-  "requests": 9137,
-  "seen": 3752,
-  "kept": 3075,
-  "scope_borderline": 1437,
-  "dropped_other_state": 6002,
-  "scope_keep": 1638,
-  "dropped_scope": 246,
-  "dropped_scope_always_out_trivia": 5,
-  "dropped_scope_generic_dj_without_live_music": 115,
-  "dropped_scope_exclusion_signals_without_music": 94,
-  "dropped_outside_nyc": 122,
-  "dropped_scope_always_out_karaoke": 23,
-  "dropped_location_unknown": 309,
-  "dropped_scope_always_out_dueling_pianos": 9
+  "organizers": 992,
+  "requests": 9692,
+  "seen": 4456,
+  "kept": 4401,
+  "scope_borderline": 2312,
+  "tagged_EB_M5_dj_not_vinyl_or_composer": 1429,
+  "tagged_M5_dj_generic": 943,
+  "scope_keep": 2089,
+  "tagged_EB_M3_comedy_in_description": 205,
+  "tagged_M3_comedy": 503,
+  "tagged_EB_weak_music_evidence": 349,
+  "tagged_EB_no_music_evidence": 496,
+  "tagged_M1_no_music_evidence": 1089,
+  "dropped_outside_nyc": 55,
+  "tagged_EB_M4_M6_not_music": 852,
+  "tagged_old_dropped_before": 478,
+  "tagged_EB_M3_comedy": 231,
+  "tagged_EB_M2_karaoke_trivia": 74,
+  "tagged_M2_karaoke": 59,
+  "tagged_EB_M1_live_music": 442,
+  "tagged_M4_theatre": 263,
+  "dropped_other_state": 1185,
+  "tagged_EB_M1_live_music_in_mixed_listing": 20,
+  "tagged_M7_location_unknown": 29,
+  "tagged_M2_trivia": 11,
+  "tagged_EB_M4_filed_as_theatre": 109,
+  "tagged_EB_M4_filed_as_dance": 149,
+  "tagged_M2_dueling_pianos": 20,
+  "tagged_EB_M4_filed_as_musical": 20,
+  "tagged_EB_M4_filed_as_opera": 23,
+  "tagged_EB_M5_vinyl_or_composer_dj": 2
  },
  "fetch": {
-  "fetched": 9137,
+  "fetched": 9692,
   "cache_hits": 0,
   "robots_blocked": 0,
   "robots_disallowed": 0,
   "errors": 0
  },
- "run_id": "52210467030",
- "finished_at": "2026-12-28T08:00:43+00:00"
+ "run_id": "53048286517",
+ "finished_at": "2027-01-01T03:55:48+00:00"
 }
------ eventbrite_api done in 19509s
-[commit] events: eventbrite_api (run 52210467030)
+----- eventbrite_api done in 19685s
+[commit] events: eventbrite_api (run 53048286517)
