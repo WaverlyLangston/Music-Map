@@ -94,16 +94,16 @@ Out / unlikely_fit by category:
 
 | why | events |
 |---|---|
-| displayable | 5459 |
-| fit | 1837 |
-| missing fields | 1292 |
+| displayable | 5464 |
+| fit | 1840 |
+| missing fields | 1284 |
 | missing fields + fit | 9887 |
 
 ### By event kind
 
 | event_kind | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| performance | 17025 | 5448 | 1810 | 1246 | 8521 |
+| performance | 17025 | 5453 | 1813 | 1238 | 8521 |
 | parent_series | 1069 | 0 | 0 | 0 | 1069 |
 | listing_only | 270 | 0 | 1 | 27 | 242 |
 | parent_festival | 111 | 11 | 26 | 19 | 55 |
@@ -121,8 +121,8 @@ Fit class by event kind:
 
 | multi | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| single-source | 13421 | 2270 | 1228 | 1089 | 8834 |
-| multi-source | 5054 | 3189 | 609 | 203 | 1053 |
+| single-source | 13421 | 2271 | 1231 | 1085 | 8834 |
+| multi-source | 5054 | 3193 | 609 | 199 | 1053 |
 
 Fit class by source mix:
 
@@ -135,14 +135,14 @@ Fit class by source mix:
 
 | first_source | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| eventbrite_api | 6468 | 53 | 292 | 64 | 6059 |
+| eventbrite_api | 6468 | 56 | 292 | 61 | 6059 |
 | venue_site | 2333 | 1459 | 207 | 132 | 535 |
-| donyc | 1865 | 902 | 668 | 82 | 213 |
-| allevents | 1632 | 549 | 108 | 148 | 827 |
+| donyc | 1865 | 899 | 672 | 81 | 213 |
+| allevents | 1632 | 551 | 108 | 146 | 827 |
 | nycjazzrecord | 1003 | 789 | 3 | 185 | 26 |
 | eventbrite | 925 | 117 | 193 | 42 | 573 |
-| dice | 857 | 417 | 141 | 25 | 274 |
-| songkick | 808 | 357 | 42 | 349 | 60 |
+| dice | 857 | 419 | 140 | 24 | 274 |
+| songkick | 808 | 358 | 42 | 348 | 60 |
 | ticketweb_events | 524 | 449 | 70 | 0 | 5 |
 | resident_advisor | 322 | 164 | 65 | 56 | 37 |
 | ohmyrockness | 158 | 105 | 20 | 29 | 4 |
@@ -189,25 +189,25 @@ Fit class by first source:
 
 | borough | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| Manhattan | 10584 | 3993 | 1108 | 867 | 4616 |
-| Brooklyn | 4363 | 1306 | 568 | 290 | 2199 |
+| Manhattan | 10584 | 3996 | 1110 | 862 | 4616 |
+| Brooklyn | 4363 | 1310 | 567 | 287 | 2199 |
 | Queens | 1766 | 120 | 152 | 90 | 1404 |
 | unknown | 1477 | 2 | 4 | 11 | 1460 |
 | Bronx | 190 | 30 | 5 | 30 | 125 |
-| Staten Island | 95 | 8 | 0 | 4 | 83 |
+| Staten Island | 95 | 6 | 2 | 4 | 83 |
 
 ### By week
 
 | week | events | displayable | fit | missing fields | missing fields + fit |
 |---|---|---|---|---|---|
-| W53 | 2746 | 654 | 378 | 143 | 1571 |
-| W02 | 2698 | 889 | 294 | 275 | 1240 |
-| W01 | 2362 | 722 | 280 | 165 | 1195 |
-| W03 | 2307 | 785 | 211 | 180 | 1131 |
+| W53 | 2746 | 655 | 378 | 142 | 1571 |
+| W02 | 2698 | 890 | 294 | 274 | 1240 |
+| W01 | 2362 | 723 | 280 | 164 | 1195 |
+| W03 | 2307 | 786 | 211 | 179 | 1131 |
 | W04 | 2120 | 720 | 202 | 155 | 1043 |
-| W06 | 1335 | 425 | 125 | 107 | 678 |
+| W06 | 1335 | 426 | 126 | 105 | 678 |
 | W05 | 1326 | 428 | 131 | 89 | 678 |
-| W07 | 1237 | 402 | 98 | 85 | 652 |
-| W08 | 1178 | 366 | 115 | 85 | 612 |
+| W07 | 1237 | 402 | 99 | 84 | 652 |
+| W08 | 1178 | 366 | 116 | 84 | 612 |
 | no date | 1069 | 0 | 0 | 0 | 1069 |
 | W52 | 97 | 68 | 3 | 8 | 18 |
