@@ -7,6 +7,7 @@ Inputs (one reviewed decision per row; columns `id, action, …, reason, evidenc
                           set     show `value` for `field` (a column of event_display: name, performers, date, start,
                                   doors, end, venue_name, room, ticket_url, info_url, price, age_policy, status)
                           hide    never display this event
+                          show    display this event although a rule held it back (a person checked that it takes place)
                           vetted  a person checked this event's shown values
   performers.csv        performer_id, action, field, value  applied wherever performer display values are read
                           set     show `value` for `field` (display_name or a <site>_url column)
@@ -33,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CUR = ROOT / "data/curated"
 EVD = ROOT / "data/eventdisplay/event_display.parquet"
 
-ACTIONS = {"events": {"set", "hide", "vetted"}, "performers": {"set", "hide", "vetted"},
+ACTIONS = {"events": {"set", "hide", "show", "vetted"}, "performers": {"set", "hide", "vetted"},
            "aliases": {"add", "reject"}, "source_venue_ids": {"confirm", "reject"},
            "venues": {"merge", "relink_obs", "successor", "set_status", "set_field", "vetted", "add"}}
 
@@ -79,6 +80,11 @@ def apply_events() -> int:
         elif c.action == "hide":
             E.loc[j, "displayable"] = False
             E.loc[j, "not_displayable_reasons"] = '["curated_hide"]'
+        elif c.action == "show":
+            need = E.loc[j, ["name", "performers", "date", "venue_name"]].isna().any(axis=1)
+            if need.any():
+                raise ValueError(f"{c.id}: {c.event_id} can't be shown without a name, performers, date and venue")
+            E.loc[j, "displayable"], E.loc[j, "not_displayable_reasons"] = True, "[]"
         elif c.action == "vetted":
             E.loc[j, "vetted"] = True
         E.loc[j, "curated"] = E.loc[j, "curated"].fillna("").map(lambda x: ",".join(filter(None, [x, c.id])))

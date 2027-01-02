@@ -2,3 +2,32 @@ id,action,event_id,field,value,reason,evidence,decided,by
 c001,hide,e_1b6657e548cbed28,,,Album screening and listening event (rule M6),listing title,2026-12-16,claude
 c002,set,e_a24e36d6ca13f9bf,price,,The free Eventbrite page is an RSVP; its text sends buyers to kyd.to,eventbrite text,2026-12-18,claude
 c003,set,e_a24e36d6ca13f9bf,ticket_url,https://kydlabs.com/e/EVd48b33a4-c3d7-48fc-9611-4a94a0234358,Real ticket link for the same show,eventbrite text,2026-12-18,claude
+c004,hide,e_e1dabe684660a51e,,,"Dog show, not music",Mutts Gone Nuts Unleashed (Ticketmaster link),2027-01-01,claude
+c005,hide,e_58f857da3ef2a4c9,,,"Film screening, not a concert",Ticketmaster link: the-color-purple-movie-screening,2027-01-01,claude
+c006,hide,e_bc330a16554c6460,,,"Photo exhibition opening, no concert",jazzgallery.org calendar text,2027-01-01,claude
+c007,hide,e_2aeb4fba050ee5fc,,,Same WayV show listed twice by DoNYC,new-york.events lists one performance,2027-01-01,claude
+c008,set,e_78fdb51049b6f761,start,8 pm,"WayV starts at 8, not 7:30","ticketnews.com, new-york.events and americanarenas.com, read 2027-01-01",2027-01-01,claude
+c009,set,e_76956aa115ee7967,start,7 pm,7 AM is a slip for 7 PM,venue page: doors 6:30 PM,2027-01-01,claude
+c010,set,e_e62837c806ae30f1,start,7 pm,10:30 AM is a slip on the venue calendar,venue text says 7PM; Eventbrite and Oh My Rockness 7 PM,2027-01-01,claude
+c011,set,e_8413a8d77b7be40a,name,Jessie's Bowl ft. Jessie's Girl,Rescheduled from January 2 to February 12,"brooklynbowl.com event page, read 2027-01-01",2027-01-01,claude
+c012,set,e_8413a8d77b7be40a,doors,6 pm,Rescheduled from January 2 to February 12,"brooklynbowl.com event page, read 2027-01-01",2027-01-01,claude
+c013,set,e_8413a8d77b7be40a,ticket_url,https://www.ticketmaster.com/jessies-bowl-ft-jessies-girl-brooklyn-new-york-02-12-2027/event/00006542CCE56245,Rescheduled from January 2 to February 12,"brooklynbowl.com event page, read 2027-01-01",2027-01-01,claude
+c014,show,e_8413a8d77b7be40a,,,Rescheduled from January 2 to February 12,"brooklynbowl.com event page, read 2027-01-01",2027-01-01,claude
+c015,set,e_dfcbb7567a84dfc9,name,Regina Belle,Concert held back over three spellings of the venue,"Songkick: 621 W 46th Street, 8 PM; concertfix.com, read 2027-01-01",2027-01-01,claude
+c016,set,e_dfcbb7567a84dfc9,venue_name,Harbor NYC,Concert held back over three spellings of the venue,"Songkick: 621 W 46th Street, 8 PM; concertfix.com, read 2027-01-01",2027-01-01,claude
+c017,set,e_dfcbb7567a84dfc9,start,8 pm,Concert held back over three spellings of the venue,"Songkick: 621 W 46th Street, 8 PM; concertfix.com, read 2027-01-01",2027-01-01,claude
+c018,show,e_dfcbb7567a84dfc9,,,Concert held back over three spellings of the venue,"Songkick: 621 W 46th Street, 8 PM; concertfix.com, read 2027-01-01",2027-01-01,claude
+c019,set,e_9ced5e67cd28c552,performers,Claudia Schaer,Concert; the violinist was read from its flyer,Eventbrite text and flyer,2027-01-01,claude
+c020,show,e_9ced5e67cd28c552,,,Concert; the violinist was read from its flyer,Eventbrite text and flyer,2027-01-01,claude
+c021,set,e_57f55f1ce397a240,performers,Eduardo Gutterres · Denise Reis,Concert; performers named in the text,Eventbrite text,2027-01-01,claude
+c022,show,e_57f55f1ce397a240,,,Concert; performers named in the text,Eventbrite text,2027-01-01,claude
+c023,set,e_ba6397fbd248b7a6,performers,Albert Newberry,Concert; pianist named in the text,Eventbrite text,2027-01-01,claude
+c024,show,e_ba6397fbd248b7a6,,,Concert; pianist named in the text,Eventbrite text,2027-01-01,claude
+c025,set,e_8f7518ea49beb7ca,name,House of Yes 11-Yr Anniversary,Two spellings of one title,DICE and Resident Advisor,2027-01-01,claude
+c026,show,e_8f7518ea49beb7ca,,,Two spellings of one title,DICE and Resident Advisor,2027-01-01,claude
+c027,set,e_ec04584b5568f71a,name,"Gruv Theory: huge jorts, Joopiter, TYLERFROMWHERE",Renamed by the promoter,Resident Advisor,2027-01-01,claude
+c028,show,e_ec04584b5568f71a,,,Renamed by the promoter,Resident Advisor,2027-01-01,claude
+c029,set,e_c993e4914c2126fc,performers,ØKULT · Firebunny,DJ night with a new headliner,"DICE, Resident Advisor and venue",2027-01-01,claude
+c030,show,e_c993e4914c2126fc,,,DJ night with a new headliner,"DICE, Resident Advisor and venue",2027-01-01,claude
+c031,set,e_9039a8eed95eb8dc,name,"Dune, Kran, Sebastien Das, Ari","Still listed, only on Songkick","songkick.com event page, read 2027-01-01",2027-01-01,claude
+c032,show,e_9039a8eed95eb8dc,,,"Still listed, only on Songkick","songkick.com event page, read 2027-01-01",2027-01-01,claude

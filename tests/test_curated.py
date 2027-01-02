@@ -28,3 +28,21 @@ def test_new_modules_import():
     import musicmap.sources  # noqa: F401
     from musicmap.events.registry import load_all
     assert {"nyc_permitted_events", "nycgovparks_events"} <= set(load_all())
+
+
+def test_show_puts_a_held_event_back_and_needs_its_basics(tmp_path, monkeypatch):
+    import pandas as pd
+    import pytest
+    monkeypatch.setattr(curated, "CUR", tmp_path)
+    monkeypatch.setattr(curated, "EVD", tmp_path / "e.parquet")
+    def run(name):
+        pd.DataFrame([{"event_id": "e1", "name": name, "performers": "A", "date": "2027-01-09", "venue_name": "V",
+                       "displayable": False, "not_displayable_reasons": '["missing:name"]'}]).to_parquet(tmp_path / "e.parquet")
+        curated.apply_events()
+        return pd.read_parquet(tmp_path / "e.parquet").iloc[0]
+    head = "id,action,event_id,field,value,reason,evidence,decided,by\n"
+    (tmp_path / "events.csv").write_text(head + "c1,show,e1,,,r,e,d,claude\n")
+    with pytest.raises(ValueError):
+        run(None)
+    r = run("Title")
+    assert r.displayable and r.not_displayable_reasons == "[]"
