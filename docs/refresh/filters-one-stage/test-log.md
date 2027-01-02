@@ -52,3 +52,4 @@ Old flow for comparison: the same new listings without the ones the old rules dr
 - 03:45 ET: last rebuild done (five in all; one was cut off by a restart and resumed from its genre step). Also fixed: "Improv Spaces" read as comedy (Rock City Falls Trio is back); listings set aside still lent their name and start
   (four 54 Below shows read 9:00 instead of 9:30, one was titled "LIVESTREAM"; the ordering fault is on `main` too). Result: 4,542 live -> 4,848 new from January 1, 38 live shows gone, 343 gained, Brooklyn Music Kitchen 57 -> 57.
 - 03:55 ET: FINISHED, not live. 485 pipeline tests, app typecheck, unit tests and build pass. Report: test-report.md, last section. Waits on Waverly: publish or not.
+- 19:45 ET: Waverly said yes ("publish and fix"). Corrections c004-c032 applied, linking rebuilt: 4,853 shows from January 1, 29 live shows gone. Merged to `main`; branch archived as `archive/refresh-filters-test`.

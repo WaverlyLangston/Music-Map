@@ -3,7 +3,8 @@
 Read this page and [QUEUE.md](QUEUE.md), nothing else, then open a document only when your task needs it. Priorities, in
 order: **accuracy**, **little Claude usage**, **more coverage**.
 
-## Where things stand (2026-12-30)
+## Where things stand (2027-01-01)
+- **2027-01-01: the overnight listings are live**, collected with the single filter stage: 4,853 shows from January 1 to February 28 at 257 venues. [Report](refresh/filters-one-stage/test-report.md). Branch archived as `archive/refresh-filters-test`. Older notes follow.
 - **2026-12-30: TicketWeb is in, refresh-2026-12-28 is finished and live.** 4,576 shows from December 27 to February 28 at 242 venues; the app file holds 6,354 with earlier nights. [Report](refresh/refresh-2026-12-28/README.md) · [TicketWeb check](refresh/refresh-2026-12-28/retest.md). Its branch is archived as `archive/refresh-2026-12-28`; start new work from `main`. Older notes follow.
 - **January–February 2027, first run:** 2,175 shows at 108 venues. The app holds 3,903 shows including the December nights still to come.
   Details, thin sources and what broke: [janfeb-2027-report.md](janfeb-2027-report.md).

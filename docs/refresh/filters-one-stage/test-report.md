@@ -38,7 +38,9 @@ All were read. Doubtful: Konpa En Rose (HK Hall), Gbedu Galore (LilliStar), NYE 
 - `eventbrite_api` needs its second pass (about 5 h, free). A normal refresh does two; the test did one. Without it 38 live shows at Brooklyn Music Kitchen would go.
 - Then geocode, link check, rebuild, and the lost-shows comparison (PB1) with the live map.
 
-# Step 2: the overnight listings, completed (2027-01-01). NOT live
+# Step 2: the overnight listings, completed and live (2027-01-01, Waverly's yes)
+**Went live with 4,853 shows at 257 venues from January 1** after the corrections in "Before going live" below; the numbers up to there are the comparison she decided on.
+
 Eventbrite's second and third pass finished (all organizers read, 0 errors); coordinates, 1,051 unopened links and descriptions checked; rebuilt on `refresh-filters-test` and compared with `main` (rule PB1).
 
 | From January 1 to February 28 | Live | New |
@@ -79,3 +81,15 @@ St. Mazie (53, a venue the live map lacks), Bar Bayeux (20, mostly second sets n
   start time, 2 gained one, 1 went from 7:00 AM to 7:00 PM. No late set was lost. The new times were not checked against the venues' pages.
 
 Checks: 485 pipeline tests, app typecheck, unit tests and build pass. Playwright was not run again.
+
+## Before going live (Waverly: "publish and fix")
+Written in `data/curated/events.csv` (c004-c032) with the evidence. New action `show`: puts back an event a rule held, once it was checked; it needs a name, performers, date and venue.
+- Taken off: Mutts Gone Nuts, The Color Purple (a film screening), the exhibition opening, the second WayV listing.
+- Times: WayV 8:00 PM, Crazy and the Brains 7:00 PM, ICU 7:00 PM.
+- Back on the map (9): Jessie's Girl (rescheduled to February 12), Regina Belle, Composed in New York, 100 Years of Tom Jobim, 21st Century Piano, House of Yes anniversary, Gruv Theory (TYLERFROMWHERE), Machine Thirst, Dune at ArtSpace.
+- Left off: Futch and Safaera (dance parties with no acts named), SAUNA (lineup withdrawn), DC's NYFW (Resident Advisor says venue TBA, 3 Dollar Bill still lists it).
+- Live shows gone in the end: 29, none a concert that is still on as listed.
+
+## For a later decision: shows held only for an uncertain title
+402 upcoming listings have named performers, date and venue, and miss only a title we trust: [held-uncertain-title.csv](../../quality/held-uncertain-title.csv), queue row `w-titles`. 307 come from Songkick alone.
+About 40 name an act that is on the map that night anyway (maybe a second listing). They include real concerts (Shelley Hirsch Trio at The Stone, The Knights at Zankel Hall) and some that are not.
